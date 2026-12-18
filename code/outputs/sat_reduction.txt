@@ -1,0 +1,8 @@
+1 var, no clause   labels=2 reachable states=375 sinks=4 jointly satisfiable subsets=4 satisfiable=True ok
+(z)                labels=3 reachable states=2239 sinks=8 jointly satisfiable subsets=8 satisfiable=True ok
+(z)&(~z) unsat     labels=4 reachable states=6191 sinks=14 jointly satisfiable subsets=14 satisfiable=False ok
+2 vars, no clause  labels=4 reachable states=66843 sinks=16 jointly satisfiable subsets=16 satisfiable=True ok
+(z1 v ~z2)         labels=5 reachable states=570618 sinks=32 jointly satisfiable subsets=32 satisfiable=True ok
+Part 2a: cutoff -> odd strict majority equivalence for d <= 15, all k in [0, d+1] ok
+Part 2b: converted graph (2 variables, 1 clause): 190 vertices, 207 edges, bipartite=True, all degrees odd=True, simple=True
+RESULT: PASS

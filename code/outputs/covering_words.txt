@@ -1,0 +1,30 @@
+m=1 edges=[] B=3: 3 players, 6 covering words, 12 scheduled paths; every path settles at y(w) of Lemma 17: True
+  t=0 r=1 rows=3 Theorem 18: adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula (2)=[2, 2, 2, 2] ok
+  t=1 r=1 rows=6 Theorem 18: adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula (2)=[2, 2, 2, 2] ok
+  t=2 r=0 rows=9 Theorem 18: adaptive=[2, 1, 1, 1] fixed=[2, 1, 1, 1] formula (2)=[2, 1, 1, 1] ok
+  t=3 r=0 rows=9 Theorem 18: adaptive=[2, 1, 1, 1] fixed=[2, 1, 1, 1] formula (2)=[2, 1, 1, 1] ok
+m=1 edges=[] B=4: 3 players, 36 covering words, 72 scheduled paths; every path settles at y(w) of Lemma 17: True
+  t=0 r=1 rows=3 Theorem 18: adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula (2)=[2, 2, 2, 2] ok
+  t=1 r=1 rows=6 Theorem 18: adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula (2)=[2, 2, 2, 2] ok
+  t=2 r=1 rows=11 Theorem 18: adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula (2)=[2, 2, 2, 2] ok
+  t=3 r=0 rows=14 Theorem 18: adaptive=[2, 1, 1, 1] fixed=[2, 1, 1, 1] formula (2)=[2, 1, 1, 1] ok
+  t=4 r=0 rows=14 Theorem 18: adaptive=[2, 1, 1, 1] fixed=[2, 1, 1, 1] formula (2)=[2, 1, 1, 1] ok
+m=2 edges=[(0, 1)] B=6: 6 players, 720 covering words, 2880 scheduled paths; every path settles at y(w) of Lemma 17: True
+  t=0 r=2 rows=9 Theorem 18: adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula (2)=[4, 4, 4, 4, 4, 4] ok; Theorem 19: least adaptive=None least fixed=None (claim None) ok
+  t=1 r=2 rows=30 Theorem 18: adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula (2)=[4, 4, 4, 4, 4, 4] ok; Theorem 19: least adaptive=None least fixed=None (claim None) ok
+  t=2 r=2 rows=83 Theorem 18: adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula (2)=[4, 4, 4, 4, 4, 4] ok; Theorem 19: least adaptive=None least fixed=None (claim None) ok
+  t=3 r=1 rows=190 Theorem 18: adaptive=[4, 4, 3, 2, 2, 2] fixed=[4, 4, 3, 2, 2, 2] formula (2)=[4, 4, 3, 2, 2, 2] ok; Theorem 19: least adaptive=2 least fixed=2 (claim 2) ok
+  t=4 r=1 rows=339 Theorem 18: adaptive=[4, 4, 3, 2, 2, 2] fixed=[4, 4, 3, 2, 2, 2] formula (2)=[4, 4, 3, 2, 2, 2] ok; Theorem 19: least adaptive=2 least fixed=2 (claim 2) ok
+  t=5 r=0 rows=426 Theorem 18: adaptive=[4, 2, 1, 1, 1, 1] fixed=[4, 2, 1, 1, 1, 1] formula (2)=[4, 2, 1, 1, 1, 1] ok; Theorem 19: least adaptive=1 least fixed=1 (claim 1) ok
+  t=6 r=0 rows=426 Theorem 18: adaptive=[4, 2, 1, 1, 1, 1] fixed=[4, 2, 1, 1, 1, 1] formula (2)=[4, 2, 1, 1, 1, 1] ok; Theorem 19: least adaptive=1 least fixed=1 (claim 1) ok
+m=2 edges=[(0, 1)] B=7: 6 players, 15120 covering words, 60480 scheduled paths; every path settles at y(w) of Lemma 17: True
+  t=0 r=2 rows=9 Theorem 18: adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula (2)=[4, 4, 4, 4, 4, 4] ok; Theorem 19: least adaptive=None least fixed=None (claim None) ok
+  t=1 r=2 rows=30 Theorem 18: adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula (2)=[4, 4, 4, 4, 4, 4] ok; Theorem 19: least adaptive=None least fixed=None (claim None) ok
+  t=2 r=2 rows=91 Theorem 18: adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula (2)=[4, 4, 4, 4, 4, 4] ok; Theorem 19: least adaptive=None least fixed=None (claim None) ok
+  t=3 r=2 rows=230 Theorem 18: adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula (2)=[4, 4, 4, 4, 4, 4] ok; Theorem 19: least adaptive=None least fixed=None (claim None) ok
+  t=4 r=1 rows=499 Theorem 18: adaptive=[4, 4, 3, 2, 2, 2] fixed=[4, 4, 3, 2, 2, 2] formula (2)=[4, 4, 3, 2, 2, 2] ok; Theorem 19: least adaptive=2 least fixed=2 (claim 2) ok
+  t=5 r=1 rows=908 Theorem 18: adaptive=[4, 4, 3, 2, 2, 2] fixed=[4, 4, 3, 2, 2, 2] formula (2)=[4, 4, 3, 2, 2, 2] ok; Theorem 19: least adaptive=2 least fixed=2 (claim 2) ok
+  t=6 r=0 rows=1213 Theorem 18: adaptive=[4, 2, 1, 1, 1, 1] fixed=[4, 2, 1, 1, 1, 1] formula (2)=[4, 2, 1, 1, 1, 1] ok; Theorem 19: least adaptive=1 least fixed=1 (claim 1) ok
+  t=7 r=0 rows=1321 Theorem 18: adaptive=[4, 2, 1, 1, 1, 1] fixed=[4, 2, 1, 1, 1, 1] formula (2)=[4, 2, 1, 1, 1, 1] ok; Theorem 19: least adaptive=1 least fixed=1 (claim 1) ok
+total scheduled paths: 63444
+RESULT: PASS

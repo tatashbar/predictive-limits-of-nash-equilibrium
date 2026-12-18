@@ -1,0 +1,28 @@
+(B) Theorem 6, formula (1)
+PASS triangle, all edges read 0: solver 0.003375, formula (1) 0.003375, criterion True
+PASS path, edge 12 read 0 (23 unresolved): solver 0, formula (1) 0.006, criterion False
+PASS path, both edges read 0: solver 0.006, formula (1) 0.006, criterion True
+PASS star, centre known 1: solver 0.015625, formula (1) 0.015625, criterion True
+PASS path, x1=0 known, 23 read 0: solver 0.03, formula (1) 0.03, criterion True
+PASS hyperedge 123, x3=1, read 0: solver 0.027777778, formula (1) 0.027777778, criterion True
+PASS K4 example W=7: solver 0.0013717421, formula (1) 0.0013717421, criterion True
+PASS K4 example W=9: solver 0.0016102292, formula (1) 0.0016102292, criterion True
+PASS path 4, x2=1, 34 read 0: solver 0.0029296875, formula (1) 0.0029296875, criterion True
+(C) Theorem 7, K4 example (exact)
+PASS W=7: crossing t*=1/3, alpha=5/18 (claimed 5/18)
+PASS W=7: STAB(triangle) holds iff 3*alpha<=1: True
+PASS W=9: crossing t*=3/8, alpha=11/32 (claimed 11/32)
+PASS W=9: STAB(triangle) holds iff 3*alpha<=1: False
+PASS W=9: t*=3/8 gives L0=L1=15/128
+PASS W=9, t=11/30: L0=1919/16200, L1=1859/16200
+PASS min over independent sets of the triangle is L0^2 L1
+PASS (1919/16200)^2 (1859/16200) > (15/128)^3
+   exact: (15/128)^3 = 0.0016093254089355469 ; t=11/30 value = 0.001610216585425287
+PASS W=9: numerical optimum of (1) at least the t=11/30 value
+(D) Theorem 11
+PASS seven-player example: best Nash mass 0.0312500000 = 1/32
+PASS seven-player dynamics x0=0: limit {'a0': 0, 'a1': 1, 'a2': 1, 'b0': 0, 'b1': 1, 'b2': 1, 'f': 0}, strict
+PASS seven-player dynamics x0=1: limit {'a0': 1, 'a1': 1, 'a2': 1, 'b0': 1, 'b1': 1, 'b2': 1, 'f': 1}, strict
+PASS closed form B/4 min{At,(1-A)(1-t)} maximised at t=1/2 on a 1/400 grid with value 1/32
+PASS p_b1+p_b2=3/2 only with one fair and one pure-one site
+RESULT: PASS

@@ -1,0 +1,7 @@
+beta=0.0: invariance ok, contraction bound holds on all B-bounded words (B=3,4; t<=11), least slack 0
+beta=0.5: invariance ok, contraction bound holds on all B-bounded words (B=3,4; t<=11), least slack 0.113
+beta=1.0: invariance ok, contraction bound holds on all B-bounded words (B=3,4; t<=11), least slack 0.102
+beta=2.0: invariance ok, contraction bound holds on all B-bounded words (B=3,4; t<=11), least slack 0.0816
+beta=4.0: invariance ok, contraction bound holds on all B-bounded words (B=3,4; t<=11), least slack 0.0495
+coupling bound t*exp(-beta g) holds on all 3-bounded words of length 9, g = 0.0556
+RESULT: PASS

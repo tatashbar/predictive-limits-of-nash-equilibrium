@@ -1,0 +1,7 @@
+random projected-counting instances: 120 ok
+copies q=2 on (1, [0], []): 484 copy subsets = sum c_j 3^j ok
+copies q=2 on (1, [0], [[1]]): 1396 copy subsets = sum c_j 3^j ok
+copies q=2 on (2, [0], [[1, -2]]): 30976 copy subsets = sum c_j 3^j ok
+negative control: single negative copy gives 3 at size M+p, two copies give 2 ok
+deterministic family: 232 (formula, visible set) pairs, digit at position M + p = projected count with q = L + 1 copies (inclusion-exclusion counts equal the direct enumeration on 228 of them) ok
+RESULT: PASS

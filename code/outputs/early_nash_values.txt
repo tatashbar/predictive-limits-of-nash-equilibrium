@@ -1,0 +1,42 @@
+(A) Theorem 4, Nash part
+PASS path 1-2-3, W=5: hidden (): all-ones value 1 = worst 1 = 2^-g = 1
+PASS path 1-2-3, W=5: hidden (1,): all-ones value 0.125 = worst 0.125 = 2^-g = 0.125
+PASS path 1-2-3, W=5: hidden (2,): all-ones value 0.0625 = worst 0.0625 = 2^-g = 0.0625
+PASS path 1-2-3, W=5: hidden (3,): all-ones value 0.125 = worst 0.125 = 2^-g = 0.125
+PASS path 1-2-3, W=5: hidden (1, 2): all-ones value 0 = worst 0 = 2^-g = 0
+PASS path 1-2-3, W=5: hidden (1, 3): all-ones value 0.015625 = worst 0.015625 = 2^-g = 0.015625
+PASS path 1-2-3, W=5: hidden (2, 3): all-ones value 0 = worst 0 = 2^-g = 0
+PASS path 1-2-3, W=5: hidden (1, 2, 3): all-ones value 0 = worst 0 = 2^-g = 0
+PASS hyperedge 123, W=3: hidden (): all-ones value 1 = worst 1 = 2^-g = 1
+PASS hyperedge 123, W=3: hidden (1,): all-ones value 0.125 = worst 0.125 = 2^-g = 0.125
+PASS hyperedge 123, W=3: hidden (2,): all-ones value 0.125 = worst 0.125 = 2^-g = 0.125
+PASS hyperedge 123, W=3: hidden (3,): all-ones value 0.125 = worst 0.125 = 2^-g = 0.125
+PASS hyperedge 123, W=3: hidden (1, 2): all-ones value 0 = worst 0 = 2^-g = 0
+PASS hyperedge 123, W=3: hidden (1, 3): all-ones value 0 = worst 0 = 2^-g = 0
+PASS hyperedge 123, W=3: hidden (2, 3): all-ones value 0 = worst 0 = 2^-g = 0
+PASS hyperedge 123, W=3: hidden (1, 2, 3): all-ones value 0 = worst 0 = 2^-g = 0
+PASS path 1-2-3-4, W=5: hidden (): all-ones value 1 = worst 1 = 2^-g = 1
+PASS path 1-2-3-4, W=5: hidden (1,): all-ones value 0.125 = worst 0.125 = 2^-g = 0.125
+PASS path 1-2-3-4, W=5: hidden (2,): all-ones value 0.0625 = worst 0.0625 = 2^-g = 0.0625
+PASS path 1-2-3-4, W=5: hidden (3,): all-ones value 0.0625 = worst 0.0625 = 2^-g = 0.0625
+PASS path 1-2-3-4, W=5: hidden (4,): all-ones value 0.125 = worst 0.125 = 2^-g = 0.125
+PASS path 1-2-3-4, W=5: hidden (1, 2): all-ones value 0 = worst 0 = 2^-g = 0
+PASS path 1-2-3-4, W=5: hidden (1, 3): all-ones value 0.0078125 = worst 0.0078125 = 2^-g = 0.0078125
+PASS path 1-2-3-4, W=5: hidden (1, 4): all-ones value 0.015625 = worst 0.015625 = 2^-g = 0.015625
+PASS path 1-2-3-4, W=5: hidden (2, 3): all-ones value 0 = worst 0 = 2^-g = 0
+PASS path 1-2-3-4, W=5: hidden (2, 4): all-ones value 0.0078125 = worst 0.0078125 = 2^-g = 0.0078125
+PASS path 1-2-3-4, W=5: hidden (3, 4): all-ones value 0 = worst 0 = 2^-g = 0
+PASS path 1-2-3-4, W=5: hidden (1, 2, 3): all-ones value 0 = worst 0 = 2^-g = 0
+PASS path 1-2-3-4, W=5: hidden (1, 2, 4): all-ones value 0 = worst 0 = 2^-g = 0
+PASS path 1-2-3-4, W=5: hidden (1, 3, 4): all-ones value 0 = worst 0 = 2^-g = 0
+PASS path 1-2-3-4, W=5: hidden (2, 3, 4): all-ones value 0 = worst 0 = 2^-g = 0
+PASS path 1-2-3-4, W=5: hidden (1, 2, 3, 4): all-ones value 0 = worst 0 = 2^-g = 0
+PASS star centre 1, W=5: hidden (): all-ones value 1 = worst 1 = 2^-g = 1
+PASS star centre 1, W=5: hidden (1,): all-ones value 0.0625 = worst 0.0625 = 2^-g = 0.0625
+PASS star centre 1, W=5: hidden (2,): all-ones value 0.125 = worst 0.125 = 2^-g = 0.125
+PASS star centre 1, W=5: hidden (3,): all-ones value 0.125 = worst 0.125 = 2^-g = 0.125
+PASS star centre 1, W=5: hidden (1, 2): all-ones value 0 = worst 0 = 2^-g = 0
+PASS star centre 1, W=5: hidden (1, 3): all-ones value 0 = worst 0 = 2^-g = 0
+PASS star centre 1, W=5: hidden (2, 3): all-ones value 0.015625 = worst 0.015625 = 2^-g = 0.015625
+PASS star centre 1, W=5: hidden (1, 2, 3): all-ones value 0 = worst 0 = 2^-g = 0
+RESULT: PASS

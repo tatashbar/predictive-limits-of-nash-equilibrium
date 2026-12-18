@@ -1,0 +1,9 @@
+m = 1: 1 labelled graphs, 2 probe sets (D, P), 3 feasible transcripts
+m = 2: 2 labelled graphs, 12 probe sets (D, P), 30 feasible transcripts
+m = 3: 8 labelled graphs, 216 probe sets (D, P), 976 feasible transcripts
+m = 4: 64 labelled graphs, 11664 probe sets (D, P), 100784 feasible transcripts
+total: 75 graphs, 11894 probe sets, 101793 transcripts (7833 distinct (graph, cell) pairs, 532 exact z3 decisions up to relabelling)
+PASS Section 8: every cell is the set of independent sets of the read zero projects inside U, shifted by the fixed ones
+PASS Theorem 6: exact Nash coverage (z3) iff every edge inside U is read (and then read zero)
+PASS Theorem 8: a probe set covers every transcript iff it covers the all-zero transcript iff it reads every edge outside D
+RESULT: PASS

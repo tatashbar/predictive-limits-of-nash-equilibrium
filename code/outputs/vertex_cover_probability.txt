@@ -1,0 +1,14 @@
+Theorem 24 bounds and Proposition 26 = direct overlap on 36 cases ok
+equality regime E=[(0, 1)]: C=199/10000 <= c_*=1/36, all-mixed report attains C, grid optimum = C ok
+equality regime E=[(0, 1), (1, 2)]: C=1000999/1000000000 <= c_*=3/500, all-mixed report attains C, grid optimum = C ok
+equality regime E=[(0, 1, 2)]: C=79983001/100000000000 <= c_*=1/216, all-mixed report attains C, grid optimum = C ok
+equalising the project probabilities at a site never lowers a target atom ok
+C(eps) for E=[(0, 1), (1, 2)]: tau=1 b=1 leading coefficient 1 ok
+C(eps) for E=[(0, 1), (1, 2), (0, 2)]: tau=2 b=3 leading coefficient 3 ok
+C(eps) for E=[(0, 1), (0, 2), (0, 3)]: tau=1 b=1 leading coefficient 1 ok
+C(eps) for E=[(0, 1, 2)]: tau=1 b=3 leading coefficient 3 ok
+C(eps) for E=[(0, 1, 2), (2, 3)]: tau=1 b=1 leading coefficient 1 ok
+C(eps) for E=[(0, 1)]: tau=1 b=2 leading coefficient 2 ok
+C(eps) for E=[(0, 1), (0, 2), (0, 3), (0, 4)]: tau=1 b=1 leading coefficient 1 ok
+all 75 labelled graphs with 1 to 4 sites at e_i = 1/65536: lower-bound report attains C(e) exactly on the 71 graphs with an edge; 20 random classified equilibria per graph stay below C(e) ok
+RESULT: PASS

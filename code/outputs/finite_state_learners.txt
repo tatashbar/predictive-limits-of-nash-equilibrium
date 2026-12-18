@@ -1,0 +1,3 @@
+Theorem 28: SCC criterion equals lasso enumeration on 400 random deterministic systems (2 labels, 2-4 states)
+300 random rational kernels (59 with period > 1): exact lim P^{kd} equals float powers; the action-law convergence test agrees with large-time laws: True
+RESULT: PASS

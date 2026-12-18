@@ -1,0 +1,20 @@
+Thm19 m=2 E=[(0, 1)] B=6 t=0 r=2 rows=9 least adaptive=None (claim None) least fixed=None (claim None) ok
+Thm19 m=2 E=[(0, 1)] B=6 t=1 r=2 rows=9 least adaptive=None (claim None) least fixed=None (claim None) ok
+Thm19 m=2 E=[(0, 1)] B=6 t=2 r=2 rows=21 least adaptive=None (claim None) least fixed=None (claim None) ok
+Thm19 m=2 E=[(0, 1)] B=6 t=3 r=1 rows=41 least adaptive=2 (claim 2) least fixed=2 (claim 2) ok
+Thm19 m=2 E=[(0, 1)] B=6 t=4 r=1 rows=67 least adaptive=2 (claim 2) least fixed=2 (claim 2) ok
+Thm19 m=2 E=[(0, 1)] B=6 t=5 r=0 rows=71 least adaptive=1 (claim 1) least fixed=1 (claim 1) ok
+Thm19 m=2 E=[(0, 1)] B=6 t=6 r=0 rows=71 least adaptive=1 (claim 1) least fixed=1 (claim 1) ok
+Thm19 m=3 E=[(0, 1), (1, 2)] B=9 t=4 r=2 rows=877 least adaptive=None (claim None) least fixed=None (claim None) ok
+Thm19 m=3 E=[(0, 1), (1, 2)] B=9 t=5 r=2 rows=2087 least adaptive=None (claim None) least fixed=None (claim None) ok
+Thm19 m=3 E=[(0, 1), (1, 2)] B=9 t=6 r=1 rows=4037 least adaptive=3 (claim 3) least fixed=3 (claim 3) ok
+Thm19 m=3 E=[(0, 1), (1, 2)] B=9 t=7 r=1 rows=6511 least adaptive=3 (claim 3) least fixed=3 (claim 3) ok
+Thm19 m=3 E=[(0, 1), (1, 2)] B=9 t=8 r=0 rows=7193 least adaptive=1 (claim 1) least fixed=1 (claim 1) ok
+Thm19 m=3 E=[(0, 1), (1, 2)] B=9 t=9 r=0 rows=7193 least adaptive=1 (claim 1) least fixed=1 (claim 1) ok
+Thm19 m=3 E=[(0, 1)] B=8 t=3 r=2 rows=235 least adaptive=None (claim None) least fixed=None (claim None) ok
+Thm19 m=3 E=[(0, 1)] B=8 t=4 r=2 rows=547 least adaptive=None (claim None) least fixed=None (claim None) ok
+Thm19 m=3 E=[(0, 1)] B=8 t=5 r=1 rows=1011 least adaptive=2 (claim 2) least fixed=2 (claim 2) ok
+Thm19 m=3 E=[(0, 1)] B=8 t=6 r=1 rows=1589 least adaptive=2 (claim 2) least fixed=2 (claim 2) ok
+Thm19 m=3 E=[(0, 1)] B=8 t=7 r=0 rows=1667 least adaptive=1 (claim 1) least fixed=1 (claim 1) ok
+Thm19 m=3 E=[(0, 1)] B=8 t=8 r=0 rows=1667 least adaptive=1 (claim 1) least fixed=1 (claim 1) ok
+RESULT: PASS

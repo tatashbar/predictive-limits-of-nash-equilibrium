@@ -1,0 +1,3 @@
+cases (weights, slack, family): 77220
+agreement with the unweighted test on every family iff all weights = 2 delta: ok
+RESULT: PASS

@@ -1,0 +1,43 @@
+-- instance path 12,23,34; lists 12,34,13: players=24 W=25 T=3
+PASS path 12,23,34; lists 12,34,13: limit y(x) as in Lemma 3 for all x
+PASS path 12,23,34; lists 12,34,13: limit strict equilibrium
+PASS path 12,23,34; lists 12,34,13: each record through round h<=T reveals nothing, one bit, or the stated list prefix
+PASS output 13 sequence 0,0,1,1 for x=1010
+PASS output 13 sequence 0,0,1,1 for x=1110
+PASS project triples 000 and 110
+PASS four strict limits fit that history
+-- instance m=2 edge 12 list 12: players=10 W=17 T=3
+PASS m=2 edge 12 list 12: limit y(x) as in Lemma 3 for all x
+PASS m=2 edge 12 list 12: limit strict equilibrium
+PASS m=2 edge 12 list 12: each record through round h<=T reveals nothing, one bit, or the stated list prefix
+PASS m=2 edge 12 list 12: exactly 2^m pure equilibria, all of the form y(x) and strict
+-- instance m=3 hyperedge 123 lists 2,13: players=14 W=17 T=3
+PASS m=3 hyperedge 123 lists 2,13: limit y(x) as in Lemma 3 for all x
+PASS m=3 hyperedge 123 lists 2,13: limit strict equilibrium
+PASS m=3 hyperedge 123 lists 2,13: each record through round h<=T reveals nothing, one bit, or the stated list prefix
+PASS m=3 hyperedge 123 lists 2,13: exactly 2^m pure equilibria, all of the form y(x) and strict
+-- instance m=3 path, list 312: players=16 W=35 T=4
+PASS m=3 path, list 312: limit y(x) as in Lemma 3 for all x
+PASS m=3 path, list 312: limit strict equilibrium
+PASS m=3 path, list 312: each record through round h<=T reveals nothing, one bit, or the stated list prefix
+-- instance random 0: m=3 H=[(1, 2, 3)] lists=[(3, 1)]: players=12 W=17 T=3
+PASS random 0: m=3 H=[(1, 2, 3)] lists=[(3, 1)]: limit y(x) as in Lemma 3 for all x
+PASS random 0: m=3 H=[(1, 2, 3)] lists=[(3, 1)]: limit strict equilibrium
+PASS random 0: m=3 H=[(1, 2, 3)] lists=[(3, 1)]: each record through round h<=T reveals nothing, one bit, or the stated list prefix
+-- instance random 1: m=4 H=[(1, 2)] lists=[(2,), (4,)]: players=14 W=9 T=2
+PASS random 1: m=4 H=[(1, 2)] lists=[(2,), (4,)]: limit y(x) as in Lemma 3 for all x
+PASS random 1: m=4 H=[(1, 2)] lists=[(2,), (4,)]: limit strict equilibrium
+PASS random 1: m=4 H=[(1, 2)] lists=[(2,), (4,)]: each record through round h<=T reveals nothing, one bit, or the stated list prefix
+-- instance random 2: m=2 H=[(1, 2)] lists=[(1,), (1, 2)]: players=12 W=17 T=3
+PASS random 2: m=2 H=[(1, 2)] lists=[(1,), (1, 2)]: limit y(x) as in Lemma 3 for all x
+PASS random 2: m=2 H=[(1, 2)] lists=[(1,), (1, 2)]: limit strict equilibrium
+PASS random 2: m=2 H=[(1, 2)] lists=[(1,), (1, 2)]: each record through round h<=T reveals nothing, one bit, or the stated list prefix
+-- instance random 3: m=4 H=[(1, 2, 3, 4)] lists=[(2, 1, 3), (3,)]: players=19 W=39 T=4
+PASS random 3: m=4 H=[(1, 2, 3, 4)] lists=[(2, 1, 3), (3,)]: limit y(x) as in Lemma 3 for all x
+PASS random 3: m=4 H=[(1, 2, 3, 4)] lists=[(2, 1, 3), (3,)]: limit strict equilibrium
+PASS random 3: m=4 H=[(1, 2, 3, 4)] lists=[(2, 1, 3), (3,)]: each record through round h<=T reveals nothing, one bit, or the stated list prefix
+PASS Prop 1: each change raises the potential by |D| (300 random networks)
+PASS Prop 1: at most 2^n-1 changes and an equilibrium after P*2^n updates
+PASS Prop 1: terminal map isotone
+PASS Prop 1: box cell identified iff least and greatest starts have equal limits
+RESULT: PASS

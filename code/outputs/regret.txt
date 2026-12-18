@@ -1,0 +1,4 @@
+(a) joint play: at most one mismatch, limit AA or BB, two limits iff the program halts: True
+(b) 65536 runs (both roles, 4 programs, 2 permissions, all 2^12 opponent sequences): prefix regret <= 2 and every epoch within ln2/eta + l*eta/2: True
+sum of epoch bounds <= 6 sqrt(T+1) for T = 2^K - 1, K <= 20: True
+RESULT: PASS

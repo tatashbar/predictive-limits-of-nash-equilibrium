@@ -1,0 +1,7 @@
+eventual-law matrix F agrees with float matrix powers: True
+identical instances with at least two different edge matrices: 108
+random promise instances: 212 declared identical (all enumerated lasso laws equal), 38 declared different (witness schedule verified)
+wait-forever example: procedure finds a difference: True | prefix+round-robin tails all switch: True | (AABB)^omega never switches: True
+Section 38 example: prod_{j<60}(1-2^-j) = 0.2887880950866024 ; lower bound (1/2)(1 - sum_{j>=2} 2^-j) = 1/4 > 0: True
+identity E[q_i+q_j-1{i=j}] = |q|^2-|p-q|^2: checked on 200 rational pairs
+RESULT: PASS

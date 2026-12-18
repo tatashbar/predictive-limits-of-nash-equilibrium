@@ -1,0 +1,283 @@
+{
+  "title": "The Predictive Limits of Nash Equilibrium: Learning, Information, and Equilibrium Selection",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-18",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>The Limits of Economic Policy — Research Series, Paper V.</p><p>An observer knows a game and how players revise their actions, and sees part of the play. How well can the selected equilibrium be predicted, by any forecast or by one Nash equilibrium? Loss is worst-case total variation. For coordination networks of matched pairs and unanimous projects, we give both forecasts' exact loss at every observation budget, a stable-set criterion for factorization of the Nash loss, and exact or two-sided results for tolerance, relabelings and revision rates. When every player must move within a known window, we give the exact unrestricted loss at every time in the first window, which adaptive purchases cannot lower; for a single Nash forecast, adaptivity can lower the budget for beating loss one by an unbounded factor. With only the order hidden, reachability of a strict equilibrium on odd-degree bipartite majority networks is NP-complete, and counting the reachable equilibria is #·NP-complete under metric reductions. For finite-state stochastic learners that stabilize almost surely, bounded delays allow a finite identification test; in a fixed three-player game with a public clock of period two, fixed-accuracy approximation fails when the window grows from three to four calls, and under fairness alone zero loss is undecidable. This is Paper V of the series \"The Limits of Economic Policy\", which has seven papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI) and Claude Fable 5.2 (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs and the first version of the text were obtained with Astra; separate checks, made with Claude Fable 5.2, went through the proofs, recomputed the printed numbers, in exact arithmetic where possible, and compared the cited results with their sources, and led to corrections (the horizon of Theorem 4 was put into its statement, the graph-theoretic hypotheses of the second part of Theorem 7 and the definitions used in Theorem 12 were stated, the record observed in the proof of Theorem 11 was stated, the time bound of Proposition 1 and the thresholds and the counting reduction in the proof of Proposition 5 were made precise, the ordering step in the proof of Theorem 23 was rewritten, the error term of Proposition 25 was stated, the observation times after the first window were treated after Theorem 18, the statements of Theorems 28, 29 and 30 were made more exact and the proof of Theorem 29 was completed for zero error, the decoding convention in the proof of Theorem 30 was fixed, the claims of the abstract and of the comparison of schedule models in Section 38 were brought to the strength of the theorems, the counts of checks quoted in the text were tied to the programs of the repository that print them, and credits to earlier work were added, among them that Proposition 13 is a known result and that the one-sweep core of Theorem 14 is known). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The programs and their saved outputs are at https://github.com/tatashbar/predictive-limits-of-nash-equilibrium; README.md gives the commands.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper, saved outputs and text CC BY 4.0; programs MIT.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "equilibrium selection",
+    "best-response dynamics",
+    "coordination networks",
+    "minimax prediction",
+    "observation design",
+    "computational complexity",
+    "probabilistic automata"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/S0304-3975(98)00158-3",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.geb.2009.08.004",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/TAC.2024.3371882",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25374272",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25374124",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25372833",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-319-24318-4_10",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/2108242.2108243",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0304-3975(02)00395-X",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.46298/dmtcs.2314",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3982/TE1808",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/game.1993.1023",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2951491",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/1552285.1552287",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1287/moor.2020.1116",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.automatica.2017.07.012",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0095-8956(75)90041-6",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/SFCS.1989.63519",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s11750-020-00554-1",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/jcss.1997.1504",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0304-3975(76)90059-1",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-642-14162-1_44",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.tcs.2014.09.010",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/esa.2026.10036",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1257/000282803322655581",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.geb.2005.09.007",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00182-023-00837-4",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/203610.203611",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1609/aaai.v25i1.7884",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jeconom.2019.02.009",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2951777",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-642-22110-1_42",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0022-0000(88)90039-6",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-642-04420-5_20",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/inco.1994.1009",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-030-45231-5_27",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3934/dcdss.2011.4.1533",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0004-3702(02)00378-8",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2938316",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1073/pnas.2305349120",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/game.1996.0044",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/1969529",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.ICALP.2020.90",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/0221017",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0304-3975(79)90044-6",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0304-4068(90)90005-T",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2951778",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/tatashbar/limits-of-economic-aggregation",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/tatashbar/limits-of-market-stability",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/tatashbar/limits-of-mechanism-design",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/tatashbar/predictive-limits-of-nash-equilibrium",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0",
+  "language": "eng"
+}

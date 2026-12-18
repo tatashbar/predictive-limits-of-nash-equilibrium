@@ -1,0 +1,45 @@
+all labelled graphs with 1..5 sites and an edge: 1094 graphs ok
+m=6 E=[(0, 3), (0, 4), (0, 5), (1, 5), (3, 5), (4, 5)] adaptive=5 formula3=5 ok
+m=6 E=[(0, 1), (0, 3), (0, 4), (1, 3), (1, 5), (2, 3), (4, 5)] adaptive=6 formula3=6 ok
+m=6 E=[(1, 2), (1, 3), (1, 4), (2, 4), (2, 5)] adaptive=5 formula3=5 ok
+m=6 E=[(0, 2), (1, 4), (2, 5)] adaptive=5 formula3=5 ok
+m=6 E=[(0, 3), (0, 4), (3, 4), (3, 5)] adaptive=4 formula3=4 ok
+m=6 E=[(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 5), (2, 5)] adaptive=6 formula3=6 ok
+m=6 E=[(0, 3), (1, 2), (1, 3), (1, 4), (2, 3), (4, 5)] adaptive=6 formula3=6 ok
+m=6 E=[(0, 3), (0, 4), (0, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5)] adaptive=5 formula3=5 ok
+m=6 E=[(1, 3), (1, 5)] adaptive=3 formula3=3 ok
+m=6 E=[(0, 1), (1, 3), (2, 5), (4, 5)] adaptive=5 formula3=5 ok
+m=6 E=[(1, 4)] adaptive=2 formula3=2 ok
+m=6 E=[(0, 1), (0, 4), (1, 4), (2, 5)] adaptive=5 formula3=5 ok
+m=6 E=[(0, 1), (0, 4), (2, 5), (3, 4), (4, 5)] adaptive=6 formula3=6 ok
+m=6 E=[(0, 1), (0, 5), (1, 4), (2, 3), (2, 4)] adaptive=6 formula3=6 ok
+m=6 E=[(0, 1), (0, 2), (0, 3), (0, 5), (1, 5), (2, 3), (3, 5)] adaptive=5 formula3=5 ok
+m=6 E=[(0, 1), (3, 4), (3, 5), (4, 5)] adaptive=5 formula3=5 ok
+m=6 E=[(0, 2), (1, 3)] adaptive=4 formula3=4 ok
+m=6 E=[(0, 1), (1, 3), (2, 5)] adaptive=5 formula3=5 ok
+m=6 E=[(0, 1), (0, 2), (1, 3), (2, 4), (3, 5)] adaptive=6 formula3=6 ok
+m=6 E=[(0, 2), (1, 3), (2, 4), (3, 5)] adaptive=5 formula3=5 ok
+m=6 E=[(0, 1), (1, 3), (1, 4)] adaptive=4 formula3=4 ok
+m=6 E=[(0, 2), (0, 3), (0, 4), (1, 5), (2, 3), (2, 4)] adaptive=6 formula3=6 ok
+m=6 E=[(1, 2), (1, 3), (1, 4), (2, 4), (2, 5)] adaptive=5 formula3=5 ok
+m=6 E=[(0, 3), (0, 4), (1, 2), (2, 3), (3, 5), (4, 5)] adaptive=6 formula3=6 ok
+m=6 E=[(0, 5), (1, 2), (2, 3), (2, 5), (3, 5)] adaptive=5 formula3=5 ok
+m=7 E=[(0, 1), (0, 4), (0, 5), (1, 5), (2, 3), (3, 6)] adaptive=6 formula3=6 ok
+m=7 E=[(0, 1), (0, 5), (1, 2), (1, 5), (2, 4), (2, 6), (4, 5), (5, 6)] adaptive=6 formula3=6 ok
+m=7 E=[(0, 6), (1, 4), (1, 5), (2, 3), (2, 5), (3, 4), (5, 6)] adaptive=7 formula3=7 ok
+m=7 E=[(0, 3), (0, 5), (1, 4), (1, 6), (2, 5), (5, 6)] adaptive=7 formula3=7 ok
+m=7 E=[(0, 1), (0, 3), (0, 4), (1, 2), (1, 4), (2, 4), (3, 5), (3, 6)] adaptive=7 formula3=7 ok
+m=7 E=[(0, 2), (0, 3), (0, 6), (1, 3), (1, 4), (2, 5), (3, 6)] adaptive=7 formula3=7 ok
+m=7 E=[(0, 3), (0, 4), (0, 5), (0, 6), (1, 3), (1, 4), (1, 6), (2, 3), (2, 5), (4, 6), (5, 6)] adaptive=7 formula3=7 ok
+m=7 E=[(0, 2), (0, 6), (3, 5)] adaptive=5 formula3=5 ok
+stars s=1 d=2: adaptive (abstract recursion) = 3, claimed 2s+d-1 = 3, fixed claimed s(d+1) = 3 ok
+stars s=1 d=3: adaptive (abstract recursion) = 4, claimed 2s+d-1 = 4, fixed claimed s(d+1) = 4 ok
+stars s=2 d=2: adaptive (abstract recursion) = 5, claimed 2s+d-1 = 5, fixed claimed s(d+1) = 6 ok
+stars s=2 d=3: adaptive (abstract recursion) = 6, claimed 2s+d-1 = 6, fixed claimed s(d+1) = 8 ok
+stars s=3 d=2: adaptive (abstract recursion) = 7, claimed 2s+d-1 = 7, fixed claimed s(d+1) = 9 ok
+table s=d=2: fixed 6 adaptive 5 ok
+table s=d=5: fixed 30 adaptive 14 ok
+table s=d=10: fixed 110 adaptive 29 ok
+table s=d=100: fixed 10100 adaptive 299 ok
+r = 0: least budget = tau(H) on all graphs with <= 5 sites ok
+RESULT: PASS

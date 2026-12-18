@@ -1,0 +1,6 @@
+Part A (h_s chain to s=300, identities to s=60): ok
+Part B: formula (2) = adaptive recursion on 945 cases (m<=10) ok
+m=4 r=2  M_k for k=0..2m: [16, 16, 16, 14, 11, 8, 6, 4, 4]
+m=6 r=3  M_k for k=0..2m: [64, 64, 64, 64, 60, 52, 42, 32, 22, 16, 12, 8, 8]
+m=8 r=4  M_k for k=0..2m: [256, 256, 256, 256, 256, 248, 228, 198, 163, 128, 88, 64, 44, 32, 24, 16, 16]
+RESULT: PASS

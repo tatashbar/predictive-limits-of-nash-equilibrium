@@ -1,0 +1,1117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={The Predictive Limits of Nash Equilibrium: Learning, Information, and Equilibrium Selection},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{{\normalsize The Limits of Economic Policy --- Research Series, Paper V\thanks{This paper is Paper V of the research series \emph{The Limits of Economic Policy}. All seven papers of the series are work in progress; for the most recent version of each, readers should check its GitHub repository: Paper~I, \emph{The Limits of Economic Reform}, \url{https://github.com/tatashbar/limits-of-economic-reform}; Paper~II, \emph{The Limits of Rational Expectations}, \url{https://github.com/tatashbar/limits-of-rational-expectations}; Paper~III, \emph{The Limits of Policy Counterfactuals}, \url{https://github.com/tatashbar/limits-of-policy-counterfactuals}; Paper~IV, \emph{The Limits of Economic Aggregation}, \url{https://github.com/tatashbar/limits-of-economic-aggregation}; Paper~V, \emph{The Predictive Limits of Nash Equilibrium}, \url{https://github.com/tatashbar/predictive-limits-of-nash-equilibrium}; Paper~VI, \emph{The Limits of Market Stability}, \url{https://github.com/tatashbar/limits-of-market-stability}; Paper~VII, \emph{The Limits of Mechanism Design}, \url{https://github.com/tatashbar/limits-of-mechanism-design}.}}\\[1.2ex] The Predictive Limits of Nash Equilibrium\\[0.6ex] \large Learning, Information, and Equilibrium Selection}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 18 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/predictive-limits-of-nash-equilibrium}.}}
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent An observer knows a game and how players revise their actions, and sees part of the play. How well can the selected equilibrium be predicted, by any forecast or by one Nash equilibrium? Loss is worst-case total variation. For coordination networks of matched pairs and unanimous projects, we give both forecasts' exact loss at every observation budget, a stable-set criterion for factorization of the Nash loss, and exact or two-sided results for tolerance, relabelings and revision rates. When every player must move within a known window, we give the exact unrestricted loss at every time in the first window, which adaptive purchases cannot lower; for a single Nash forecast, adaptivity can lower the budget for beating loss one by an unbounded factor. With only the order hidden, reachability of a strict equilibrium on odd-degree bipartite majority networks is NP-complete, and counting the reachable equilibria is \#$\cdot$NP-complete under metric reductions. For finite-state stochastic learners that stabilize almost surely, bounded delays allow a finite identification test; in a fixed three-player game with a public clock of period two, fixed-accuracy approximation fails when the window grows from three to four calls, and under fairness alone zero loss is undecidable. This is Paper~V of the series ``The Limits of Economic Policy'', which has seven papers; the footnote on page~1 lists them with their repositories. The paper has not yet been peer reviewed.
+\end{abstract}
+
+\noindent\textbf{JEL:} C72, C73, D83, C63. \quad \textbf{Keywords:} equilibrium selection, best-response dynamics, coordination networks, minimax prediction, observation design, computational complexity, probabilistic automata.
+
+\section*{Introduction}
+
+\paragraph{The question.} An observer knows a game and the rule by which players revise their actions, and sees part of the early play. How much of that history is needed to predict the equilibrium that play eventually selects? We compare two kinds of forecasts: unrestricted forecasts, which may be any probability law on action profiles, and forecasts that must themselves be one Nash equilibrium of the game, scored as the product law it induces. Loss is total variation distance, taken in the worst case over all initial play and hidden inputs that fit the record (Section~\ref{e:sec1}). In the two-player coordination game of Section~\ref{e:sec1}, one ambiguous record already separates the classes: the best unrestricted forecast loses $1/2$, the best single Nash forecast (the mixed equilibrium) loses $8/9$, and a pure equilibrium loses $1$.
+
+\paragraph{The results.} The first item holds for weighted coordination networks with symmetric links; most of the others are for coordination networks of a specified kind: heavy pairs of agents who strictly prefer to match, unanimous group projects, and observation chains that make early histories reveal chosen initial bits (Sections~\ref{e:sec4} and~\ref{e:sec5}).
+\begin{enumerate}
+\item With a known periodic schedule and inertia at ties, a filtering test decides which equilibria a record leaves possible (Proposition~\ref{e:prop1}), and the exact loss on a record is $1-1/M$ for $M$ possible pure limits against one minus the best common product mass for a Nash forecast (Proposition~\ref{e:prop2}).
+\item For purchases of histories before any project decision, the least worst-case loss at every budget and the least budget for every loss are given by an explicit minimization over purchases for both forecast classes; a fixed design attains the adaptive optimum (Theorem~\ref{e:thm4}). Deciding whether a single Nash forecast can beat loss one with single readings is NP-complete (Section~\ref{e:sec7}), and conditioning on one sweep of observers gives coNP- and $\#\mathrm P$-complete problems (Proposition~\ref{e:prop5}).
+\item After project decisions are read, the Nash value is a max-min over the independent sets of a forbidden family (Theorem~\ref{e:thm6}); it factorizes across sites exactly when an explicit vector lies in the stable-set polytope, which holds for bipartite forbidden graphs and fails for odd cycles among the sites with a varying project when the pair weight is large (Theorem~\ref{e:thm7}).
+\item Edge probes in a fixed design never help, and even adaptively the least budget for a Nash forecast below loss one is the minimum vertex cover size (Theorem~\ref{e:thm8}); adaptive project readings can raise the guaranteed Nash mass by the factor $2^{(t+2)\lfloor t/2\rfloor}$ on a hub network with $t$ hubs, for budgets in a stated range (Theorem~\ref{e:thm9}).
+\item Allowing approximate (well-supported) equilibria with tolerance $\kappa$ after a small perturbation of the project thresholds changes the least budget at two explicit thresholds of $\kappa$ (Theorem~\ref{e:thm10}). Requiring a forecast that respects the symmetries of the record can cost a positive amount (Theorem~\ref{e:thm11}, a seven-player example with Nash risk $31/32$ against one for equivariant rules), but costs nothing on the pair and project networks (Theorems~\ref{e:thm21} and~\ref{e:thm22}). A family of odd complete graphs gives the exact cost of continuity in a parameter of the game (Theorem~\ref{e:thm12}). Noisy readings and logit revision noise are treated in Section~\ref{e:sec15}.
+\item When the order of moves is hidden, two monotone passes decide identification on weighted coordination networks with fair schedules (Proposition~\ref{e:prop13}, an application of the extremal argument of Arditti, Como, Fagnani and Vanelli, 2024, and Neary, 2026, after filtering the record); with the initial profile known and only the order hidden, reachability of a strict equilibrium is NP-complete on odd-degree bipartite majority networks (Theorem~\ref{e:thm14}; its one-sweep core is the permutation-existence result of Barrett et al., 2003b), counting the reachable equilibria is $\#\!\cdot\!\mathrm{NP}$-complete under metric reductions (Theorem~\ref{e:thm15}), and the longest shortest improving path to a specified reachable equilibrium is of order $n^2$ for $n$ players (Theorem~\ref{e:thm16}).
+\item If every player must move within a known window of $B$ ticks, the exact unrestricted loss at every observation time in the first window is formula~\eqref{e:eq2}, attained by fixed and by adaptive purchases alike (Theorem~\ref{e:thm18}); for a single Nash forecast the least budget to beat loss one is given exactly, by formula~\eqref{e:eq3} when at most one pair can still be unsettled (Theorem~\ref{e:thm19}), and on disjoint stars the adaptive budget is smaller than the fixed one by an unbounded factor (Proposition~\ref{e:prop20}).
+\item With independent revision rates known only up to intervals, the best single Nash forecast is given by a sorting rule (Theorem~\ref{e:thm23}); on networks with projects its overlap lies between $\min\{C(e),c_*\}$ and $C(e)$, where $C(e)$ is the probability that a random set meets every project, with equality when $C(e)\le c_*$ (Theorem~\ref{e:thm24}). Propositions~\ref{e:prop25} and~\ref{e:prop26} and Theorem~\ref{e:thm27} treat observation in continuous time, general rate intervals and the order of the limits in time and noise.
+\item For finite-state learners, eventual profiles under hidden fair orders are decided by a test on strongly connected components (Theorem~\ref{e:thm28}). For stochastic learners that stabilize almost surely under bounded delays, equality of the limiting laws across hidden orders is decidable (Theorem~\ref{e:thm29}). In a fixed three-player game with a public clock of period two, for rules whose paths stabilize at a strict equilibrium with at most one change per player, both radii are computable at window $B=3$, while at $B=4$ no algorithm achieves any fixed additive error below $1/4$ (unrestricted) or $1/2$ (Nash) (Theorem~\ref{e:thm30}); under fairness alone even zero loss is undecidable (Theorem~\ref{e:thm31}). A programmable no-regret procedure gives a separate undecidability result (Proposition~\ref{e:prop32}).
+\end{enumerate}
+
+\paragraph{What a follow-up observation can buy.} Consider ten disjoint groups, each with a center and ten peripheral sites, observed under a hidden schedule when at most one pair can still be waiting to move. For a single Nash forecast to beat worst-case loss one, that is, to give the selected outcome positive probability on every record, a fixed set of purchases needs 110 histories, while an adaptive policy needs exactly 29 (Proposition~\ref{e:prop20} with ten stars of ten leaves). Beating loss one is a weak target; the example shows how much a follow-up question can be worth for it.
+
+\paragraph{Limits.} Sections~\ref{e:sec4} to~\ref{e:sec13} and the deadline results concern the constructed networks only: heavy pairs with a pair weight above the stated bounds, unanimous projects (weighted in Section~\ref{e:sec26}), the observation chains, all initial bits admissible, deterministic (possibly adaptive) purchases, and the worst case over starts and orders. A Nash forecast is one equilibrium of the whole game, including the observation players; a randomized draw of pure reports is a different problem (Section~\ref{e:sec1}). Theorem~\ref{e:thm4} concerns histories before the first project decision. In Theorem~\ref{e:thm7} the odd-cycle failure is for large pair weights; for each weight the exact test is membership in the stable-set polytope. Theorem~\ref{e:thm10} gives the full risk only for large tolerance, and Theorems~\ref{e:thm11} and~\ref{e:thm12} rest on one example and one family. The hardness results are worst-case results for exact answers on constructed subclasses; they say nothing about approximation at a fixed tolerance except where stated (Theorem~\ref{e:thm30}). The negative results for learners allow programmable rules and do not concern any particular classical learning rule.
+
+\paragraph{Earlier work.} Selection theory chooses among equilibria by criteria (Harsanyi and Selten, 1988), by incomplete-information perturbations (Carlsson and van Damme, 1993) or by long-run noise (Kandori, Mailath and Rob, 1993; Young, 1993; Blume, 1993); Bergemann and Morris (2016) characterize outcomes across information structures, and Jun and Pinkse (2020) bound counterfactual outcome probabilities under an unknown selection and compare point predictions. The finite improvement property is due to Monderer and Shapley (1996), monotone extremal equilibria to Milgrom and Roberts (1990) and Vives (1990), and the two monotone passes that give the least and greatest equilibria reachable by asynchronous best responses to Arditti, Como, Fagnani and Vanelli (2024) and Neary (2026). Barrett, Hunt, Marathe, Ravi, Rosenkrantz and Stearns (2003b) show that the existence of a one-sweep update order between two configurations is NP-complete for symmetric threshold functions, and counting fixed points of threshold networks is $\#\mathrm P$-complete (Adam, Dahleh and Ozdaglar, 2012). The worst-case radius of information is classical (Novak and Wo\'zniakowski, 2008). The finite tests for stochastic learners combine safe-support cycles (Chadha, Sistla and Viswanathan, 2009) and row-span bases (Tzeng, 1992; Kiefer, Murawski, Ouaknine, Wachter and Worrell, 2011), and the negative results transfer the undecidability of emptiness and of value approximation for probabilistic automata (Condon and Lipton, 1989; Madani, Hanks and Condon, 2003; Rote, 2024). What this paper adds is the exact worst-case loss of unrestricted and of single Nash forecasts for coordination networks with pair and project players, as a function of observation budgets, deadlines, tolerance, relabelings and revision rates; the stable-set criterion for factorization; the NP-completeness of reachability and the $\#\!\cdot\!\mathrm{NP}$-completeness of counting for strict equilibria of odd-degree bipartite majority games under hidden orders; the quadratic bound on shortest witnesses; and the transfer of automaton undecidability to a fixed three-player game with sharp error constants. Section~\ref{e:sec39} gives the comparisons, and the paragraph ``Earlier work'' of Section~\ref{e:sec40} says how each source was seen.
+
+\paragraph{Order of the text.} Sections~\ref{e:sec1} to~\ref{e:sec15} treat a known order of moves: the forecast problem, the constructed networks, observation budgets, adaptive purchases, tolerance, symmetry, continuity and noise. Sections~\ref{e:sec16} to~\ref{e:sec26} remove knowledge of the order. Sections~\ref{e:sec27} to~\ref{e:sec38} address revision rates, stochastic adjustment and computability. Section~\ref{e:sec39} relates the results to earlier work. Section~\ref{e:sec40} says how this work was carried out, states for each result what is proved and what was checked by a program, and lists the limits and the open questions. Every budget result specifies the experiment and its cost, and all results are conditional on the stated classes of games and learners.
+
+\section{What has to be predicted?}\label{e:sec1}
+Fix a finite game $G$ with action profiles $\mathcal A$ and payoffs in $[0,1]$. An admissible state specifies initial play and any unobserved inputs to the announced dynamics. In Sections~\ref{e:sec1}--\ref{e:sec15}, the baseline record $z$ contains $G$, the schedule and selected actions. Section~\ref{e:sec16} removes the schedule. There is no cross-game pooling. For convergent deterministic play $x^t$ the target is $q=\delta_{\lim_t x^t}$. With stochastic behavior the target is the limiting law, when it exists. Section~\ref{e:sec15} also studies finite-time laws.
+
+A forecast is a deterministic function of the record. It takes values either in all laws on $\mathcal A$ or in the set of product laws induced by mixed Nash equilibria of $G$, including pure ones. We write $U$ and $N$ for these restrictions. Loss is $d_{\mathrm{TV}}(p,q)=\frac12\sum_a|p(a)-q(a)|$. We minimize the supremum over all admissible states, also over games when a class is specified. A randomized draw of a Nash report, scored after the draw, would define a different problem. In particular it could reproduce unrestricted performance on pure equilibrium targets.
+
+\paragraph{The two-player stress test.}
+Payoffs to both players are $1$ at $AA$, $1/2$ at $BB$ and zero otherwise. Against probability $p$ of $A$, the difference between $A$ and $B$ is $(3p-1)/2$. The two matching profiles are strict equilibria. If one player mixes, the opponent must use $p=1/3$ and must therefore mix too. This gives the only remaining equilibrium, with masses $(1,2,2,4)/9$ in the order $AA,AB,BA,BB$.
+
+Update player 1 first, then player 2, repeatedly. The first copies the second and the profile freezes. Initial states $AA$ and $AB$ have the same observed first action $A$ at date zero and opposite limits. Seeing player 2's initial action identifies the limit. Equivalently, an initial myopic choice by player 2 can be induced by a subjective belief on either side of $1/3$.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Forecast constraint & Optimal report on the ambiguous record & Worst loss\\
+\midrule
+Any law & $(\delta_{AA}+\delta_{BB})/2$ & $1/2$\\
+One Nash equilibrium & Independent mixing with $p=1/3$ & $8/9$\\
+One pure equilibrium & Either match & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, loss to a point mass at $a$ is $1-p(a)$. A lottery on the two matches is a correlated equilibrium, since each recommendation implies a matching opponent. It is not a product distribution.
+
+\paragraph{Convergence is a separate prediction.}
+Simultaneous responses swap the two actions. A mismatch cycles forever. With the entire initial profile visible this cycle is perfectly predictable. We mark failure of a point limit by a distinct symbol $\bot$, never a Nash equilibrium. With no initial information the three targets $AA,BB,\bot$ give augmented unrestricted loss $2/3$. A Nash-only report assigns $\bot$ zero and loses one if a cycle is possible. The cycle's time average puts half on each mismatch. That law is neither a Nash product nor a point limit.
+
+\section{Reachability from behavioral primitives}\label{e:sec2}
+Players on an undirected weighted network choose $x_i\in\{0,1\}$. For $w_{ij}=w_{ji}\ge0$, $w_{ii}=0$, and thresholds $\theta_i$, set
+\[
+ D_i(p)=\sum_j w_{ij}p_j-\theta_i,\qquad
+ u_i(x)=\tfrac12+\frac{2x_i-1}{2L}D_i(x).
+\]
+Take a common $L\ge1$ at least $\max_i (|\theta_i|+\sum_jw_{ij})$. Thus the payoff difference at independent marginal vector $p$ is $D_i(p)/L$. Each player best responds to current play when called and stays on ties. A known finite update word containing every player repeats. Phase is part of the public specification. Initial profiles lie in a declared subset $X$, often a box. No persistent beliefs or extra signals are needed. An initial belief may explain an initial action without changing subsequent responses.
+
+\begin{proposition}[Exact basin test]\label{e:prop1}
+Let $n$ be the number of players and $P$ the period length of the update word. Every play of the repeated word, with inertia at ties, reaches a pure Nash equilibrium within $P2^n$ updates. Write $F_t$ for the composition of the first $t$ updates and $B(x)$ for the eventual profile. For observed coordinates $z_{it}$ form
+\[
+ X_z=X\cap\bigcap_{(i,t)\ {\rm seen}}\{x:(F_t(x))_i=z_{it}\},
+ \qquad \mathcal K_z=\{F_{P2^n}(x):x\in X_z\}.
+\]
+A pure equilibrium $a$ is reachable given $z$ iff $X_z\cap B^{-1}(a)$ is nonempty. Both forecast classes have zero error iff every feasible $\mathcal K_z$ is a singleton. For an observation cell with a least and greatest feasible start, it suffices to compare the limits of those two starts.
+\end{proposition}
+\begin{proof}
+A change strictly increases $\Phi(x)=\sum_{i<j}w_{ij}x_ix_j-\sum_i\theta_i x_i$ by the raw gain. There can be at most $2^n-1$ changes. A full period without change certifies an equilibrium, so each change comes within $P$ updates of the previous one. This proves the time bound, including inertia at ties. Each coordinate update is increasing in the weak order, including its dependence on its own previous action when indifferent. Compositions and the terminal map are therefore isotone. The two extreme limits bound every other limit. A common target can be reported, and distinct targets cannot be reported with zero loss on the same record.
+\end{proof}
+
+Both steps are standard: the potential argument is that of potential games (Monderer and Shapley, 1996), and the comparison of extreme starts uses the monotonicity of best responses in games with strategic complements (Milgrom and Roberts, 1990; Vives, 1990).
+
+This is a finite algorithm. Enumerate the starts or propagate constraints backward through the updates and retain each distinct terminal profile once. For a candidate box, a coordinate outside the two simulated bounds rules out the box. If the limits coincide, only feasibility of the history remains to be checked. A mixed history can remove the corners, as when an OR reading is one and an AND reading is zero. The remaining inputs $01,10$ have no least element. Replacing them by their bounding box can give false answers.
+
+\paragraph{Beyond the baseline.} For any deterministic finite-state rule, add memory and phase to the state and stop at the first repetition. Inspect the action projection of the cycle for constancy, and check deviations at any constant limit. Cycle length in the augmented state alone does not decide convergence. Dropping fairness can freeze a mismatch. Dropping inertia can allow flips forever even in a game of constant payoffs.
+
+\section{The exact loss on an observation cell}\label{e:sec3}
+For a feasible record let $Q_z$ be the set of target laws and $\mathcal P_z$ the allowed reports. Suppose $\mathcal P_z$ is nonempty and compact, as it is for both baseline restrictions. With unrestricted choice of a function on records,
+\[
+ R^*=\sup_z\min_{p\in\mathcal P_z}\sup_{q\in Q_z}d_{\mathrm{TV}}(p,q).
+\]
+Each fixed report faces its entire cell. Conversely choose a minimizing report separately on each cell. The objective is 1-Lipschitz in $p$ even when the supremum is unattained. Closing $Q_z$ makes no difference. There is no interchange of a limit and an optimization. Finite games here have finite deterministic records at each fixed horizon. For an arbitrary index of games this is a pointwise selection without an extra measurability or continuity constraint.
+
+\begin{proposition}[Pure limits and Nash certificates]\label{e:prop2}
+For $M=|\mathcal K_z|$ distinct pure limits the two conditional risks are
+\[
+ R_U(z)=1-\frac1M,\qquad
+ R_N(z)=1-\max_{p\in\mathrm{NE}(G)}\min_{a\in\mathcal K_z}P_p(a),\qquad
+ P_p(a)=\prod_i p_i(a_i).
+\]
+Here $p_i(1)=p_i$ and $p_i(0)=1-p_i$ for a binary player. A pair of targets differing in $s$ coordinates gives $R_N(z)\ge1-2^{-s}$.
+\end{proposition}
+\begin{proof}
+The adversary can use a least-mass target, whose mass is at most $1/M$. Uniform mass on the targets attains this guarantee. For a product law, the geometric mean of the two atom masses contains a factor $\sqrt{p_i(0)p_i(1)}\le1/2$ at each differing coordinate. Other factors are at most one. The Nash identity follows from loss against a point mass.
+\end{proof}
+For example $M=3$ gives $2/3$ although the diameter is one. The unrestricted report is implementable by an external lottery. A single mixed equilibrium generally assigns mass to other profiles too. The value $R^*$ is the worst-case radius of information of optimal recovery (Novak and Wo\'zniakowski, 2008, Section~4.1), and the unrestricted part of Proposition~\ref{e:prop2} is that radius for point-mass targets. Jun and Pinkse (2020) bound counterfactual outcome probabilities in games with multiple equilibria and compare point predictions within the identified set, including minmax ones. The restriction to a single Nash report is what is added here.
+
+\paragraph{A finite procedure for all the threshold networks.}
+For each assignment of statuses $0,1,*$ to the players impose $p_i=0,D_i\le0$ for status 0, $p_i=1,D_i\ge0$ for status 1, and $D_i=0,\,0\le p_i\le1$ for $*$. These closed polytopes cover exactly the equilibrium set. Maximize a common lower bound on $\sum_i\log p_i(a_i)$ for all targets in each, with $\log0=-\infty$. These are concave objectives in hypograph form. If no point on a face gives every target positive mass, that face guarantees zero. For rational data the alternative inequalities $P_p(a)\ge v$ are polynomial, so real quantifier elimination also gives an exact decision test. No efficiency is claimed. If a zero occurs in a required factor, the minimum log score for that vector is $-\infty$. Compactness is applied to probabilities, where the objective is continuous.
+
+For general laws $Q_z$, the unrestricted problem on a finite cell is a linear program by introducing absolute-value bounds for each target. Zero error requires all target laws to coincide and that common law to be allowed. With mixed or noisy targets, a correct distributional forecast can still leave the realized profile highly uncertain.
+
+\section{Joint decisions and early observations}\label{e:sec4}
+Consider $m\ge1$ local pairs of agents. Each pair benefits strongly from matching. A project shared by several sites is adopted only with unanimous participation. Let $V=[m]$, let $H=(V,\mathcal E)$ be any hypergraph with $|e|\ge2$, and set $d_i=|\{e:i\in e\}|$. Fix any finite family $\mathcal S$ of ordered nonempty subsets of $V$. Each creates one player whose early history reveals its list of local choices, one per round.
+
+\paragraph{Players and incentives.}
+Join $a_i$ to $b_i$ by an edge of weight $W$. For each $e$ join a player $f_e$ to each $b_i$ with $i\in e$ by unit edges. Thresholds are $W/2$ at $a_i$, $(W+d_i)/2$ at $b_i$, and $|e|-1/2$ at $f_e$. All links, including those below, are undirected. Write $D_i^{\rm out}$ for the extra incident weight at $b_i$ from the observation construction. Choose
+\[
+ W>2\max_i(d_i+D_i^{\rm out}),\qquad W\ge 2\max_i d_i+1 .
+\]
+At any pure state, $a_i$ and $b_i$ each strictly prefer copying the other, whatever the other neighbors do. At a mixed equilibrium, the extra neighbors will all play zero.
+
+For each list $S=(i_1,\ldots,i_k)$ create an output player with threshold $1/2$. For position $j$ make a player that responds to $b_{i_j}$ and a common player $c$ by AND. Send its action through a chain of $j-1$ copy players of its own to the output. The last edge into the output has weight one. Working backward, a copy or AND player with downstream weight $v$ gets weight $l=2v+1$ on each input, and threshold $l/2$ or $3l/2$, respectively. Thus even a downstream one cannot change the intended response. Player $c$ has threshold one above its incident weight. Omit $c$ if unused or keep it as an isolated player. The construction uses $O(m+|\mathcal E|+1+\sum_S |S|^2)$ players and polynomial bit length. Adding singleton lists connects all sites if desired.
+
+\paragraph{Schedule and admissible initial play.}
+Initially $b_i=x_i$ for arbitrary $x\in\{0,1\}^m$, $c=1$ and everyone else plays zero. A period consists of $T=1+\max_S|S|$ rounds (empty maximum zero) followed by one update of every $f_e$. Each round visits outputs, then copies in decreasing distance from their AND source, then AND sources, $c$, all $a_i$, and all $b_i$. Fix an order within each group. Repeat forever. The schedule and all thresholds are observed.
+
+This schedule separates early histories from subsequent project decisions. The separation is a modeling choice. Section~\ref{e:sec10} quantifies the effect of lifting it. No player reads the latent state directly. Each uses only its own payoff comparison on neighboring actions.
+
+\paragraph{Why the pair weights matter.}
+For example, if $a_i=0$, the most that all other neighbors can supply to $b_i$ is $d_i+D_i^{\rm out}<(W+d_i)/2$. If $a_i=1$, the single link supplies $W>(W+d_i)/2$. These inequalities hold even if the other agents mix. When $a_i$ mixes, the much smaller project links matter for its partner's indifference condition.
+
+\section{Which choices does a record reveal?}\label{e:sec5}
+\begin{lemma}[Behavior and observability]\label{e:lem3}
+For every $x$ the limit $y(x)$ is a strict equilibrium with
+\[
+ a_i=b_i=x_i,\qquad f_e=\prod_{i\in e}x_i,\qquad
+ \text{every other action zero}.
+\]
+These are precisely the pure equilibria. Every mixed equilibrium puts zero on action one at every auxiliary player, that is, at the common player $c$, the AND players, the copy players and the outputs (not at the projects $f_e$). Before project updates, observing any one player's record from time zero through round $h\in\{0,\ldots,T\}$ reveals either no bit, one bit, or exactly the first $\min\{|S|,(h-1)_+\}$ bits of one list $S$. Every such list prefix and every singleton are available.
+\end{lemma}
+\begin{proof}
+The first $a_i$ update copies $x_i$. Thereafter both members copy each other. Each AND source outputs $x_{i_j}$ in round one. The common player then turns off permanently. The reverse order transmits the source action one link per round, so the output reads $x_{i_j}$ in round $j+1$ and zero at every unused date. Internal records depend on at most one bit. The $f_e$ are still at their initial value before the end of round $T$. At their update they compute unanimity, and the next round clears any remaining output. All terminal responses are strict.
+
+At equilibrium $c$ is strictly zero. Even the largest possible input from a single remaining neighbor and the downstream link is $l+v<3l/2$, forcing each AND source to zero. Inductively the copies and outputs also play zero. Any pure equilibrium must have paired agreement and the stated project actions. This proves all assertions.
+\end{proof}
+
+\paragraph{A concrete partial history.}
+Take $H$ to be the path $12,23,34$ and the lists $12,34,13$. Monitor the last output through round three. For starts $x=1010$ and $x'=1110$ its sequence including time zero is $0,0,1,1$. The terminal project triples are $000$ and $110$. The two unobserved choices at 2 and 4 are independent binary inputs. In all, four different strict limits fit that same history.
+
+\paragraph{Basins and initial beliefs.} Even allowing arbitrary starting actions at the $a_i$ and $f_e$ leaves each limit unchanged, since their first updates overwrite them and the pair links dominate. Choosing those additional actions to be zero recovers every lower-bound example. Alternatively a myopic $b_i$ can choose $x_i$ initially from a subjective belief that $a_i$ is certainly $x_i$. The same initial choice is strict on an open set of beliefs. The rule thereafter uses current actions. Neither a common prior nor a hidden instruction to choose an equilibrium is assumed.
+
+\paragraph{Symmetric influence.} The observation players themselves have payoffs. Their links can influence incentives, yet the bounds on $W$ preserve the pairs' pure responses and the computation above fixes all their equilibrium feedback at zero.
+
+\section{The sharp early observation budget}\label{e:sec6}
+Fix the horizon $h\in\{0,\ldots,T\}$ before optimizing, so that no project has yet been updated; readings after the first project update are treated in Section~\ref{e:sec8}. One unit buys one player's complete recorded history through $h$. Any vertex is eligible. Queries may depend deterministically on earlier answers. An exact report of a site's initial belief category costs one and reveals its bit. An optional readout of an existing public device costs its specified positive integer price and reveals a specified subset of initial bits. In that variant these bits are common draws already used to set the corresponding initial play, with all realizations admissible. Independent announcements carry no information. Adding a device that changes behavior requires new basins.
+
+Let $\mathcal D$ be the resulting finite menu of coordinate sets with costs $c(D)$, as given by Lemma~\ref{e:lem3}. For a purchase $J$ write $I=V\setminus\bigcup_{D\in J}D$ and define
+\[
+ g_U(I)=|I|,\quad
+ g_N(I)=
+ \begin{cases}
+ \sum_{i\in I}(2+d_i), & |e\cap I|\le1\text{ for every }e,\\
+ +\infty,&\text{otherwise}.
+ \end{cases}
+\]
+\begin{theorem}[Budget frontier]\label{e:thm4}
+For $j\in\{U,N\}$, a horizon $h\in\{0,\ldots,T\}$, worst-case budget $b\ge0$ and desired loss $0\le\eta<1$,
+\[
+ R_j^*(b)=1-2^{-\min_{J:\,c(J)\le b}g_j(I)},\qquad
+ b_j^*(\eta)=\min_{J:\,g_j(I)\le-\log_2(1-\eta)}c(J).
+\]
+Here $c(J)=\sum_{D\in J}c(D)$ and $2^{-\infty}=0$. A fixed design attains the adaptive optimum. For $\eta\ge1$ buy nothing. Negative loss is infeasible.
+\end{theorem}
+\begin{proof}
+Any transcript fixes exactly the revealed bits. There are $2^{|I|}$ different completions and limits. Proposition~\ref{e:prop2} settles $U$. Follow any adaptive policy on the all-ones input. Every completion on $I$ follows that branch. Positive mass on every target forces each hidden $a_i,b_i$ to mix. Indifference of $a_i$ pins the probability at $b_i$ to $1/2$. If a project contains two hidden sites, it varies across targets but sees expected input at most $|e|-1$. It cannot mix. Otherwise the all-zero and all-one hidden completions differ in exactly $g_N(I)$ coordinates. The geometric-mean bound gives the required adversary.
+
+For a fixed purchase with finite $g_N$, set known pairs pure. At each hidden $i$ let $h_i$ count incident projects blocked by a known zero. Set $p_{b_i}=1/2$, $p_{a_i}=1/2+h_i/(2W)$. Use probability $1/2$ at varying projects, and play all constant coordinates as prescribed. A varying project sees expected input $|e|-1/2$. At $b_i$ the expected input is $W/2+h_i/2+(d_i-h_i)/2$, exactly its threshold. Fixed pairs have strict incentives and fixed projects best respond. The less likely action of $a_i$ has probability $(1-h_i/W)/2$. With a fair $b_i$ and $d_i-h_i$ fair projects this guarantees
+\[
+ 2^{-(2+d_i)}2^{h_i}(1-h_i/W)\ge2^{-(2+d_i)}
+\]
+because $h_i=0$ or $1-h_i/W>1/2$ (as $W\ge2d_i+1>2h_i$).
+Groups have disjoint varying coordinates. Multiply their bounds and optimize. Inverting the monotone loss gives the budget formula.
+\end{proof}
+
+\paragraph{Comparing signals.} On the path of Section~\ref{e:sec5} with target loss $3/4$, buying only initial belief categories costs two units for $U$ and four for $N$. Full three-round histories cost one and two units respectively. If instead a public draw revealing bits $1,3$ is available for one unit alongside singleton reports, the costs are one and three. In the Nash case even one hidden site costs at least $7/8$ in loss.
+
+\section{What information is valuable?}\label{e:sec7}
+\paragraph{From a design rule to a choice of monitors.}
+With unit-cost singletons alone on a graph, unrestricted loss is $1-2^{-(m-b)_+}$ for integer $b$. A single Nash report beats loss one iff the observed vertices cover all edges. Among feasible choices maximize the degree weight removed, or equivalently leave a minimum-weight independent set of size $(m-b)_+$ with weights $2+d_i$. The least budget to identify the limit exactly is $m$ for either class. At a smaller target precision the two budgets can differ. With general lists, full identification is ordinary set cover and the unrestricted exponent is the number left uncovered by maximum coverage.
+
+For the path in Section~\ref{e:sec5}, the following entries minimize each column separately. At $h=3$ one can observe sites $1,3$ together. Leaving $2,4$ hidden costs $(2+2)+(2+1)=7$ in the Nash exponent. Observing $1,2$ has the same unrestricted performance but leaves the edge $34$ unresolved.
+\begin{center}\small
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+Rounds & Budget & $R_U$ & $R_N$ & One optimal purchase for both\\
+\midrule
+$0$--$3$ & 0 & $15/16$ & 1 & None\\
+$0$--$2$ & 1 & $7/8$ & 1 & Any initial $b_i$\\
+$0$--$2$ & 2 & $3/4$ & $63/64$ & $b_2,b_3$\\
+3 & 1 & $3/4$ & $127/128$ & Output $13$\\
+3 & 2 & 0 & 0 & Outputs $12,34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Hardness despite simple unconditioned basins.}
+By the vertex-cover test, achieving $R_N<1$ with singleton probes is NP-complete, even for cubic input graphs, since vertex cover is NP-complete on cubic graphs (Garey, Johnson and Stockmeyer, 1976; Alimonti and Kann, 2000). The unrestricted zero-error budget is NP-hard even at $T=4$. In a cubic graph take edges as bits and the three incident edges at each vertex as its list. Any singleton can be replaced by an incident list. Covering all bits is precisely vertex cover. These are reductions to the specified design problems.
+
+\begin{proposition}[Conditioning on one sweep]\label{e:prop5}
+On a subclass with a known feasible record and $2^m$ strict pure equilibria, deciding if the record identifies the limit is coNP-complete. Counting its reachable limits is $\#\mathrm P$-complete under polynomial-time counting reductions.
+\end{proposition}
+\begin{proof}
+Use heavy pairs without lists and allow unit-input OR and AND observers at thresholds $1/2$ and fan-in minus $1/2$, taking $W$ above twice the maximum number of observers incident to any site. As in Section~\ref{e:sec4}, the threshold of $a_i$ is $W/2$ and that of $b_i$ is $(W+d_i)/2$, where $d_i$ now counts the observers incident to site $i$; then $W>2d_i$ makes the pair link dominant. Update pairs then observers. Use one pair-bit for each literal and two bits $s,t$. Require OR one and AND zero within each complementary pair and within $(s,t)$. For each positive literal $v$, require $\mathrm{AND}(s,v)=0$. For each clause require the OR of its literals and $s$ to be one. With $s=1$ there is one default assignment. With $s=0$ there is one start per satisfying assignment. Thus the count is $1+\#\mathrm{SAT}$. The counting reduction therefore makes one query and subtracts one; it is not parsimonious. Remove repeated literals first. Each assignment gives a distinct limit. The observer record is obtained in one sweep. Two starts certify ambiguity and counting accepted bit strings gives membership. This uses the NP-completeness of SAT and the $\#\mathrm P$-completeness of counting its satisfying assignments, the latter due to Valiant (1979). In particular a Boolean verifier circuit can be encoded by one variable per gate, clauses enforcing each gate equivalence and a true output. Each accepting input has exactly one extension, preserving the count.
+\end{proof}
+
+\section{Exact inference after project decisions}\label{e:sec8}
+Now also allow a reading of any $f_e$ after its first update. Fix any feasible transcript, including one generated adaptively. Substitute every logically fixed bit. Write $I$ for the remaining, genuinely variable sites. Call a project blocked if it contains a fixed zero. Each read, unblocked project equal to zero imposes a forbidden set $e\cap I$. Collect those sets in $\mathcal F$. Every one has size at least two, since a singleton would be fixed. An observed one fixed all its inputs.
+
+The feasible sets of ones in $I$ are precisely the independent sets $\mathcal I(\mathcal F)$, those containing no forbidden set. This follows by testing each reading, since a deterministic policy then asks the same queries. In particular $R_U=1-1/|\mathcal I(\mathcal F)|$. In a graph, reading zero at every edge leaves exactly the graph's independent sets, with no individually fixed sites. The unrestricted value already encodes a hard counting problem.
+
+\begin{theorem}[Conditional Nash value]\label{e:thm6}
+A Nash forecast gives positive mass to every surviving limit iff each unblocked projection $e\cap I$ of size at least two contains some member of $\mathcal F$. When this holds, let $r_i$ count the unblocked projections equal to $\{i\}$, with multiplicity. Write
+\[
+ A_i(t)=\tfrac12+\frac{d_i/2-r_it}{W},\quad
+ L_i(0,t)=\frac{(1-A_i(t))(1-t)^{r_i}}2,\quad
+ L_i(1,t)=\frac{A_i(t)t^{r_i}}2 .
+\]
+Then, with $0^0=1$ for an empty product,
+\begin{equation}\label{e:eq1}
+ 1-R_N(z)=\max_{t\in[0,1]^I}\ \min_{J\in\mathcal I(\mathcal F)}
+                 \prod_{i\in I}L_i(\one_{\{i\in J\}},t_i).
+\end{equation}
+\end{theorem}
+\begin{proof}
+At any equilibrium $p_{b_i}$ is $0,1/2$ or $1$. Indeed, either $a_i$ mixes or its pure action forces $b_i$ to copy. To cover both values of a variable site requires $p_{b_i}=1/2$. An unblocked projection of size at least two can vary exactly when it contains no forbidden set. Then its project must mix but strictly prefers zero. This proves necessity.
+
+Otherwise every project with two or more variable inputs is strictly zero. A fixed zero site has $p_b\le1/2$ under positive coverage, so a blocked project meeting $I$ is strictly zero too. A varying project has just one variable input and indifference forces every other input there to be pure one. We may set all fixed pairs and projects involving only fixed pairs to their pure target values. This preserves all incentives at variable sites and weakly increases every target mass.
+
+Indifference of $b_i$ gives $p_{a_i}=A_i(t_i)$ where $t_i$ is the average probability among its $r_i$ varying projects. Equalizing them preserves indifference and increases both products weakly by AM--GM. All such choices are equilibria since $0<A_i<1$ and the varying projects are indifferent. Interior choices give positive mass. Multiplication gives \eqref{e:eq1}.
+\end{proof}
+
+\section{When local forecasts fit together}\label{e:sec9}
+Assume the positive-mass condition of Theorem~\ref{e:thm6}. Define $\operatorname{STAB}(\mathcal F)$ as the convex hull of the indicator vectors of $\mathcal I(\mathcal F)$. A point in this polytope is the marginal vector of a random feasible assignment. Put $V_+=\{i\in I:r_i>0\}$. For $i\in V_+$ let $t_i^*$ solve $L_i(0,t)=L_i(1,t)$ and write $g_{ib}=\log L_i(b,\cdot)$. Define
+\[
+ \alpha_i=\frac{-g'_{i0}(t_i^*)}{g'_{i1}(t_i^*)-g'_{i0}(t_i^*)}
+ \quad (i\in V_+),\qquad \alpha_i=0\quad (i\notin V_+).
+\]
+\begin{theorem}[Factorization criterion]\label{e:thm7}
+The value in \eqref{e:eq1} equals $\prod_{i\in I}\max_{t}\min_{b=0,1} L_i(b,t)$ iff $\alpha\in\operatorname{STAB}(\mathcal F)$. If $H$ is a simple graph, so that $\mathcal F$ is a graph, this always holds when the restriction of $\mathcal F$ to $V_+$ is bipartite. For a fixed graph $H$ and a fixed transcript such that the restriction of $\mathcal F$ to $V_+$ contains an odd cycle, it fails for all sufficiently large $W$.
+\end{theorem}
+\begin{proof}
+Sites with $r_i=0$ have $L_i(0)\le L_i(1)$ and the adversary can always remove them from its set. Delete those sites, retaining forbidden sets lying entirely in $V_+$. For the others suppress $i$ and differentiate on $(0,1)$,
+\[
+ g'_0=\frac{r}{W(1-A)}-\frac{r}{1-t}<0,\qquad
+ g'_1=\frac{r}{t}-\frac{r}{WA}>0 .
+\]
+Indeed $W\min(A,1-A)\ge(W-d)/2\ge1$. At $1/2$ we have $A\ge1/2$, so the unique crossing is in $(0,1/2]$, and $A(t^*)\ge1/2$. Thus $g'_0+g'_1\ge0$ there and $0<\alpha_i\le1/2$.
+
+At the crossing vector every remaining log objective in \eqref{e:eq1} ties. If a random independent set has marginals $\alpha$, its expected log objective has zero gradient there and is concave. Its maximum bounds the minimum from above, with equality at the crossings. Conversely, if $\alpha$ is infeasible, zero lies outside the convex hull of these gradients, since each coordinate is $g'_0+\one_{\{i\in J\}}(g'_1-g'_0)$. Strict separation gives a direction improving every one of the finitely many objectives at this interior point. This proves necessity.
+
+In a bipartite graph choose one side uniformly and retain each selected vertex with probability $2\alpha_i$. For fixed degrees as $W\to\infty$, balance implies $t_i^*\to1/2$ and the derivatives give $\alpha_i\to1/2$. On an odd cycle of length $l$ in $\mathcal F$ the sum of feasible marginals is at most $(l-1)/2$, by the odd-cycle inequality of the stable-set polytope (Chv\'atal, 1975), while the sum of the $\alpha_i$ tends to $l/2$. Eventually this fails.
+\end{proof}
+\paragraph{Finite counterexample.} In $K_4$ observe $x_4=1$ and zero for all three edges among the other sites. For $W=7$ each $\alpha=5/18$, so factorization holds. For $W=9$, $\alpha=11/32>1/3$. At the crossings $t^*=3/8$ the product is $(15/128)^3$. Taking all $t=11/30$ gives the strictly larger $(1919/16200)^2(1859/16200)$.
+
+\paragraph{A second check on the criterion.} For any fixed forbidden hypergraph on $V_+$, factorization holds for every admissible $W$ if the constant half vector is in its independent-set polytope. Thin a random set with those marginals by factors $2\alpha_i$. Conversely, if the half vector is outside that closed polytope, the convergence of $\alpha$ implies failure for all sufficiently large $W$. This argument also covers higher-order projects.
+
+\section{The value of asking a follow-up question}\label{e:sec10}
+In this section $H$ is a simple graph, lists are absent, and each direct bit or individual edge AND costs one. Histories of all the players are equivalent to these probes or to constants. Let $k$ be an integer budget. For either report class one can compute the exact adaptive guaranteed mass by backward induction. At a set of feasible states start with the optimal guaranteed mass on that set. At positive budget also consider each query, taking its worst nonempty child value with one fewer unit and then maximizing over the choices. Induction on $k$ proves this recursion, with \eqref{e:eq1} giving the Nash terminal values.
+
+\begin{theorem}[Fixed designs]\label{e:thm8}
+For every graph, allowing edge probes in a nonadaptive design never improves either optimal risk. Even adaptively the least budget attaining $R_N<1$ is the minimum vertex cover size.
+\end{theorem}
+\begin{proof}
+For $U$, any depth-$k$ binary tree has at most $2^k$ leaves and the $2^m$ targets are distinct. Probing distinct sites attains the bound up to full identification. For $N$, consider the all-zero transcript and let $D$ be the sites probed directly. Every site outside $D$ can separately be one. Every edge within $V\setminus D$ must be probed, since otherwise both endpoints could also be one together, violating Theorem~\ref{e:thm6}. Adding one endpoint for each such edge to $D$ gives a vertex cover of size at most $k$. Directly observing a cover suffices.
+
+Now fix the entire design with positive guarantee and $k<m$. Consider the components of $H[V\setminus D]$. Each with $v$ vertices costs at least $v-1$ edge probes, and at least $v$ if a probed edge joins it to $D$. Let $R$ be the union of components with no such crossing probe. Counting probes gives at least $m-k$ components in $R$. Set all bits outside $R$ to one and all in $R$ to zero. Each bit in $R$ can individually flip without changing this record. Every $b_i$ there must therefore be fair.
+
+Choose one representative from each of $m-k$ distinct components in $R$, forming an independent set $I$. They can flip together. These two targets differ on both pair coordinates per representative and all their edges leaving $R$. Every $b_i$ in $R\setminus I$ also contributes a factor $1/2$ to the geometric mean. The representatives have disjoint sets of neighbors in $R$, so
+\[
+ |R\setminus I|\ \ge\ \sum_{i\in I}\deg_R(i).
+\]
+The guaranteed mass is at most $2^{-\sum_{i\in I}(2+d_i)}$. Querying the complement of $I$ directly guarantees this much by Theorem~\ref{e:thm4}. For $k\ge m$, direct queries identify all sites.
+\end{proof}
+
+The all-zero transcript controls whether any strictly positive guarantee is possible. Different transcripts can control its magnitude. The next example uses that difference.
+
+\section{Adaptive project readings can help}\label{e:sec11}
+Let $t\ge2$ hub sites form a clique, with $m$ additional peripheral sites linked to every hub and to no other peripheral site. Here $m$ counts only the periphery. Choose $W\ge2(m+t-1)+1$. Write $r=\lfloor t/2\rfloor$, $c=\lceil t/2\rceil$ and $u=m-k+c$.
+
+\begin{theorem}[Adaptive advantage]\label{e:thm9}
+For $k\ge c+2r$ and $u\ge2t+3$ the optimal guaranteed Nash masses are
+\[
+ 1-R_N^{\rm adaptive}=2^{-(t+2)u},\qquad
+ 1-R_N^{\rm fixed}=2^{-(t+2)(u+r)} .
+\]
+The second value also applies to adaptive direct-only queries. The ratio of masses is $2^{(t+2)r}$, while the absolute difference in losses may be small.
+\end{theorem}
+\begin{proof}
+Since $u\ge2t+3>c$, the budget satisfies $k<m$. Hence a direct design leaving any hub unobserved cannot cover every edge. Theorems~\ref{e:thm4} and~\ref{e:thm8} give the fixed value by observing all hubs and $k-t$ peripheral sites.
+
+For an arbitrary adaptive policy use the state with all hubs one and all peripheral sites zero. At least one peripheral site is untouched. If a hub has appeared in no hub-only query, that hub can flip alone. The untouched site can also flip alone, changing the outcome of their project. Positive coverage would force both input marginals to $1/2$ and their varying project to mix, which is impossible. Hence at least $c$ hub-only queries are required. At least $u$ peripheral sites are untouched. Flip them all together. The geometric mean gives the adaptive upper bound on mass since $t+2$ coordinates change per site.
+
+For attainment ask $r$ disjoint hub-pair ANDs and read the leftover hub if present. A one identifies both hubs. For every zero response read its two hub bits separately. If $j$ pairs failed, at least $\ell\ge j$ hubs are zero, where $\ell$ is the actual number of zeros. Spend the remaining budget on distinct peripheral sites. There are $v=u+2j\le m$ hidden sites. The construction of Theorem~\ref{e:thm4} gives guaranteed mass at least
+\[
+ [2^{-(t+2-\ell)}(1-\ell/W)]^v
+ \ \ge\ 2^{-(t+2)v+\ell(v-1)}.
+\]
+Here $\log_2(1-x)\ge-2x$ on $[0,1/2]$ by concavity, and $2v\le W$. If $j>0$ then $v-1\ge u+1\ge2(t+2)$ and $\ell(v-1)\ge 2j(t+2)$. For $j=0$ this last inequality also holds. The lower bound is therefore at least $2^{-(t+2)u}$.
+\end{proof}
+\paragraph{An example.} With two hubs, nine peripheral sites and three queries ($t=2$, $m=9$, $k=3$, so $r=c=1$ and $u=7$), the guarantee improves from $2^{-32}$ to $2^{-28}$. The first question is whether the two hubs jointly adopted. If they did, both remaining queries can be spent on the periphery.
+
+\section{A small perturbation can change the budget}\label{e:sec12}
+Return to $m$ sites on a simple graph, without lists or auxiliary players. Direct probes cost one. The pair links and the thresholds of $a_i$ and $b_i$ stay as in Section~\ref{e:sec4}, $W/2$ and $(W+d_i)/2$. Set every project threshold to $3/2+\delta$, $|\delta|\le1/7$, and fix the scaling $L$ uniformly over this range. The perturbed game is known. Every pure trajectory and every target remains unchanged. Allow a product report in which each action used has payoff within $\kappa/L$ of the best reply, a well-supported approximate equilibrium. The condition applies to every player, including players who use one action only. Thus at a mixing vertex $|D_i|\le\kappa$. Write $z_0$ for the number of isolated sites, $\alpha(H)$ for the independence number and
+\[
+ C=\tfrac12+\delta,\qquad B=\frac{|\delta|W}{W+1},\qquad
+ U_0=\frac{CW}{W+2}.
+\]
+\begin{theorem}[Tolerance thresholds]\label{e:thm10}
+The minimum number of probes for a risk strictly below one, even adaptively, is
+\[
+ \begin{cases}
+ m-z_0 & 0\le\kappa<B,\\
+ m-\alpha(H)&B\le\kappa<U_0,\\
+ 0 &\kappa\ge U_0 .
+ \end{cases}
+\]
+For $\kappa\ge C$ the full risk at budget $k\le m$ is $1-2^{-g}$, where
+$g=2(m-k)+|\mathcal E|-\max_{|Y|=k}|E(H[Y])|$, the maximum running over sets $Y$ of $k$ sites and $E(H[Y])$ denoting the edges of the subgraph they induce.
+\end{theorem}
+\begin{proof}
+Edgeless graphs have the claimed values by using fair hidden pairs and Proposition~\ref{e:prop2}. Otherwise $W\ge3$ and $B<U_0$. Follow the all-ones answers. For a hidden site, mixing of $a_i$ implies $|p_{b_i}-1/2|\le\kappa/W$. If $\kappa<U_0$, two such endpoints give a sum below $3/2+\delta-\kappa$, so their varying project cannot mix. For a hidden site next to a known one, project mixing requires the latter's $b$ probability to exceed $1/2+\kappa/W$. This forces its $a$ and then its $b$ to be pure one since $(W-d_i)/2>\kappa$ at any site. Hence $|p_{b_i}-1/2-\delta|\le\kappa$ for the hidden site. Intersection of the two bands requires $\kappa\ge B$.
+
+For sufficiency keep known pairs and constant projects pure, use fair varying projects and set $p_{a_i}=1/2+h_i/(2W)$ on hidden sites as before. Below $B$ only isolates are hidden, and take their $b$ fair. Between $B$ and $U_0$ hide an independent set and take $p_b=1/2+\operatorname{sgn}(\delta)(|\delta|-\kappa)_+$ on hidden nonisolates, fair otherwise. At or above $U_0$ use $p_b=1/2+(C-\kappa)_+/2$ on all hidden sites. In the middle range the shift has magnitude at most $\kappa/W$ by the definition of $B$, and is within $\kappa$ of $\delta$. In the last range the shift is at most $\kappa/W$ by the definition of $U_0$. For an edge to a known one its distance from $\delta$ is at most $\kappa$, since $U_0(1-1/W)\ge|\delta|$. An internal edge has gap of magnitude at most $\kappa$. Blocked edges strictly prefer zero. These choices cover every completion.
+
+For $\kappa\ge C$ every hidden $b$ is fair. The two opposite completions on the all-ones branch give exponent two per hidden site plus one per incident edge counted once. On any other branch, each blocked edge to a hidden site saves one fair factor and $2^{h_i}(1-h_i/W)\ge1$. This attains the bound. Maximizing induced edges gives the formula.
+\end{proof}
+
+\paragraph{Exact reporting is fragile.} For a graph with no isolated sites, any nonzero perturbation in this range makes all $m$ readings necessary to beat loss one under exact Nash reporting. At $\delta=0$ a minimum vertex cover suffices. This discontinuity concerns the allowable reports. The unrestricted loss is unchanged. At the other extreme, once $\kappa\ge C$, optimal design selects $k$ sites inducing as many edges as possible.
+
+\section{The cost of respecting symmetries}\label{e:sec13}
+A relabeling permutes players and their action names, transporting payoffs, histories, schedule and forecasts. A rule is equivariant if relabeling its input relabels the output in the same way. The class of admissible states must transform with the game. On an orbit of records, one must choose a forecast at a representative invariant under its stabilizer, the relabelings preserving that record. This is sufficient since transporting that choice is well-defined.
+
+For unrestricted laws, average an optimum over the stabilizer. Convexity of distance and invariance of the set of targets ensure no increase in risk. On unique-equilibrium games where behavior converges to that equilibrium the rule agrees automatically. For a single Nash forecast averaging laws need not work. On the threshold networks one can instead impose the linear equations of invariance on the marginal vectors in each status polytope of Section~\ref{e:sec3}, including action complements where appropriate. A fixed invariant mixed equilibrium exists for a finite-game stabilizer preserving payoffs, by the argument of Nash (1951). Indeed the usual continuous Nash map adds positive action gains over expected payoff and renormalizes for each player. It commutes with every symmetry, so preserves the compact convex set of invariant profiles. Brouwer gives a fixed point. At such a point positive total gain would make every used action strictly above average, a contradiction.
+
+\begin{theorem}[An exact symmetry cost]\label{e:thm11}
+There is a seven-player network with two feasible strict limits where the unrestricted risk is $1/2$, the single Nash risk is $31/32$, and an equivariant Nash rule loses one.
+\end{theorem}
+\begin{proof}
+Use three pairs indexed by $0,1,2$ with weight 8. A single project connects to the three $b$ players with weights $(2,1,1)$, threshold $5/2$. Each pair member has threshold half its incident weight. Start $b_1=b_2=1$, $b_0$ hidden, all others zero. The record consists of the public schedule and the complete histories of the four players at sites 1 and 2; it contains nothing from site 0 or from the project. Use public blocks of all $a$, all $b$, then the project. Within a block responses commute and no order is distinguished. The project copies site 0 at the limit. Swapping sites 1 and 2 preserves every observation.
+
+For positive coverage $p_{b_0}=1/2$ and project indifference forces $p_{b_1}+p_{b_2}=3/2$. Each of these is $1/2$ or 1 by the heavy links. Thus exactly one is fair, violating invariance. For an unconstrained Nash optimum let $t$ be the project's marginal. At the hidden site and the fair known site the $a$ probabilities must be $A=1/2+2(1/2-t)/8$ and $B=1/2+(1/2-t)/8$. The worst mass is
+\[
+ \frac{B}{4}\min\{At,(1-A)(1-t)\}.
+\]
+The first term in the minimum is smaller below $1/2$. There $BAt$ increases, since its log derivative is $1/t-1/(4A)-1/(8B)>0$ in the interior. Above $1/2$, $B(1-A)(1-t)$ decreases, since $1/[4(1-A)]<1/(1-t)$. At $t=1/2$ all these incentives are satisfied and the mass is $1/32$. The invariant pure limits give loss one. The uniform lottery gives $1/2$.
+\end{proof}
+
+\section{How much does continuity cost?}\label{e:sec14}
+Let $n=2m+1\ge3$ players form a complete graph. For $s\in[-1,1]$ set the payoff gain from action 1 to
+\[
+ \Delta_i=c\left(\frac{\sum_{j\ne i}p_j}{n-1}-\frac12+s\right),\qquad c=\tfrac12,
+\]
+with action payoffs $1/2\pm\Delta_i/2$ on pure inputs. Start with $m$ ones, first update a zero and then follow a fixed fair schedule. The start is public. When $s\le0$, zeros stay zero and ones disappear. When $s>0$, the first mover joins the ones, which then persist and absorb all zeros. The pointwise risk is zero. All statements below extend to the relabeling orbit by transporting the observation, including the distinguished schedule.
+
+A rule is continuous if its report depends continuously on $s$. It agrees on unique games if it reports the unique equilibrium whenever $|s|>1/2$. For a product report $p=(p_1,\ldots,p_n)$ the regret of player $i$ is $\max_{a\in\{0,1\}}u_i(a,p_{-i})-u_i(p)=|\Delta_i|\,\Pr_{p_i}(\text{the action with the lower payoff})$; the uniform additive regret of a rule is the supremum of $\max_i$ of this quantity over $s$. It is an $\varepsilon$-Nash measure; it is not the well-supported tolerance of Section~\ref{e:sec12}.
+
+\begin{theorem}[Continuity and incentive relaxation]\label{e:thm12}
+On $[-a,a]$, $0<a<1/2$, the smallest continuous unrestricted and Nash risks are respectively $1/2$ and $1-(1/2-a)^n$. On $[-1,1]$ there is no continuous exact Nash rule. A continuous unrestricted rule agreeing on unique games still attains $1/2$. Among continuous product reports agreeing on unique games with each marginal $K$-Lipschitz in $s$, feasibility requires $K\ge1$. For $K\ge1$ the sharp uniform additive regret is $c(1+1/K)/16$. The same rule attains the best continuous product risk $1-2^{-n}$. Without a Lipschitz bound the regret infimum $c/16$ is unattained.
+\end{theorem}
+\begin{proof}
+Write $P=\sum_i p_i$ and $b=(n-1)(1/2-s)$. A pure one and a pure zero would require $P-1\ge b\ge P$. A mixer would need $P-p_i=b$, incompatible with either pure action at another site. Thus inside $(-1/2,1/2)$ the branches are two pure consensuses and the common marginal $1/2-s$. Outside the closed interval one action dominates. At each boundary both consensuses remain. A continuous choice cannot switch between disjoint interior branches. The mixed branch approaches the wrong consensus at either dominance boundary. On the short interval its worst mass is $(1/2-a)^n$ and each pure branch fails on one side.
+
+At zero, continuity requires coverage of both limits, giving the $1/2$ lower bound and, for products, $1-2^{-n}$. Use a lottery with weight $\operatorname{clip}(1/2+s)$ on all ones, where clipping is to $[0,1]$. For products use identical marginals $p=\operatorname{clip}(1/2+Ks)$. This attains the product bound, agrees on unique games and has regret $c(1+1/K)\min(p,1-p)|p-1/2|$ in the linear region and zero elsewhere.
+
+Agreement fixes marginals at zero and one at the two dominance boundaries by continuity, so $K\ge1$. The mean marginal crosses $1/4$ at $s_1$ before $3/4$ at $s_2$. Some player at $s_1$ has marginal at least $1/4$ and peers' mean at most $1/4$. At $s_2$ reverse the inequalities at $3/4$. Regrets are at least $c(1/4-s_1)/4$ and $c(1/4+s_2)/4$ respectively. Average the bounds and use $s_2-s_1\ge1/(2K)$. Mere continuity gives a strictly positive gap, and $K\to\infty$ proves the infimum.
+\end{proof}
+
+\section{Noisy records and stochastic adjustment}\label{e:sec15}
+\paragraph{Observation error.}
+In a finite experiment the observer knows the signal laws $K_x(z)$ and target laws $q_x$, but the state $x$ is adversarial. The expected-loss problem is
+\[
+ \min_{(p_z)}\ \max_x\sum_z K_x(z)d_{\mathrm{TV}}(p_z,q_x).
+\]
+For unrestricted reports this is again a linear program. For Nash reports use the finite union of equilibrium faces for each output in the threshold class and polynomial product constraints. Both minima exist. Zero risk requires equality of the targets of every two states whose signal supports intersect, and admissibility of that common forecast. Necessity follows from nonnegative summands and sufficiency by reporting the common target at each signal. A supremum over states cannot generally be moved inside the sum.
+
+Suppose $u$ free bits remain after noiseless readings. Buy one independent observation per free bit with symmetric crossover $\epsilon_i\le1/2$. For the injective terminal map of Lemma~\ref{e:lem3}, the exact expected risk is
+\[
+ R_U=R_N=1-\prod_{i=1}^u(1-\epsilon_i).
+\]
+Report the pure equilibrium indexed by the received string. The error is the displayed constant at every state. Under uniform hidden bits the largest posterior mass is the displayed product of correct-reading probabilities. No probability forecast can give greater conditional expected mass to the true target. This lower bound uses a prior only as a certificate. Even a useless fair signal can randomize the choice among pure Nash reports when loss is averaged over signals. In Theorem~\ref{e:thm4} the comparison was worst-case over every admissible reading.
+
+\paragraph{Adjustment noise and the order of limits.}
+In the two-player game of Section~\ref{e:sec1}, choose a public sequence of individual revisions, starting with player 1. At each revision draw a fresh logit response proportional to $\exp(\beta u)$, $\beta\ge0$. Only player 2's starting bit is hidden. If the sequence through time $t\ge1$ has $k$ maximal runs of identical revisers, the unrestricted minimax loss for predicting the time-$t$ \emph{law} is exactly
+\[
+ \tfrac12\rho_\beta^{\,k-1},\qquad
+ \rho_\beta=\frac1{1+e^{-\beta}}-\frac1{1+e^{\beta/2}} ,
+\]
+with exponent zero interpreted as one. Within a run only the last redraw matters. Each new response transforms the input probability of $A$ by an affine function of slope $\rho_\beta$. The final joint law retains the preceding bit and adds the same conditional kernel under either start, preserving their TV distance. The midpoint attains half this distance, and the triangle inequality proves optimality.
+
+With infinitely many switches and finite $\beta$, the joint law tends to weights proportional to $(e^\beta,1,1,e^{\beta/2})$. Both response kernels preserve this law by conditioning; it is the Gibbs law of the potential game, which single-player logit revisions preserve (Blume, 1993). The distance calculation gives convergence. It is generally not a Nash product. Sending time to infinity first gives risk zero, while sending $\beta$ to infinity first gives $1/2$. Jointly as $\beta\to\infty$, if $(k-1)e^{-\beta/2}\to\lambda\in[0,\infty]$, then risk tends to $e^{-\lambda}/2$ since $1-\rho_\beta\sim e^{-\beta/2}$. Predicting a known law has zero TV error even though guessing a draw has error $1-\max_a q(a)$.
+
+\section{An observer who cannot see the order}\label{e:sec16}
+From here on, an activation schedule is an exogenous infinite sequence of player names, fixed before any random draws of the players. A single player acts at each tick. A \emph{fair} schedule calls every player infinitely often. A \emph{$B$-bounded} schedule calls every player in every sliding window of $B$ ticks. Necessarily $B\ge N$, the number of players. The analyst knows the constraint and the rules. The observer can see recorded actions, including unchanged actions, without seeing who was called. We return first to the weighted coordination class of Section~\ref{e:sec2}.
+
+These networks are supermodular games with binary actions. For such games the least and greatest equilibria reachable from a profile by asynchronous strict best responses are known to be given by two monotone passes: a downward pass followed by an upward pass gives the least one, and the reverse order gives the greatest (Arditti et al., 2024, Proposition~2). Neary (2026) shows that upward and downward best-response passes applied in opposite orders give exactly the least and greatest equilibria reachable by asynchronous best-response dynamics. Proposition~\ref{e:prop13} applies this known result to the profiles that remain compatible with a record.
+
+\begin{proposition}[General fair-order test, after Arditti et al.\ and Neary]\label{e:prop13}
+Given any feasible finite record, propagate the possible profiles through all legal calls, intersecting with each time-stamped observation. From every surviving endpoint $x$, form the directed graph of unilateral strict response moves. The union of reachable sinks is the exact set of possible limits under fair schedules. Two paths from each endpoint suffice to decide whether error can be zero.
+\end{proposition}
+\begin{proof}
+The potential excludes infinitely many changes. Fairness ensures an equilibrium at the eventual constant state. Conversely any finite improving path to a sink extends by a cyclic schedule. Unobserved no-change calls can be deleted after the record.
+
+Starting at $x$, make only downward changes until none is possible, reaching $d$, then only upward changes until none is possible, reaching $l$. The second pass cannot create a profitable downward move, by increasing differences and strict responses. Thus $l$ is a reachable equilibrium. No path from $x$ can cross below $d$, since every one at $d$ is a weak best reply and a tie preserves it. Every equilibrium above $d$ stays above every move of the upward pass, by monotonicity and strictness. Thus $l$ is the least reachable equilibrium. Interchange up and down for the greatest. Each extreme requires at most $2N$ flips. All endpoints must give the same two coincident extremes for zero error. This extremal argument is due to Arditti et al.\ (2024, Proposition~2) and Neary (2026); we repeat it in the present notation and apply it after filtering.
+\end{proof}
+For the full radius, retain distinct sinks and apply Proposition~\ref{e:prop2}. Under $B$-bounded schedules, include the last $B-1$ calls in the state, reject uncovered windows and keep only prefixes with infinite extensions. Search the product graph for reachable cycles with constant action projection. Potential increase rules out any other cycle. Two unrestricted passes need not obey these extra constraints.
+
+\paragraph{Why an interval of equilibria can mislead.} A clock can require one decision before a deadline and another after it. Each decision can be attainable separately while their conjunction is impossible. The next construction shows how even an unweighted coordination game encodes these conflicts. It also separates deciding uniqueness from listing or counting outcomes.
+
+\section{Which strict equilibria can the order select?}\label{e:sec17}
+On a simple undirected bipartite graph of odd degrees, let payoffs be the fraction of neighbors taking the same action. Each response is strict majority. Each change increases the number of agreeing edges, so there are at most $|E|$ changes. Initial actions are completely known. Only the order is missing.
+
+\begin{theorem}[Reachability under a hidden order]\label{e:thm14}
+Deciding reachability of a specified strict equilibrium is NP-complete both over arbitrary fair schedules and over repetitions of one unknown permutation. On the reduction instances the two classes give the same limits, each reachable in one sweep.
+\end{theorem}
+\begin{proof}
+First use integer cutoffs, meaning action one iff at least $k$ neighbors play one. Convert a three-literal CNF to monotone clauses by replacing each variable and its negation by distinct positive inputs $z,\bar z$ and requiring $(z\vee\bar z)$ and $(\neg z\vee\neg\bar z)$. Remove repeated literals. Positive clauses have size at most three and negative clauses at most two. Use nonempty clauses. A \emph{label} is a clause occurrence.
+
+Input vertices start at zero and are forced to one. Four clock vertices start at one and are forced to zero. Each positive label gets a vertex $K$ starting at zero, adjacent to all clocks, its inputs and five leaves of its own, initially zero. Its cutoff is five. For a negative label of size $h$ use $M$ starting at one with the same types of neighbors, six leaves of its own, initially one, and cutoff $6+h$. Leaves copy their parent. Success means $K$ ends at one or $M$ ends at zero.
+
+Read the input vector at the third clock fall. The first rise of a successful $K$ requires a true input and at least two high clocks, since its leaves are still zero. The first fall of a successful $M$ needs strictly fewer than $h$ high clocks and inputs combined, since its leaves are one. Thus it comes after the cut and requires a false input. Inputs only increase. Every successful label is satisfied by the same cut vector.
+
+Conversely fix any jointly satisfiable subset of labels. Raise its witness's true inputs. Activate the selected positive vertices and their leaves, drop the clocks, activate the selected negative vertices and their leaves, then raise the remaining inputs. Finish the permutation with all unused vertices. Selected states persist by their leaves. Unselected positives see at most three ones and unselected negatives have all inputs high. Each terminal profile is determined by its successes. The all-success profile is a strict equilibrium even for an unsatisfiable formula.
+
+To convert degree $d$ and cutoff $k$ to odd majority, add $|d-2k+1|$ neighbors fixed to one for positive sign, zero otherwise. Give each added neighbor two leaves of its own, initialized to its own bit, fixing it forever. The resulting degree is odd and the comparison identical, including $k=0,d+1$. This preserves bipartiteness. For membership guess at most $|E|$ flips or guess a permutation and simulate at most $|E|+1$ sweeps.
+\end{proof}
+
+\paragraph{Earlier work on one-sweep reachability.} The one-sweep part of Theorem~\ref{e:thm14} is close to a known result. Barrett et al.\ (2003b) show that deciding whether some order of single updates maps one given configuration to another in one sweep (their permutation existence problem) is NP-complete for sequential dynamical systems, even when every node function is a symmetric threshold function. Theorem~\ref{e:thm14} adds three things: the target is a strict equilibrium of an odd-degree bipartite majority game, in which each player responds only to its neighbors' actions; hardness holds over arbitrary fair schedules, which may use any number of sweeps, as well as over repetitions of one permutation; and on the same instances the two classes of schedules give the same limits, each reachable in one sweep. Theorem~\ref{e:thm15} uses these instances to count reachable equilibria.
+
+\section{The complexity of a sharp prediction error}\label{e:sec18}
+Let $\#\!\cdot\!\mathrm{NP}$ count distinct polynomial-length strings that pass an NP test (for this class see Hemaspaandra and Vollmer, 1995). The counted object here is a terminal profile. Many orders may yield one profile. The reduction below uses one exact counting-oracle call followed by polynomial-time arithmetic, a metric reduction in the sense of Krentel (1988).
+
+\begin{theorem}[Counting and prediction]\label{e:thm15}
+For either order class in Theorem~\ref{e:thm14}, counting the different reachable equilibria is $\#\!\cdot\!\mathrm{NP}$-complete under metric reductions. Computing the exact rational unrestricted radius on the no-order record is equivalent under polynomial-time postprocessing.
+\end{theorem}
+\begin{proof}
+Membership follows by counting output strings with a path certificate. For hardness start with a Boolean predicate on visible variables and existentially quantified witnesses. Represent its polynomial-time verifier by a circuit and use auxiliary existential variables and gate clauses of size at most three. This preserves the number of visible strings having an extension. The resulting task is projected model counting (Aziz et al., 2015): count the assignments to the visible variables that have a satisfying extension.
+
+Use the complementary-input encoding of Theorem~\ref{e:thm14}. For each of the $p$ visible variables include a \emph{second} copy of its mandatory negative pair clause. Let $M$ count all mandatory labels, including these extra copies. Add two optional positive unit labels per visible variable, one for each of its inputs. Call the resulting number of labels $L=M+2p$.
+
+A feasible subset taking both optional labels on $d$ pairs omits at least $2d$ mandatory labels. It takes at most $p+d$ optional ones. Thus its size is at most $M+p-d$. Size $M+p$ forces all mandatory labels and exactly one unit label per visible pair. Such subsets correspond bijectively to visible assignments having a satisfying extension. The second negative copy is essential. With a single visible variable, no original clauses and only one negative copy, the two units plus the positive pair give an extra subset of the desired size.
+
+Now replace every label by $q=L+1$ independent copies, each with its own leaves. Put $b=2^q-1$. For each label represented in the successes, any nonempty subcollection of copies may succeed. The total number of terminal profiles is
+\[
+ Z=\sum_{j=0}^{L} c_j b^j,\qquad
+ c_j=\#\{\text{jointly satisfiable subsets of size }j\}.
+\]
+For $L\ge1$, $c_j\le2^L<b$, so the digit at position $M+p$ gives the required answer without carries. Empty instances can be handled directly. The construction and bit length of $Z$ are polynomial. Finally $R_U=1-1/Z$ and $Z=1/(1-R_U)$.
+\end{proof}
+
+\paragraph{Earlier work on the counted quantity.} The number of fixed points that can be reached from a given state under different update orders was introduced as a measure of the stability of sequential dynamical systems by Macauley and Mortveit (2009). Kumar, Macauley and Mortveit (2009) study threshold systems in which exponentially many fixed points can be reached from one start under different update orders. Counting all pure Nash equilibria, that is all fixed points, of threshold networks is $\#\mathrm{P}$-complete, also on bipartite networks (Adam, Dahleh and Ozdaglar, 2012, Theorems~6.7 and~6.12). Theorem~\ref{e:thm15} concerns a different count: the strict equilibria reachable by some order from one known start.
+
+\paragraph{Economic implication.} All payoffs, actions and the initial state are observed. The experiment omits only who moves when. There is a short test for perfect identification on unrestricted fair orders, yet its exact degree of failure can encode a projected count. This is a statement about exact arithmetic. It does not establish hardness at fixed additive tolerance.
+
+\section{Some equilibria require a long path}\label{e:sec19}
+\begin{theorem}[Shortest witnesses]\label{e:thm16}
+Over odd-degree unweighted bipartite coordination networks of at most $n$ players, the worst shortest improving path to a specified reachable equilibrium is $\Theta(n^2)$. Even a single player can be forced to change action linearly many times.
+\end{theorem}
+\begin{proof}
+The agreeing-edge potential gives the upper bound. For integers $r,m\ge1$ use the unit-edge cutoff convention of Theorem~\ref{e:thm14}. The following definitions list each edge by its endpoints. No edge is repeated.
+
+There are $r$ vertices $X_j$ initially zero, each adjacent to all $m$ vertices $K_i$, all $m$ vertices $M_i$, and two high $P$ and two low $Q$ vertices per stage $i=1,\ldots,m$. Each $X_j$ has cutoff $3m$. Force each $P$ down and each $Q$ up. At each stage also force a high $L_i$ down and a low $C_i$ up.
+
+$K_i$ starts at zero. Its neighbors are all $X_j$, $L_i$, $C_{i-1}$ if $i>1$, and $Y_i^+$. Its cutoff is $r+2$ ($r+1$ for $i=1$). $Y_i^+$ computes OR of $K_i$ and a leaf $Z_i^+$ that copies $Y_i^+$. Both start at zero. $M_i$ starts at one, sees all $X_j$, $L_i,C_i,Y_i^-$ and has cutoff two. $Y_i^-$ computes AND of $M_i$ and its copying leaf $Z_i^-$. Both start at one. The target has all $K,M,X,Y^+,Z^+$ high, all $Y^-,Z^-$ low and all forced vertices at their final values.
+
+The first rise of $K_i$ requires all $X_j$ high, before $L_i$ falls and after the preceding $C$ rises. To turn off $Y_i^-$, $M_i$ must first fall, requiring all $X_j$ low, after $L_i$ falls and before $C_i$ rises. Hence each $X_j$ must flip at least $2m+1$ times, including its final rise. Every other core vertex changes at least once, and each $M_i$ at least twice.
+
+Attain these bounds in stage $i$ by raising all $X$, then $K_i,Y_i^+,Z_i^+$. Lower $L_i$ and both stage-$i$ vertices $P$, then all $X$, then $M_i,Y_i^-,Z_i^-$. Raise $C_i$ and both stage-$i$ vertices $Q$. At the start of each stage each $X$ sees $3m$ ones and at the downward step $3m-1$. After all stages raise all $X$ and then all $M$. This is a fixed point. The exact distance is $r(2m+1)+13m$.
+
+The core is bipartite, with $X,L,C,Y^\pm$ on one side. To preserve linear size in the odd-degree conversion, share fixed neighbors. For each bit use a complete bipartite graph with equal odd sides larger by two or three than the core size, initialized uniformly to that bit. Supply each core vertex with the required distinct fixed neighbors on the opposite side. Add one same-bit leaf at each reservoir vertex whose resulting degree is even. Internal majorities keep both reservoirs fixed. The reservoirs never change action, so every distance in the converted network equals the corresponding distance in the core. Taking $r=m$ proves the lower bound, since size is at most a constant times $m$.
+\end{proof}
+
+The upper bound is the potential bound for threshold dynamics; Adam, Dahleh and Ozdaglar (2012) also prove a quadratic bound on the convergence time of such networks. For general monotone Boolean networks, Melliti et al.\ (2016, Theorem~4) give a fixed point that is reachable from a configuration only along asynchronous paths of exponential length. Theorem~\ref{e:thm16} gives the matching quadratic lower bound for shortest paths in odd-degree bipartite majority networks.
+
+\section{The exact effect of a hidden schedule}\label{e:sec20}
+Return to the pair and project networks of Section~\ref{e:sec4}. Keep $c$ even when isolated. The possible starts are as before. At a specified time the observer buys recorded full action histories, one player per unit. Each purchase may depend on earlier answers. The records give the action at \emph{every} tick since zero, without call identities. Only these purchases are available in Sections~\ref{e:sec20}--\ref{e:sec23}. Hidden schedules and initial actions are adversarial.
+
+\begin{lemma}[Local races]\label{e:lem17}
+Let $o_i=1$ if the first call to $a_i$ precedes the first call to $b_i$, zero otherwise. For any fair schedule the terminal profile is $y(w)$ from Lemma~\ref{e:lem3}, where $w_i=x_io_i$. Under plain fairness, after any finite record enumerate the compatible current profiles. For each, fix equal pairs at their common bit and allow both bits at each unequal pair. The union of the resulting boxes is exactly the feasible terminal index set.
+\end{lemma}
+\begin{proof}
+The first call at each pair creates permanent agreement, since the heavy link dominates all other inputs. Every order of first calls among untouched pairs can be appended to the prefix, followed by cyclic play. Once $c$ has turned off, fairness clears all auxiliary actions by induction along the copy paths and settles every project at its unanimity value.
+\end{proof}
+
+\paragraph{Elapsed time alone.} For every finite $t$, plain fairness permits calling only $c$ until $t$. With $x$ all ones even the complete record then leaves $2^m$ limits. Thus $R_U=1-2^{-m}$, and $R_N$ equals one if any project exists and $1-4^{-m}$ otherwise. The upper bounds follow by ignoring the record. Every such play converges.
+
+\paragraph{Completed blocks.} If time is instead counted in blocks known to contain every player, one block settles all pairs and two settle all projects. After one complete block in the worst case the monitoring problem is exactly the singleton experiment of Theorem~\ref{e:thm4}. After two or more it is the singleton and project experiment of Section~\ref{e:sec8}. For the upper bounds read the final actions. For the matching lower bounds take $x$ all ones. In the first permutation call $c$ first, then the projects and remaining auxiliary players, then the pairs in fixed two-tick slots, ordering within each slot to realize $w$. In later blocks use a fixed order. A pair history reveals only its own bit. Auxiliary histories are predetermined and a project reveals at most its final value, only from block two onward. This argument also works if the announced block lengths exceed $N$ by padding with calls to $c$.
+
+Thus the earlier serial observation lists lose their guaranteed value under arbitrary order. A deadline between the two extremes requires a finer count, because even a complete partial record may leave unresolved pairs.
+
+\section{A formula at every observation time}\label{e:sec21}
+Let schedules be $B$-bounded, $B\ge N$. At a fixed time $0\le t\le B$ define
+\[
+ r=\min\{m,\lfloor(B-t)/2\rfloor\},\qquad
+ S_s(l)=\sum_{j=0}^{\min(s,l)}\binom{s}{j},\qquad S_s(l)=0\quad(l<0).
+\]
+An unequal pair must still await both first calls. Thus at most $r$ pairs can be unequal, even though one does not know which ones.
+
+\begin{theorem}[Exact deadline risk]\label{e:thm18}
+For budget $k\ge0$ the least worst number of terminal profiles in a transcript is
+\begin{equation}\label{e:eq2}
+ M_k=\min_{\substack{p,s\ge0,\ p+s\le m\\2p+s\le k}}
+ \ \max_{0\le q\le\min(p,r)}
+ 2^{m-p-s+q} S_s(r-q).
+\end{equation}
+The variables are integers. Both adaptive and fixed monitoring attain risk $1-1/M_k$ for unrestricted reports. Consequently the exact budget for loss at most $\eta<1$ is the first $k\le2m$ with $M_k\le1/(1-\eta)$, or infinity if none exists. Even with every history, $M_{2m}=2^r$.
+\end{theorem}
+\begin{proof}
+Monitor both members of $p$ pairs and one member of another $s$. Let $q$ of the doubled pairs still disagree. The others among the $p$ have known limits. The final bits at the $s$ single records differ from their observed endpoint vector in at most $r-q$ positions. Count the ball of possible errors, both endings of each mismatch, and all unobserved bits to get \eqref{e:eq2} as an upper bound. Use the uniform forecast on the feasible distinct profiles.
+
+For the converse use $x$ all ones. Consider a periodic word of length $B$ with $B-2m$ initial nonpair slots, starting with $c$, visiting all the other nonpair players once, and using the $B-N$ extra calls on $c$. Then come $m$ consecutive two-call blocks, each visiting both members of a pair. Repeating this word obeys every sliding window. Nonpair histories are fixed through $t$. Exactly $m-r$ pair blocks have started by $t$, counting a block even if only its first call has occurred. Which pairs occupy which slots is hidden.
+
+On a first query to either member of a site, answer with its constant initial action. On a second query either keep the mismatch or put that pair in the next available started block, with the newly queried member called first. Its switch time is then fixed and the earlier record stays correct. Section~\ref{e:sec22} shows that the adversary can choose the number of mismatches online. All answers will be realized by actual periodic schedules, even though the choice is described in query order.
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\section{Why adaptive history purchases cannot improve formula~\texorpdfstring{(\ref{e:eq2})}{(2)}}\label{e:sec22}
+\begin{proof}[Continuation of the proof of Theorem~\ref{e:thm18}]
+For $s\ge0$ let $D_s(l)=\binom{s}{l}-S_s(l-1)$ for $l\ge0$ with out-of-range coefficients zero, and $h_s=\max\{l:D_s(l)\ge0\}$. The ratio of the preceding sum to the current coefficient increases with $l$ on $[0,s]$, since every backward coefficient ratio increases. Thus the nonnegative signs form an initial segment. The thresholds satisfy
+\[
+ h_s\le h_{s+1}\le h_{s+2}\le h_s+1 .
+\]
+For monotonicity use Pascal's identity $D_{s+1}(l)=D_s(l)+D_s(l-1)$ with $D_s(-1)=0$. To prove the last inequality set $l=h_s+1$. If $l>(s+1)/2$ the coefficient at $l+1$ in row $s+2$ is smaller than its predecessor. Otherwise put $\rho=l/(s-l+1)\le1$. Since $D_s(l)<0$, the geometric bound on the preceding sum forces $\rho>1/2$. Two applications of Pascal give
+\[
+ D_{s+2}(l+1)=4D_s(l)+\binom{s}{l}
+ \left(\frac{s-l}{l+1}-3+2\rho\right)<0
+\]
+because $1/\rho+2\rho\le3$ on $[1/2,1]$. This includes the small rows by the first case.
+
+Cap $k$ at $2m$ without loss in \eqref{e:eq2}. After $p$ doubled sites put $s_p=\min(m-p,k-2p)$ and $q_p=\min\{p,(r-h_{s_p})_+\}$. The term $2^q S_s(r-q)$ at $q$ minus the same term at $q+1$ is $2^q D_s(r-q)$. Thus $q_p$ maximizes the expression at $s=s_p$. Since $s_p$ falls by one or two per new double, $q_0=0$ and $q_p-q_{p-1}$ is zero or one. Leave the new double mismatched exactly when the difference is one. There are enough started slots since $q_p\ge r-(m-p)$ by $h_{s_p}\le s_p$.
+
+Suppose the policy stops with $p$ doubles and $s\le s_p$ singles. Put the mismatched doubles and any desired set of at most $r-q_p$ single-record errors into unstarted blocks. Fill out the required $r$ blocks with other singles or untouched sites. Unstarted singles may still end at the observed bit. In started blocks arrange that a single's unseen member copies its observed one. Unobserved sites have either choice. This realizes every counted outcome while retaining all previously announced switch dates.
+
+Finally $2^{-s}S_s(l)$ is nonincreasing in $s$ by Pascal's identity. The realized count is at least the maximizing expression for $p,s_p$, hence at least $M_k$. A deterministic policy follows the same branch on all these schedules. This proves the lower bound including early stopping, queries to auxiliary players, and ties among maximizers.
+\end{proof}
+
+\paragraph{Later observation times.} Theorem~\ref{e:thm18} concerns times in the first window, $0\le t\le B$. For $t\ge B$ every pair has settled, and \eqref{e:eq2} holds with $r=0$, that is $M_k=2^{(m-k)_+}$. Single readings attain this count. Conversely, with $x$ all ones and the periodic word of the proof, each purchased history reveals at most one binary quantity about the terminal profile, a pair's terminal bit or a project's unanimity value, so an adversary can keep at least half of the remaining terminal profiles at each purchase.
+
+\section{When a follow-up question becomes essential}\label{e:sec23}
+Use a simple project graph $H$ on $m$ sites. The window $B$, the time $t$ and $r=\min\{m,\lfloor(B-t)/2\rfloor\}$ are as in Section~\ref{e:sec21}. For a graph $\Gamma$ write $\tau(\Gamma)$ for its minimum vertex cover size and $\nu(\Gamma)$ for its number of nonisolated vertices. The aim here is to beat loss one. For any finite family of terminal indices, this is possible iff no edge between two variable sites has a variable project. Necessity is the fair-marginal obstruction. For sufficiency choose fair $b$ at variable sites, pure fixed pairs, and fair varying projects. A project between variable sites must be constant zero and best responds. Set each variable $a$ marginal to $1/2+(d_i/2-\sum_{e\ni i}p_{f_e})/W$. It is interior and restores indifference.
+
+\begin{theorem}[Minimum budget for positive Nash coverage]\label{e:thm19}
+For edgeless $H$ the cost is zero. Otherwise it is infinite for $r\ge2$ and $\tau(H)$ for $r=0$. For $r=1$ the fixed cost is $\nu(H)$. The adaptive cost is
+\begin{equation}\label{e:eq3}
+ \min_{(v_1,\ldots,v_p)}
+ \max\left\{2p+\nu(H[R_p]),\
+ \max_{1\le j\le p}\left(2j+|N_j|+\tau(H[R_j\setminus N_j])\right)\right\},
+\end{equation}
+where the list contains distinct sites, $R_j=V\setminus\{v_1,\ldots,v_j\}$, $N_j$ are the neighbors of $v_j$ in $R_j$, and an empty list omits the second term.
+\end{theorem}
+\begin{proof}
+For $r\ge2$ leave both ends of an edge unstarted in the periodic construction. Its project and both bits vary even with full records. For $r=0$ every pair has settled and the same construction implements exactly singleton readings.
+
+For $r=1$, double the listed sites until discovering a mismatch at $j$. All other sites are then settled. Read one member at every site in $N_j$ and in a minimum cover off $N_j$ in $R_j$. The still variable sites, including $v_j$, are independent. If no mismatch is found, read $a_i$ at every residual nonisolated site. A one is settled. Two variable neighbors both show zero and cannot both end at one. Their project is fixed at zero. The empty list gives the fixed upper bound.
+
+For the lower bound, follow the previous periodic construction. Show every first member constant, resolving doubles in successive slots until stopping or $m-1$ doubles. Before truncation every residual nonisolated site must be queried at least once at a stopping leaf. An untouched site and a neighbor, even one seen singly, can both vary and jointly reach one by leaving the neighbor unstarted. This gives the first cost, also valid at truncation since only one site remains. On a branch making double $j$ the unique mismatch, retain earlier records and settle each other queried site at its first observed value. All untouched sites can vary freely. Thus every $N_j$ and a cover off $N_j$ must have been probed, including any previous singles. This proves \eqref{e:eq3}. For a fixed design omitting a nonisolated site, leave its neighbor unstarted, even if doubled. Both endpoints and their project vary. Thus the fixed bound is necessary.
+\end{proof}
+
+Formula \eqref{e:eq3} is a minimum over all lists of distinct sites. It is an exact characterization, not an efficient algorithm: it contains the minimum vertex cover size, whose computation is NP-hard (Garey, Johnson and Stockmeyer, 1976).
+
+\section{A large reduction in required observations}\label{e:sec24}
+\begin{proposition}[Disjoint stars]\label{e:prop20}
+For $s\ge1$ disjoint stars with $d\ge2$ peripheral sites each, at $r=1$ the fixed budget for positive Nash coverage is $s(d+1)$. The adaptive budget is exactly $2s+d-1$. Their ratio is unbounded.
+\end{proposition}
+\begin{proof}
+Double the centers of $s-1$ stars. If the $j$th center disagrees, read its $d$ neighbors plus one center in every remaining star. The cost is $2j+d+s-j\le2s+d-1$. Otherwise the last star costs $d+1$ single readings. Conversely, in any list missing a center, the associated star contributes at least $d+1$ to the first cost in \eqref{e:eq3}. Doubling $l<d$ of its peripheral sites costs $2l$ and leaves $d-l+1$ nonisolated sites. Doubling all costs $2d$. Each other star costs at least two. If every center is doubled, the last such double occurs at $j\ge s$ with at least $d-(j-s)$ peripheral sites still present. Its mismatch branch costs at least $2s+d$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Number of stars and leaves per star & Fixed budget & Adaptive budget\\
+\midrule
+2 & 6 & 5\\
+5 & 30 & 14\\
+10 & 110 & 29\\
+100 & 10{,}100 & 299\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table takes $s=d$. A double reading can locate the only site whose two agents still disagree. That information simultaneously certifies settlement at all other sites. Unrestricted forecasts gain nothing from this contingency in \eqref{e:eq2}. A single Nash report benefits because it must satisfy each varying project's indifference condition.
+
+\paragraph{Other tolerances and mixed initial uncertainty.}
+For any finite $B,t$ there is also an exact, possibly exponential procedure for the entire Nash frontier, without the restriction $r=1$. Enumerate initial states and legal length-$t$ prefixes, retaining their timer states. For each compute the reachable sinks as in Proposition~\ref{e:prop13}. A leaf's feasible limits are the union over surviving prefixes, with duplicates removed. Use Section~\ref{e:sec3} for that leaf and the decision recursion in Section~\ref{e:sec10} on complete history strings. Each move reduces remaining budget, and each observed branch retains precisely the inputs producing it. Backward induction gives both a policy and a worst-case branch. Searching budgets from zero through $N$ gives the exact minimum or certifies impossibility for that observation menu.
+
+\paragraph{Quantifiers.} All schedule choices here represent exogenous words. The lower-bound adversary constructs a common record for a fixed deterministic policy. Each candidate final state has a complete witness word that can be fixed before purchases begin. A policy that randomizes its queries and is evaluated in expectation is a different experiment.
+
+\section{When the symmetry cost vanishes}\label{e:sec25}
+The example in Theorem~\ref{e:thm11} charges a positive price for player symmetry. The pair and project networks admit a stronger result. It covers every hidden schedule cell, including cells with correlations more complicated than project readings.
+
+\begin{theorem}[One invariant optimizer per record]\label{e:thm21}
+For the networks of Section~\ref{e:sec4}, let $K$ be any nonempty subset of the terminal profiles $y(w)$. On relabeling orbits that transport the game and the experiment, requiring player and action equivariance has zero additional minimax cost, for unrestricted and single Nash reports. On records selecting a unique Nash outcome the optimal forecast agrees with that outcome.
+\end{theorem}
+\begin{proof}
+The unrestricted case follows by averaging. For the Nash case, if coverage is zero use the invariant fixed point from Section~\ref{e:sec13}. Otherwise start from a covering optimum, which exists by compactness. Every pair that varies across $K$ has $p_b=1/2$. A project with two such inputs must be constant zero. A project with one variable input and all other inputs fixed to one must vary, so its indifference forces all of those other $b$ marginals to be one. If a fixed zero participates together with a variable site, its $b$ marginal is at most $1/2$, forcing the project strictly to zero.
+
+Set every coordinate constant on $K$ to its pure target value. The preceding checks show that project probabilities incident to variable sites need no change. Fixed pairs best respond by dominance and the all-fixed projects best respond. Auxiliary players are already pure. Thus the change preserves equilibrium, and increases every target probability weakly. The remaining optimal vector lies on the single closed face with fixed coordinates pure and varying coordinates indifferent.
+
+This face is invariant under every symmetry of the record. Relabelings act affinely on marginals, including complementing the probability when an action name is reversed. Linear threshold constraints make the face convex. The minimum over $K$ of log atom probabilities is concave and invariant. Averaging the marginal vectors in this face therefore preserves optimality and produces one invariant equilibrium. Transport the optimum over the orbit. If the common target is a single pure outcome, loss zero forces agreement.
+\end{proof}
+
+The purification step is substantive. With a differently weighted project, a variable input may require one of two fixed sites to mix. Imposing both fixed sites as pure can then destroy indifference. This is the mechanism behind the seven-player counterexample of Theorem~\ref{e:thm11}. The theorem concerns symmetry of the final report for a given observation structure. Requiring the monitoring policy itself to treat all equivalent agents identically can impose different constraints.
+
+\section{How far the symmetry conclusion extends}\label{e:sec26}
+Preserve the strong pair links, the observation network and the pure unanimity rule, but give each project $e$ arbitrary positive weights $w_{ei}$ on its member links. Let its threshold be
+\[
+       \theta_e=\sum_{i\in e}w_{ei}-\delta_e,\qquad
+                  0<\delta_e<\min_{i\in e}w_{ei}.
+\]
+Use $D_i=\sum_{e\ni i} w_{ei}$ in place of $d_i$ at $b_i$ and choose the heavy links as in Section~\ref{e:sec4} with these weighted degrees. The pure responses and therefore the entire observation experiment are unchanged. Write $I$ for the sites varying across a nonempty family $K$ of terminal outcomes.
+
+\begin{theorem}[Weighted unanimity]\label{e:thm22}
+A single Nash report covers all of $K$ with positive probability iff every project whose output varies has exactly one input $i$ in $I$ and $\delta_e=w_{ei}/2$. Equivariance still costs zero on every cell. The positive-coverage test agrees with that for the unweighted construction on \emph{every} family $K$ iff, for each project separately, all its weights equal $2\delta_e$.
+\end{theorem}
+\begin{proof}
+In a covering equilibrium a varying site has $p_b=1/2$, a fixed zero has $p_b\le 1/2$, and a fixed one has $p_b\in\{1/2,1\}$. A varying project sees all its inputs high in some outcome. Indifference therefore requires
+\[
+                 \sum_{i\in e}w_{ei}(1-p_{b_i})=\delta_e.
+\]
+Every term is zero or half a weight. At least one is nonzero and two would exceed the slack. This forces the claimed single varying site, with all other inputs pure one.
+
+A constant project meeting $I$ must be off. It has either two varying inputs or one varying input together with a fixed zero, since in the remaining case the project would vary. These two deficits force a strict zero even before purification. Set fixed pairs pure, use fair $b$ and fair varying projects and make every other project pure at its target. At a varying site set
+\[
+       p_{a_i}=\tfrac12+
+       \left(D_i/2-\sum_{e\ni i}w_{ei}p_{f_e}\right)/W .
+\]
+Dominance makes this interior. This proves sufficiency. The same deficit argument permits purifying fixed coordinates of any optimum without changing project probabilities incident to $I$. Averaging on the resulting face as in Theorem~\ref{e:thm21} proves equivariance.
+
+For the last assertion vary just one site $i$ with all others fixed high. Every incident project varies. The unweighted model covers this cell, so agreement requires $w_{ei}=2\delta_e$ for each incidence. Sufficiency follows immediately from the test.
+\end{proof}
+The project in Theorem~\ref{e:thm11} violates strict unanimity. The weight change there also changes the Boolean decision that the project implements.
+
+\section{Forecasting a distribution of equilibrium choices}\label{e:sec27}
+Now use $m$ disjoint identical coordination pairs without projects. Each pair starts $01$. Independent Poisson clocks give the two members positive revision rates $\lambda_i,\mu_i$. The first call fixes the bit, so $p_i=\lambda_i/(\lambda_i+\mu_i)$ is the probability of $11$. The terminal law is the pushforward of independent bits. The observer knows a rectangle $p_i\in[e_i,1-e_i]$, $0\le e_i\le1/2$, and sees no draws. An endpoint of zero is taken in the closure. Rates affect the law, and performance scores that law before any clocks ring. Unless all bits are deterministic, this law is not a Nash product.
+
+\begin{theorem}[Optimal Nash reports for independent races]\label{e:thm23}
+Sort $e_1\le\cdots\le e_m$. Let $Q_e$ be the product bit law with these probabilities. The exact unrestricted risk is $d_{\mathrm{TV}}(Q_e,\mathrm{Unif}(\{0,1\}^m))$. The exact single Nash risk is $1-\max_{0\le j\le m} H_j$, with
+\[
+ H_j=\sum_{y\in\{0,1\}^j}
+ \min\left\{4^{-j},\,
+ \left(\prod_{i>j}e_i\right)\prod_{i\le j}e_i^{y_i}(1-e_i)^{1-y_i}\right\}.
+\]
+For an optimal $j$, mix both agents independently and fairly in the first $j$ pairs and choose any pure match in each remaining pair. Some optimum mixes at least $\lceil m/3\rceil$ pairs. This guarantee is sharp.
+\end{theorem}
+\begin{proof}
+Move unrestricted mass onto the terminal support, then average under independent bit flips. The resulting uniform distribution is minimax by convexity and symmetry. Separate convexity of TV in each parameter places its maximum at corners, which are equivalent by symmetry.
+
+Each Nash pair must choose a pure match or independent fair mixing. With $j$ mixed pairs, the report puts $4^{-j}$ on every compatible consensus atom. The overlap $1-d_{\mathrm{TV}}$ sums the smaller mass at each atom. The adversary minimizes the probabilities of the prescribed pure bits. For mixed bits separate concavity places the minimum at corners and reflection makes the choice of corner immaterial. To check the ordering, let sites $u,v$ have lower endpoints $e_u\le e_v$, one mixed and one fixed. For every configuration of the other coordinates, with common factor $A$, the two unclipped terms are $(Ae_ue_v,\,Ae_v(1-e_u))$ if $u$ is mixed and $(Ae_ue_v,\,Ae_u(1-e_v))$ if $v$ is mixed. Since $e_v(1-e_u)\ge e_u(1-e_v)$ and both pairs are clipped at the same cap, mixing $u$ is weakly better term by term. Hence some optimal set of mixed pairs consists of the smallest endpoints.
+
+For $3j<m$, each relevant old mass $x$ is at most $2^{-(m-j)}\le4^{-j}/2$. Mixing one more pair replaces it by $x$ and $y\ge x$, each clipped at $4^{-j}/4$. Their clipped sum is at least $x$. Finally take $\lceil m/3\rceil$ lower endpoints zero and all others $1/2$. Fewer mixed pairs give zero overlap. At that count the clipped mass equals $4^{-j}$ and every further mixture halves the overlap, since each relevant target mass stays $2^{-(m-\lceil m/3\rceil)}$. The strict optimum persists under small inward perturbations.
+\end{proof}
+
+\section{How revision rates enter the Nash error}\label{e:sec28}
+Add all the projects of Section~\ref{e:sec4} to the independent races. Each pair starts $01$, and every other player is also called by a positive-rate clock. The first pair calls still select independent bits. The law on $y(w)$ assigns their product probabilities to these distinct atoms. Its unrestricted radius is unchanged by this injection. Incentives change the Nash problem.
+
+\begin{theorem}[A vertex-cover probability]\label{e:thm24}
+Let $C(e)$ be the probability that independently including site $i$ with probability $e_i$ gives a vertex cover of the project hypergraph, that is, a set meeting every project. Put
+\[
+ c_*=\prod_{i=1}^m \frac{1-d_i/W}{4}.
+\]
+With the symmetric uncertainty intervals of Theorem~\ref{e:thm23},
+\[
+       \min\{C(e),c_*\}\ \le\ 1-R_N\ \le\ C(e).
+\]
+Whenever $C(e)\le c_*$ an optimal report mixes at every pair and rejects every project. For a fixed nonempty project family and common $e_i=\epsilon\downarrow0$, if $\tau$ is the smallest cover size and $n_\tau$ the number of covers of that size, then
+\[
+                    1-R_N=n_\tau\epsilon^\tau+O(\epsilon^{\tau+1}).
+\]
+\end{theorem}
+\begin{proof}
+Every Nash report divides sites into fixed pairs and mixed pairs, with $p_b=1/2$ on the latter. Choose a corner of the uncertainty box giving each fixed pair its reported value with probability $e_i$, and each mixed pair a terminal zero with probability $e_i$. Mark these events. For a terminal atom to have positive report mass all fixed sites must be marked. Every project entirely among mixed sites best responds strictly with zero, so it must have a marked input too. Thus the marked set covers all projects. Its probability of doing so is $C(e)$, bounding overlap from above.
+
+For the converse set $p_{b_i}=1/2$, $p_{a_i}=1/2+d_i/(2W)$ and all projects and auxiliaries to zero. These are best responses. Every atom whose zeros form a cover has report mass at least $c_*$. Under any admissible rates these atoms have total target mass at least $C(e)$ by monotone coupling. Summing the clipped masses gives at least the smaller of these bounds. For the expansion sum $\epsilon^{|S|}(1-\epsilon)^{m-|S|}$ over covers $S$. This sum tends to zero, so equality applies for all sufficiently small $\epsilon$.
+\end{proof}
+For a star with $d\ge2$ leaves, $C(\epsilon)=\epsilon+(1-\epsilon)\epsilon^d$. Disjoint stars multiply these probabilities. Two games with the same number of possible pure outcomes can therefore have different powers of $\epsilon$ in their optimal guarantees.
+
+\section{A forecast that improves as pairs settle}\label{e:sec29}
+Assume known total revision rates $\rho_i=\lambda_i+\mu_i$ for each pair. At a fixed time $t$ the observer sees the two actions at every pair. No project histories are purchased. Let $I$ denote the still unequal pairs. The event $i\in I$ has probability $s_i=\exp(-\rho_i t)$ independently over sites. Exponential races make the winning identity independent of the waiting time. Hence the resolved bits $x$ are known and the conditional law of the remaining bits is still their original product law. Here the target is the \emph{conditional law} of the terminal equilibrium, scored in expectation over the record.
+
+\begin{proposition}[Time-dependent risk]\label{e:prop25}
+For the uncertainty rectangle of Theorem~\ref{e:thm23} the unrestricted minimax loss equals
+\[
+ \sum_{I\subseteq V} \left(\prod_{i\in I}s_i\prod_{i\notin I}(1-s_i)\right)
+    d_{\mathrm{TV}}\big(Q_{e,I},\mathrm{Unif}(\{0,1\}^{I})\big),
+\]
+where $Q_{e,I}$ is the lower-corner bit law on $I$. For known selection probabilities $p_i$ and arbitrary projects the optimal expected Nash loss satisfies
+\[
+ \left|R_N(t)-\sum_i s_i\min\{p_i,1-p_i\}\right|
+       \le 2\sum_{i<j}s_i s_j .
+\]
+For known fair races without projects it equals $\mathbb E[1-2^{-\lceil |I|/2\rceil}]$ exactly.
+\end{proposition}
+On records with at most one unresolved pair the Nash loss equals $\sum_{i\in I}\min\{p_i,1-p_i\}$ exactly; the error term of the second display comes only from records with two or more unresolved pairs.
+\begin{proof}
+Report the uniform completion of resolved bits for the first formula. Every corner attains its stated risk. For a lower bound use independent fair choices of endpoint for each unknown parameter. Conditional on $I,x$ the endpoints in $I$ are still independent and fair. Averaging a report over bit flips on those coordinates minimizes posterior expected TV by convexity. Restriction to the possible terminal support costs nothing. This gives the same bound, with a prior used only to certify worst-case risk.
+
+For known probabilities the optimal Nash report can be selected separately at each record. With one unresolved site $i$, choosing the likelier pure equilibrium gives overlap $\max(p_i,1-p_i)$. Any report covering both atoms has $p_{b_i}=1/2$, so its mass on agreement in this pair is only $1/2$. With no unresolved sites risk vanishes. For $l=|I|\ge2$ the discrepancy between a loss in $[0,1]$ and $\sum_{i\in I}\min(p_i,1-p_i)$ is at most $2\binom{l}{2}$. Take expectations. For disjoint fair pairs, fix each settled pair. Mixing $j$ of the $l$ others gives overlap $\min(2^{j-l},2^{-j})$. Maximizing over $j$ proves the last assertion.
+\end{proof}
+If $\min\{p_i,1-p_i\}>0$ for some $i$, the leading Nash cost as $t\to\infty$ thus comes from individual unsettled pairs even on interacting networks. At known rates the unrestricted conditional law can always be reported exactly.
+
+\section{An exact formula for arbitrary rate intervals}\label{e:sec30}
+The following procedure covers intermediate uncertainty in Section~\ref{e:sec28}. It also computes the loss at every conditional record for known rates in Section~\ref{e:sec29}. Allow arbitrary closed intervals $[l_i,u_i]$ of terminal bit probabilities, including singletons. Resolved bits have singleton intervals at zero or one.
+
+\begin{proposition}[Clipped product formula]\label{e:prop26}
+Choose a subset $J$ of pairs to mix, and fixed bits $z$ on its complement. Remove all projects blocked by an assigned zero. Project the others onto $J$, retaining only sets of size at least two in a forbidden family $\mathcal F$. Count singleton projections by $r_i$ as in Theorem~\ref{e:thm6}. Set $a_z=\prod_{i\notin J}l_i^{z_i}(1-u_i)^{1-z_i}$, with zero exponents contributing one. The exact worst-case overlap optimized over Nash reports is
+\[
+ \max_{J,z}\ \max_{t\in[0,1]^J}\ \min_{p\in\prod_{i\in J}\{l_i,u_i\}}
+ \sum_{D\in\mathcal I(\mathcal F)}
+ \min\left\{\prod_{i\in J} L_i(\one_{\{i\in D\}},t_i),\
+       a_z\prod_{i\in D}p_i\prod_{i\in J\setminus D}(1-p_i)\right\}.
+\]
+The original degree $d_i$ enters $L_i$, even when some incident projects have been removed.
+\end{proposition}
+\begin{proof}
+Classify the equilibrium by its $b$ marginals. A pure $b$ forces a matching $a$, and an interior $b$ must be fair. For a fixed-zero input the corresponding project is strictly off. With no blocking and no mixed input it is on. With two or more mixed inputs it is strictly off. In the one remaining case the project is indifferent. Equalize the probabilities of such projects at each site as in Theorem~\ref{e:thm6}. This preserves the best responses and improves every relevant mass weakly. All $t$ are feasible.
+
+Only the completions in the display can have positive overlap. For fixed coordinates choose their least likely matching probabilities. For each other parameter the sum is concave separately, since each term clips an affine function at a constant. Successively minimizing at endpoints proves the formula.
+\end{proof}
+Proposition~\ref{e:prop26} is an exact finite procedure, not a closed form: the outer maximum runs over finitely many choices of $(J,z)$, whose number grows exponentially with the number of pairs, and the maximum over $t$ is a continuous optimization.
+
+\paragraph{A distinction for unknown rates.} In the expected experiment of Section~\ref{e:sec29} the same unknown probabilities govern all records. To obtain the exact Nash risk, choose one report for each $(I,x)$ jointly and minimize the maximum of the sum of conditional TV losses weighted by their record probabilities. These weights equal the displayed probability of $I$ times the product law of $x$ off $I$. For algebraic intervals, weights $s_i$ and game data, this is a finite real quantifier elimination problem. Optimizing each record against a fresh rate vector would generally change the experiment.
+
+\section{Noise on an interacting network}\label{e:sec31}
+\paragraph{Two checks on Theorem~\ref{e:thm23}.} For $e=(1/8,3/8)$ the overlaps are $3/64,19/64,15/64$. The unrestricted risk is $3/8$ and the Nash risk $45/64$. For five lower endpoints $a=1/4096$ and two $1/2$, set $\rho=1-(1-a)^5$. Then $H_5=2^{-10}+\rho/4$, $H_6=2^{-11}+\rho/2$ and $H_7=2^{-12}+\rho$. Since $4a<\rho<8a$, $H_6<H_5<H_7$. Stopping at the first decline can fail.
+
+\paragraph{A bound uniform over hidden orders.}
+Return to any finite weighted threshold network in Section~\ref{e:sec2}, with $N$ players and no pure ties. Use independent fresh logit draws with common inverse temperature $\beta$ and an exogenous $B$-bounded order. Fix a nonempty family of starts and orders, and forecast without path signals. Let $R_j(t,\beta)$ denote either minimax radius for time-$t$ laws and $\mathcal P_j$ the corresponding report set. Define
+\[
+ \pi_\beta(x)=\frac{\exp(\beta\Phi(x)/L)}{\sum_y\exp(\beta\Phi(y)/L)},\qquad
+ d_j(q)=\min_{p\in\mathcal P_j}d_{\mathrm{TV}}(p,q).
+\]
+\begin{theorem}[Reversing the limits]\label{e:thm27}
+For $s_\beta=(1+\exp\beta)^{-1}$,
+\[
+ |R_j(t,\beta)-d_j(\pi_\beta)|
+ \le (1-(2s_\beta)^N)^{\lfloor t/B\rfloor}.
+\]
+With $\pi_\infty$ uniform on potential maximizers and $R_j^0$ the deterministic radius of the selected pure limits under the same schedules,
+\[
+ \lim_{\beta\to\infty}\lim_{t\to\infty}R_j(t,\beta)=d_j(\pi_\infty),
+ \qquad
+ \lim_{t\to\infty}\lim_{\beta\to\infty}R_j(t,\beta)=R_j^0 .
+\]
+\end{theorem}
+\begin{proof}
+The conditional law at each revision under $\pi_\beta$ is its logit kernel by the potential difference identity. Every update thus preserves $\pi_\beta$. In a complete window, require the last call to each player to select a prescribed target action. By conditioning in time order each requirement has probability at least $s_\beta$, since payoff differences have magnitude at most one. The block kernel therefore dominates $(2s_\beta)^N$ times uniform measure. Removing this common part contracts TV by the claimed factor. The triangle inequality transfers the bound to either radius. The first limit follows by finiteness.
+
+At fixed $t$, a coupling with best responses fails with probability at most $t\exp(-\beta g)$, where $g>0$ is the smallest absolute pure payoff difference. This bound is uniform over orders. At most $2^N-1$ changes occur, and a change-free window certifies equilibrium, so $B2^N$ ticks suffice for every deterministic path. This proves the reverse limit.
+\end{proof}
+In particular, for unrestricted reports the first value is zero even when several strict limits are attainable in the reverse order. The finite-temperature law need not be a Nash equilibrium, and convergence of laws does not assert that the noisy play eventually freezes.
+
+The two ingredients are known: logit revisions in a potential game preserve the Gibbs law $\pi_\beta$, and as $\beta\to\infty$ this law concentrates on the potential maximizers (Blume, 1993; see also Al\'os-Ferrer and Netzer, 2010, on logit-response dynamics). The contraction bound is a Doeblin minorization over each complete window; Theorem~\ref{e:thm27} makes it uniform over $B$-bounded hidden orders and applies it to both minimax radii. The factor $(2s_\beta)^N$ is exponentially small in $N$ and, for large $\beta$, in $\beta$, so the bound holds uniformly over orders but can be slow at low temperature.
+
+\section{What a finite-state description buys}\label{e:sec32}
+
+The following extensions admit arbitrary finite games, finite memories and heterogeneous response maps. A state contains the current profile and all memory required to make the next transition. A rule may respond to observations, choose an action or update an internal statistic. A finite hidden list of rules is accommodated by disjoint union. The observer knows the specification and the possible initial states. Each candidate Nash outcome is checked by unilateral payoff comparisons. No rationality or convergence property follows just from finiteness of the memory.
+
+\begin{theorem}[Deterministic learners under hidden fair orders]\label{e:thm28}
+Let the rules be deterministic, so that an activation of a player maps each state to one state. After a finite observed prefix, build the graph of possible state transitions labeled by the activated player, and let $S_0$ be the set of states compatible with the prefix. Let $a$ be an action profile. A fair path has eventual profile $a$ for some compatible start if and only if a strongly connected component of the subgraph induced by the states with output $a$ is reachable from $S_0$ and has an internal edge of every player label. Reachability of the component allows any outputs along the way. Nonconvergence of the profile is attainable if and only if a strongly connected component of the full graph that is reachable from $S_0$ contains internal edges of all labels and an internal edge changing the output.
+\end{theorem}
+
+\begin{proof}
+Filter finite prefixes by the observed actions and any observed labels. In a finite graph, the states visited infinitely often form a strongly connected recurrent subset after discarding the finite initial part. Fairness supplies every label in it. Eventual constancy confines it to the corresponding output. Failure of constancy requires infinitely many changes and thus a recurring change edge. Conversely, connect the required edges by directed paths in their component, return to the start and repeat the resulting walk after a compatible prefix. It need not be a terminal component.
+\end{proof}
+
+For the augmented target use one symbol $\bot$ for all nonconvergent paths. The unrestricted answer is uniform on the distinct attainable profiles and that symbol if present. If $\bot$ is possible the Nash risk is one. Otherwise optimize the minimum product probability over all equilibrium reports as in Proposition~\ref{e:prop2}. For rational finite games the Nash constraints and atom inequalities are polynomial even outside threshold networks, so the Nash risk is computable by quantifier elimination over the reals. For a finite experiment menu, the exact worst-case decision recursion of Section~\ref{e:sec10} applies to the compatible prefixes and their target sets.
+
+\paragraph{Stochastic rules with specified revision laws.}
+If an exogenous random scheduler is itself a known finite homogeneous Markov mechanism, include it in the state. For each rational kernel $P$, take a common multiple $d$ of the periods of all closed irreducible classes. The sequence $P^{kd}$ converges. On the closed subclasses of $P^d$ it converges by aperiodicity and on transient states by absorption. Solve the stationary and hitting equations over the rationals. Multiply the result by each $P^l$, $0\le l<d$, and project to actions. The action law converges if and only if those projected limits coincide for the specified initial distribution. This differs from eventual pathwise constancy, which requires constant output on each reachable closed class. Finite noisy records are handled by conditioning when the forecast target is conditional, and by the expected-loss program of Section~\ref{e:sec15}.
+
+\section{A finite test for equality of limiting laws}\label{e:sec33}
+
+A hidden \emph{word} of activations is different from a known random scheduler. Every infinite path starting at a designated node in a finite directed graph is now legal. Remove nodes with no infinite continuation and assume a legal start remains. This is a safety constraint. For $B$-bounded schedules one need only remember up to $B-1$ calls. Each scheduler edge $e$ selects a rational stochastic matrix $P_e$ on $n$ memory states, with output $g(i)$ equal to the current action profile. Let the graph have $h$ nodes. The start row is rational. The schedule is chosen without seeing the learners' random draws.
+
+\begin{theorem}[Identification without a uniform settling time]\label{e:thm29}
+Assume that for every legal infinite word the output is almost surely eventually constant. It is decidable whether the distribution of that eventual output is identical across all words. This tests zero unrestricted error. For rational payoffs, zero Nash error is tested by checking in addition that the common law is a Nash equilibrium product. At each node one can select a finite family of ultimately periodic continuations with preperiod plus period at most $h2^n$. Prefixes of length less than $hn$ followed by such continuations suffice to test equality. Without the prefix length restriction their laws are dense in the attainable laws.
+\end{theorem}
+
+The theorem is a decision procedure under a promise: the almost-sure stabilization on every legal word is assumed, not checked by the procedure.
+
+\begin{proof}
+\emph{Selected continuations.} For each scheduler node and subset $S$ of memory states, seek a continuation preserving the present output from every $i\in S$ with probability one at every subsequent date. Track the node and evolving support. Retain only edges on which all positive transitions from that support preserve the output of their source. Update the support to the union of positive successors. This graph has at most $D=h2^n$ vertices. A safe path of length $D$ visits a vertex twice. Choose one prefix and repeated loop for each feasible node-subset pair, including the empty subset. This use of cycles of safe supports follows Chadha, Sistla and Viswanathan (2009, Lemma~6.2 and Corollary~6.3).
+
+Let $\gamma$ be the least positive transition probability. If the subset admits no such continuation, every infinite extension has within its first $D$ steps a positive path changing the output from some state in $S$, of probability at least $\gamma^D$ conditional on that state.
+
+\emph{Density.} Fix a legal infinite schedule and $\epsilon>0$. At date $t$ let $S_t$ contain every state of probability at least $\epsilon$, and let $d_t$ be the probability that any future output differs from the date-$t$ output. Almost-sure stabilization implies $d_t\to0$. Once $d_t<\epsilon\gamma^D$, $S_t$ must admit one of the chosen continuations. Keep the prefix and replace the suffix by that continuation. The original limiting law is within $d_t$ of the date-$t$ law, and the replacement within $n\epsilon$ of it. Taking arbitrarily small $\epsilon$ gives density. This argument uses no common rate across schedules.
+
+\emph{The prefix test.} For a selected continuation $L$ from node $v$, compute a matrix $F_L$ with one row per memory state. A row gives probabilities of eventual constancy at each output. For the periodic tail augment by phase and solve for absorption in closed classes of constant output. Multiply by any initial nonperiodic transitions. Unreachable rows may be subprobabilities. The promise ensures a probability vector on every reachable prefix row.
+
+Let $q$ be the law for one selected continuation from the start. For every node $v$ build a basis of all reachable prefix rows ending at $v$. Start with the initial row, extending each retained row along every legal edge by right multiplication with $P_e$. Retain a row only when linearly independent of those already kept at its destination. Multiplication is linear, so by induction the discarded rows cannot enlarge any downstream span. At most $hn$ rows are kept, each the law after a real prefix of length below $hn$. This is the row-span argument of Tzeng (1992); see Kiefer et al.\ (2011, Proposition~2). For each basis row $w$ and each chosen continuation at its node check
+\[
+ w(F_L-\one q)=0 .
+\]
+Here $\one q$ repeats the reference row. The homogeneous test is valid on the entire span. Failure gives an actual distinguishing schedule. Success implies equality for every prefix with a selected tail and therefore for every schedule by density.
+
+\emph{Zero error.} Zero unrestricted error means that all attainable laws coincide, which is the test above. Zero Nash error means in addition that the common law $q$ is a product of its own marginals and that every action used is a best response to the others, a finite check in rational arithmetic.
+\end{proof}
+
+The prefix test cannot be replaced by fixed tails. In particular, one cannot append an arbitrary round-robin continuation to every prefix and rely on those continuations alone. A learner can keep its initial action forever on one legal input and switch permanently on the first occurrence of a designated update pattern. For example, with two players $X,Y$ and $B=3$, let a learner switch at the first occurrence of $XYX$: every prefix followed by $(XY)^\omega$ switches, while the legal word $(XXYY)^\omega$ never does.
+
+\section{Partial records and the limits of the test}\label{e:sec34}
+
+\paragraph{Partial records and sharp risk.}
+A finite action record may first be filtered by unnormalized matrix products and diagonal observation masks. For a conditional forecast normalize nonzero rows, retaining each possible scheduler node. Apply the test of Theorem~\ref{e:thm29} to each of the finitely many resulting starts and compare their reference laws. For the common law, test independence by multiplying its own marginals and check that all used actions are best responses.
+
+For either report set let $R_l$ be the minimax radius on selected-tail schedules with prefix length at most $l$. These are computable finite problems for rational games. Then $R_l\uparrow R^*$. Indeed, a convergent subsequence of optimal reports exists by compactness. Its limit has loss at most $\lim_l R_l$ on every member of the nested union and hence on its closure, which contains all attainable laws by the density part of Theorem~\ref{e:thm29}. This supplies matching limiting lower certificates. It gives no rate of convergence and need not supply a computable stopping rule.
+
+\paragraph{Why the quantifiers matter.}
+The stabilization promise concerns every infinite word separately. The equality test is finite. Approximating a nonzero error to a prescribed accuracy can nevertheless be impossible. The construction of Section~\ref{e:sec35} already has only three binary players and two possible strict limits.
+
+\section{One extra tick can destroy effective approximation}\label{e:sec35}
+
+Take a star with center $C$ and leaves $X,Y$. Both edges have unit weight and thresholds are $3/2$ at the center, $1/3$ at $X$ and $2/3$ at $Y$. Use the normalization of Section~\ref{e:sec2}. Both unanimous outcomes $0^3,1^3$ are strict. No Nash product puts positive mass on both, since both leaves would then have to mix at different probabilities of the same center. The initial profile is $0^3$.
+
+\paragraph{The external hardness input and amplification.}
+Rote (2024, Theorem~1(b)) proves undecidability of whether some finite word has acceptance probability strictly above $\lambda=1/7$ for fixed rational matrices and a varying rational start. The strict inequality is needed: the amplification below uses a word with probability strictly above the cut. The following standard amplification is included to specify the accuracy being transferred. First map a word probability $p$ to $p/2+(1-\lambda)/2$ by a rational mixture of the automaton and a coin. The new cut is $1/2$. Binary fixed-length coding and rejection of incomplete codes implement any needed finite alphabet.
+
+Fix rational $0<a<1/2$. A trial contains a nonempty list of delimited words with transformed probabilities $p_i$. With probability $a$ test whether all runs accept, and with probability $1-a$ test whether all reject. Runs use fresh starts. If the selected test passes, absorb into acceptance or rejection respectively. Otherwise restart at the next trial. Give unfinished trials no additional acceptance. This uses finite memory, with an absorbing decision immune to later input. Malformed continuations can send undecided mass to rejection. If every $p_i\le1/2$, the accepted share among absorbed mass in every trial is at most $a$, so the value is at most $a$. If one $p>1/2$, use $k$ copies in a trial. The ratio of rejected to accepted mass is
+\[
+ \frac{1-a}{a}\left(\frac{1-p}{p}\right)^k.
+\]
+It tends to zero. Repeating each fixed trial sufficiently many times makes undecided mass arbitrarily small. The value is one. Choosing $a$ sufficiently small rules out each fixed error below $1/2$. The undecidability of this gap version goes back to Condon and Lipton (1989); see also Madani, Hanks and Condon (2003), and Rote (2024) for the history. The undecidability of the value-one problem is due to Gimbert and Oualhadj (2010).
+
+\begin{theorem}[Bounded delays, sharp approximation obstruction]\label{e:thm30}
+For rational finite-state rules on this game with a public clock of period two, suppose all sample paths stabilize at a strict equilibrium and each player changes action at most once. For $B=3$ both radii, $R_U$ and $R_N$, are computable. For $B=4$ there is no algorithm that takes the rules as input and guarantees, on all inputs, any fixed additive error below $1/4$ for the unrestricted radius or below $1/2$ for the Nash radius. Zero error is still decidable under the promise. These approximation constants are sharp within this two-limit family.
+\end{theorem}
+
+The negative part rests on the undecidability theorem of Rote (2024, Theorem~1(b)), through the amplification above.
+
+\begin{proof}
+At $B=N=3$ every legal word repeats its first permutation. A sliding window loses one player and must replace that same player. Evaluate the six rational chains with phase; both radii are then optimizations over six rational laws and three equilibria, and are computable. At $B=4$ take a rational probabilistic finite automaton with acceptance probability $p(w)$ on finite binary words, and write $v=\sup_w p(w)$. Encode bits by $XYC$ and $XYXC$. All concatenations are 4-bounded. Both $Y$ and $C$ have gaps at most four and $X$ occurs first in each block.
+
+The leaves always copy the center. At its own calls the center observes just the parity of the tick. Number the ticks from one and treat tick zero as an earlier call of the center; a gap is the difference of the tick numbers of consecutive calls of the center. The center compares the parity with the previous one (initially even), reading odd gaps as zero and even gaps as one. It decodes successive pairs of bits. Use $00,01$ for data bits, $10$ for a stop and $11$ for a permanent zero. Every schedule therefore feeds some bit string. On the first stop before any permanent zero, the center commits to the acceptance bit of its own run of the automaton. After commitment it ignores later codes. Without a stop it stays zero. Only the called player's action can change. This implements every finite word and the zero law. Every schedule settles, and schedules are independent of the coins.
+
+Write $q_p=(1-p)\delta_{0^3}+p\delta_{1^3}$. The set of possible $p$ contains zero and has supremum $v$. Its unrestricted radius is $v/2$ by the midpoint $q_{v/2}$ and the endpoint diameter. Every Nash product covering zero misses the other consensus, giving loss at least $v$ in the supremum. Any product missing zero loses one. Pure zero attains $v$. Thus $R_N=v$.
+
+By the amplification above, approximating $v$ with fixed additive error below $1/2$ is impossible: such an approximation would separate the case $v\le a$ from the case $v=1$ once $a$ is small. The claimed bounds follow by scaling. For two arbitrary possible consensus outcomes, unrestricted radii lie in $[0,1/2]$ and Nash radii in $[0,1]$, so their interval midpoints attain the respective trivial error guarantees. Zero identification follows from Theorem~\ref{e:thm29}: pathwise stabilization implies its promise, and the clock phase is added to the scheduler node.
+\end{proof}
+
+\section{Why long gaps change identification itself}\label{e:sec36}
+
+Without a bound on the gaps between calls, even the finite test of Theorem~\ref{e:thm29} is lost.
+
+\begin{theorem}[Fairness without a window]\label{e:thm31}
+For arbitrary fair hidden words, even deciding zero risk is impossible for finite-state stochastic rules in the same three-player game, under the same pathwise stabilization and one-change promises, allowing the center to see all calls. The possible pairs $(R_U,R_N)$ in the reduction are $(0,0)$ and $(1/2,1)$.
+\end{theorem}
+
+Like Theorem~\ref{e:thm30}, this result rests on Rote (2024, Theorem~1(b)), through the amplification of Section~\ref{e:sec35}.
+
+\begin{proof}
+Here the center observes every call and updates its memory even while inactive. While it plays zero, leaf calls feed letters to its own automaton as in Section~\ref{e:sec35}. Each center activation tests the intervening word, restarting independently on success and switching permanently to one on failure. Include a rejecting word. A fair schedule has infinitely many tests. Its probability of staying at zero forever is the product of the successive acceptance probabilities. At value at most $a$ this is always zero, hence all schedules select $1^3$ almost surely. At value one choose successive words with errors summing to less than any $\epsilon>0$. Use a binary coding in which each data symbol contains both letters, for instance $XY,YX$, with a mandatory $XY$ header and rejection of malformed or empty inputs. The schedule is fair, and the product is at least $1-\epsilon$. Immediate rejection also realizes zero survival. Apply the same endpoint argument as in the proof of Theorem~\ref{e:thm30} with the consensuses reversed.
+\end{proof}
+
+Restart products of this kind occur in probabilistic B\"uchi automata, for example in the proof of Theorem~7 of L\"oding and Pirogov (2020); Baier, Gr\"o{\ss}er and Bertrand (2012) show that emptiness of probabilistic B\"uchi automata is undecidable.
+
+\section{Does a regret guarantee restore prediction?}\label{e:sec37}
+
+The finite-state obstruction uses a center that can depart from current best response. The leaves best respond, the center commits only once, and all players eventually best respond. But the center may wait arbitrarily long for the leaves to follow. Here is a separate result under an actual regret guarantee. It trades finite memory for a fixed computable learning procedure with an unbounded working tape.
+
+\begin{proposition}[No-regret learning with one possible mismatch]\label{e:prop32}
+In the two-player simultaneous game of Section~\ref{e:sec1} there is a fixed pair of uncoupled full-information learning procedures with $O(\sqrt{T})$ expected external regret over $T$ dates against any nonanticipating opponent. Given a public finite program description and one unobserved binary permission to experiment, it is undecidable whether the eventual pure profile is identified. In joint play the procedures are deterministic, mismatch at most once and always settle at a strict Nash equilibrium.
+\end{proposition}
+
+\begin{proof}
+Use the given program as input to a universal step-by-step simulation. Player~1 starts at $A$, performs one simulation step per date and, if permitted, switches permanently to $B$ one date after detecting a halt. Player~2 starts at $A$ and copies player~1's last action. Player~1 monitors whether player~2 does exactly this, and player~2 monitors whether player~1's sequence has the form of some run of $A$ followed by $B$ forever, allowing no switch. From the date after detecting a violation each uses the fallback below. Detection needs no opponent payoff data. On the prescribed joint paths no test fails.
+
+Against any opponent, through the first failed check each procedure has at most two mismatches, one from the intended lag and one from the failure. A match is a best response to that date's realized opponent action. Thus regret against every fixed action on this prefix is at most two. The fallback uses full-information multiplicative weights in fresh epochs of planned lengths $H=1,2,4,\ldots$. Start with unit weights, sample proportionally and multiply each weight by $1+\eta u$ using that action's counterfactual payoff $u$, where $\eta=2^{-\lceil(\log_2 H)/2\rceil}$. This is a computable rational rule.
+
+For $l\le H$ dates the log of total weight increases by at most $\eta$ times the sum of mixed payoffs. The log of a fixed action's weight increases by at least its cumulative payoff times $\eta$ less $l\eta^2/2$, by $\log(1+x)\ge x-x^2/2$ for $x\ge0$. Hence regret measured against mixed payoffs is at most $(\log2)/\eta+l\eta/2$ in this epoch, even in hindsight. Summation gives $O(\sqrt T)$. Expected sampled payoff equals expected mixed payoff against a nonanticipating opponent. The same bound follows for expected realized regret.
+
+If the program never halts both permissions give $AA$. Otherwise the two limits are $AA$ and $BB$, giving the exact errors of Section~\ref{e:sec1}. A zero test would decide halting.
+\end{proof}
+
+The fallback is the multiplicative-weights method (Littlestone and Warmuth, 1994; Freund and Schapire, 1997), run with a doubling schedule. This result uses a programmable experiment date. It does not establish undecidability for fictitious play, logit dynamics or any fixed classical belief update.
+
+\section{A comparison of the schedule models}\label{e:sec38}
+
+The table below distinguishes an unknown deterministic order from a probabilistic revision law. The target is the selected profile for deterministic play and the distribution over eventual profiles for stochastic play. The observer sees the game in every row. Stochastic schedules used as adversarial inputs cannot inspect the learners' random draws.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.25\linewidth}p{0.33\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Model & Identification & Sharp prediction error\\
+\midrule
+\raggedright Known response order &
+\raggedright Filter compatible starts and compare their limits. &
+\raggedright Theorem~\ref{e:thm4} gives both early budgets. Theorem~\ref{e:thm6} handles observed projects.\tabularnewline
+\raggedright Hidden fair threshold updates &
+\raggedright Two extremal paths per surviving endpoint (Proposition~\ref{e:prop13}). &
+\raggedright Count distinct sinks for unrestricted reports. Evaluate common Nash mass for the others. Exact counting is \#$\cdot$NP-complete under metric reductions even for majority (Theorem~\ref{e:thm15}).\tabularnewline
+\raggedright Hidden $B$-bounded order on local pairs &
+\raggedright At most $r$ pairs remain unresolved. &
+\raggedright Equation~\eqref{e:eq2} gives the entire unrestricted frontier at every time $0\le t\le B$ (Theorem~\ref{e:thm18}). Equation~\eqref{e:eq3} gives the Nash threshold (Theorem~\ref{e:thm19}). A finite recursion covers other tolerances.\tabularnewline
+\raggedright Deterministic finite-state learner &
+\raggedright Test the output components and possible cycles (Theorem~\ref{e:thm28}). &
+\raggedright The cell radius is computable, including a symbol for nonconvergence.\tabularnewline
+\raggedright Specified finite Markov rule &
+\raggedright Compute all projected periodic limits (Section~\ref{e:sec32}). &
+\raggedright Finite rational experiments reduce to a linear program or polynomial constraints.\tabularnewline
+\raggedright Stochastic learner, bounded gaps, almost-sure stabilization &
+\raggedright A finite test works, even without a known common settling time (Theorem~\ref{e:thm29}). &
+\raggedright An increasing sequence of lower bounds exists (Section~\ref{e:sec34}). With a public clock of period two, general fixed-accuracy computation fails already at $B=N+1$ for three players (Theorem~\ref{e:thm30}).\tabularnewline
+\raggedright Stochastic learner, fairness alone &
+\raggedright Zero error is undecidable in general, even under pathwise stabilization. &
+\raggedright The two hard cases have sharply separated radii. Theorem~\ref{e:thm31} gives their exact values.\tabularnewline
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why experiments on periodic words can be misleading.}
+Suppose an internal state starts ready. Each $X$ call independently moves a ready state to protected with probability $1/2$, and protected stays protected. A $Y$ call makes ready fail permanently and resets protected to ready. Output zero until failure, one thereafter. On every eventually periodic fair word the gap before each $Y$ is eventually bounded, so failure occurs almost surely. On the fair word $XY\,X^2Y\,X^3Y\cdots$, survival has probability $\prod_{j\ge1}(1-2^{-j})>0$, about $0.289$, since the sum of the omitted probabilities is finite. Thus testing all fair periodic words can give the wrong conclusion about unrestricted fairness. The bounded-gap hypothesis in Theorem~\ref{e:thm29} has real force.
+
+\section{Relation to earlier work}\label{e:sec39}
+
+\subsection{How the question differs from selection theory}\label{e:sec39.1}
+
+\paragraph{Selection and information.}
+Harsanyi and Selten (1988) propose criteria for selecting a solution of a game. Carlsson and van Damme (1993) consider a two-player incomplete-information perturbation. Under their regularity and dominance-region conditions, iterated dominance selects the risk-dominant action in the small-noise limit. Bergemann and Morris (2016) vary players' information and characterize the implementable outcome distributions through obedience constraints. In Sections~\ref{e:sec2}--\ref{e:sec10}, the observer sees part of an existing adjustment path. The players' information and rule stay fixed. A lower bound arises from indistinguishable paths and, under the Nash restriction, the impossibility of certain common supports.
+
+The uncertainty here is distinct from bounds on counterfactual outcome probabilities under an unspecified selection mechanism in Jun and Pinkse (2020), who also compare point predictions within the identified set, including minmax ones; the unrestricted report of Proposition~\ref{e:prop2} is close in spirit to the latter. Han and Haruvy (2026) compare two incentive schemes for an arbiter between two claimants and find that the scheme favouring the higher claim adds all-or-nothing equilibria and leads to more bargaining impasse. Such observations could inform a model of behavior. Our guarantees use no empirical frequency of selection.
+
+\paragraph{What an impossibility of learning says.}
+Hart and Mas-Colell (2003, Theorem~1) use a local stability obstruction for smooth uncoupled dynamics in a family of games. Their 2006 paper (Theorems~1 and~3) distinguishes one-period recall from a stationary stochastic construction with two-period recall guaranteeing almost sure convergence to pure equilibria when they exist. Milionis et al.\ (2023, Definition~1 and Theorems~1--2) use a topological obstruction for continuous dynamics on mixed profiles fixing equilibria and admitting a Lyapunov function strictly decreasing off equilibrium and constant on each equilibrium component. Biggar et al.\ (2026, Theorem~4.4) give a complexity implication, $\mathrm{PPAD}=\mathrm{CLS}$, for a specified locally tractable pair of dynamics and Lyapunov circuits across games.
+
+Our baseline has a finite pure state plus a public schedule phase. It stores current actions and uses a potential on a restricted class. It does not require a continuous map on the mixed simplex, a rule for every game, or a dynamics fixing all mixed equilibria. A known cycle can be forecast and a convergent path can be ambiguous. Neither phenomenon resolves an all-games convergence problem.
+
+\paragraph{Learning under persistent noise.}
+Kandori, Mailath and Rob (1993) study finite-population mutation and selection. Young (1993) analyzes conventions under sampled histories and mistakes. Blume (1993) develops a statistical-mechanical approach to revision processes. Their long-run questions motivate Section~\ref{e:sec15}. Its calculation is an elementary two-state contraction with a public sequence of revisers. We claim no new general stochastic stability theorem.
+
+\subsection{Closest mathematical comparisons}\label{e:sec39.2}
+
+\paragraph{Reachability and computation.}
+The finite-improvement argument is standard potential-game theory (Monderer and Shapley, 1996), and the endpoint test for a box follows directly from monotonicity, as for the extremal equilibria of games with strategic complementarities (Milgrom and Roberts, 1990; Vives, 1990). Boucher (2017, Algorithm~1) samples initial profiles and a repeated update permutation to study selection likelihood. Arditti et al.\ (2024, Proposition~2) give extremal equilibria reachable by improvement paths through monotone passes, and Neary (2026) shows that upward and downward best-response passes applied in opposite orders give exactly the least and greatest equilibria reachable by asynchronous best-response dynamics; Proposition~\ref{e:prop13} applies this extremal argument after filtering a record. We condition on a prescribed schedule and arbitrary compatible transient readings. Our hardness result concerns a feasible, conditioned record in an instance whose total pure count is known before reading it.
+
+For the one-sweep core of Theorem~\ref{e:thm14}, which is the permutation existence problem of Barrett et al.\ (2003b), see the paragraph after its proof.
+
+Adam, Dahleh and Ozdaglar (2012, Theorems~6.7 and~6.12) already prove hardness of counting threshold fixed points, including on bipartite networks. The same paper reduces threshold dynamics to odd-degree bipartite majority networks, bounds their convergence time quadratically and shows that a predecessor problem is NP-complete (Theorem~6.16); that problem differs from the reachability question of Theorem~\ref{e:thm14}. Goles and Montealegre (2014) classify the complexity of predicting the future state of a vertex of a threshold automata network under different updating schemes. Irfan and Ortiz (2011) propose a game-theoretic approach to influence in networks. Threshold computation, counting hardness in general and the use of coverage problems are established techniques. Our construction preserves the full monitoring menu and controls the incentives at mixed equilibria, including feedback from observation players.
+
+\paragraph{Information and observation budgets.}
+The worst-case radius on information cells is a classical result of optimal recovery (Novak and Wo\'zniakowski, 2008, Section~4.1). A known list of outcomes can be separated by tests as in Douek-Pinkovich, Ben-Gal and Raviv (2021). Cheng et al.\ (2017) distinguish singleton and periodic attractors by observing selected nodes. Here initial conditions, transients and terminal incentives jointly determine the forecast problem. An ordinary test cover solves exact identification. It does not by itself give the degree weights, the incompatibility of hidden inputs, the stable-set criterion in Theorem~\ref{e:thm7}, or the adaptive separation in Theorem~\ref{e:thm9}.
+
+\paragraph{Axioms.}
+Duan et al.\ (2023, Section~5.1, Theorem~5.3) study equivariant equilibrium approximators and show that, under their conditions, a pure equilibrium that a permutation of the players moves cannot be the output of an equivariant approximator. Theorem~\ref{e:thm11} uses two feasible strict limits and a positive-mass mixed forecast that must break a symmetry. Neyman (2026, seminar abstract) defines the cost of continuity of a family of games and reports its value for symmetric $2\times2$ games. Theorem~\ref{e:thm12} treats a specific odd-player path, agreement on unique games, a marginal Lipschitz bound and a selected-outcome loss.
+
+\subsection{What changes when the order is unobserved?}\label{e:sec39.3}
+
+\paragraph{Dynamics and reachability.}
+Jaggard, Schapira and Wright (2011) study fair schedules that can activate subsets. Their valency arguments impose conditions such as bounded recall and self-independence. Our best replies use one player at a time, and inertial responses on ties can depend on one's own action. A potential gives convergence. The question is which terminal values are still consistent with observations. Heinrich et al.\ (2023) study how playing sequences affect convergence in random games. We fix an instance and take a worst case over hidden sequences.
+
+Kumar, Macauley and Mortveit (2009) already study order-dependent limit sets, including threshold examples with many outcomes from one start. Barrett et al.\ (2003a) show that reachability for sequential threshold systems is PSPACE-complete when threshold and inverted-threshold functions are mixed or weights are asymmetric. Melliti et al.\ (2016, Theorem~4) show how general monotone Boolean networks can have exponentially long shortest paths. In our majority games symmetry of the links gives a polynomial potential bound. Papp and Wattenhofer (2020) bound long stabilization times for proportional influence rules. A long trajectory alone gives no lower bound on the \emph{shortest} path to its endpoint. Theorem~\ref{e:thm16} forces repeated crossings in every witness for a specified strict equilibrium.
+
+\paragraph{Distinct limits and common records.}
+Projected model counting retains a visible assignment once even if it has many completions (Aziz et al., 2015). Theorem~\ref{e:thm15} makes a successful set of clauses the visible part of an improvement path. Independent copies and a digit extraction recover a prescribed projection. The duplicate negative test in the construction is necessary for the stated coefficient. The reduction controls graph symmetry, bipartiteness, odd degrees, a known start and both notions of permissible order in one instance. Earlier results on counting fixed points or on whether a given site can change need not count these selected profiles.
+
+For the deadline problem the main difference from static tests is the number of pairs that can still be waiting at the cutoff. The choice of who is waiting must agree with \emph{all} already purchased time series. Theorem~\ref{e:thm18} gives that joint realization. Theorem~\ref{e:thm19} uses a second observation at one site to certify settlement elsewhere. These proofs do not assume the experimenter can choose a convenient order.
+
+\paragraph{Rates and incentives.}
+A common Gibbs law for logit updates and a uniform minorization over blocks are standard Markov chain arguments; for logit revisions in potential games see Blume (1993) and Al\'os-Ferrer and Netzer (2010). The role of Section~\ref{e:sec31} is to control both report restrictions uniformly over schedules. The more specific quantitative claims are the sorting rule for independent races in Theorem~\ref{e:thm23} and the vertex-cover probability in Theorem~\ref{e:thm24}. They use the equilibrium support and indifference constraints after injecting selected bits into the full action profile.
+
+\subsection{Which computability arguments are inherited?}\label{e:sec39.4}
+
+\paragraph{Finite verification.}
+Theorem~\ref{e:thm28} is the familiar finite-graph fairness test, with separate tests for an eventual action and for a recurrent change. The two main ingredients of Theorem~\ref{e:thm29} have direct precedents. Chadha, Sistla and Viswanathan (2009, Lemma~6.2 and Corollary~6.3) extract ultimately periodic witnesses through cycles of safe supports in finite probabilistic monitors. Reachable row spans bound the length of a distinguishing word in Tzeng (1992); see Kiefer et al.\ (2011, Proposition~2). Our argument combines these methods for a vector of limiting outcome probabilities under a stabilization promise. Both methods are due to these authors.
+
+Even density of periodic approximations has an alternative derivation from Chatterjee, Saona and Ziliotto (2022, Corollary~2.11). For an attainable limit law $q$ run two independent copies on the same blind input. Give a pair of outputs $i,j$ reward $q_i+q_j-\one_{\{i=j\}}$. For a legal input with limit $p$, the expected long-run average is $\|q\|_2^2-\|p-q\|_2^2$ by stabilization and bounded convergence. Send illegal words to a permanent reward below the minimum, and rescale all rewards into $[0,1]$. The blind control result gives an ultimately periodic near optimum. Our direct proof specifies a finite list of tails and a length bound on prefixes for testing exact equality.
+
+\paragraph{Undecidability.}
+The external decision result used here is Rote (2024, Theorem~1(b)). Gap amplification for probabilistic automata goes back to the interactive-proof literature, including Condon and Lipton (1989); see also Madani, Hanks and Condon (2003) for the undecidability of approximating the value of a probabilistic automaton, and Gimbert and Oualhadj (2010) for the value-one problem. Restart products occur in probabilistic B\"uchi automata, for example in the proof of Theorem~7 of L\"oding and Pirogov (2020); Baier, Gr\"o{\ss}er and Bertrand (2012) show that their emptiness problem is undecidable. The transfer in Sections~\ref{e:sec35} and~\ref{e:sec36} retains a fixed game, one action change per player, convergence on every path and sharp constants for both report classes. The construction with bounded gaps needs only the parity of the current tick at the center's own calls. The unbounded-gap example uses a richer signal about activations.
+
+Andrade, Frongillo and Piliouras (2022) encode computation in replicator dynamics and study reachability. Hirota (2026) studies noncomputability of basin probabilities under a distribution on initial mixtures. Proposition~\ref{e:prop32} instead uses a programmable experiment, monitoring and a regret fallback. It concerns two possible inputs in one simultaneous game. No conclusion about the computability of a particular classical learning rule follows from that construction.
+
+\section{How this work was carried out}\label{e:sec40}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, \mbox{Astra~6.3} (OpenAI) and \mbox{Claude Fable~5.2} (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs and the first version of the text were obtained with Astra; separate checks, made with \mbox{Claude Fable~5.2}, went through the proofs, recomputed the printed numbers, in exact arithmetic where possible, and compared the cited results with their sources, and led to corrections (the horizon of Theorem~\ref{e:thm4} was put into its statement, the graph-theoretic hypotheses of the second part of Theorem~\ref{e:thm7} and the definitions used in Theorem~\ref{e:thm12} were stated, the record observed in the proof of Theorem~\ref{e:thm11} was stated, the time bound of Proposition~\ref{e:prop1} and the thresholds and the counting reduction in the proof of Proposition~\ref{e:prop5} were made precise, the ordering step in the proof of Theorem~\ref{e:thm23} was rewritten, the error term of Proposition~\ref{e:prop25} was stated, the observation times after the first window were treated after Theorem~\ref{e:thm18}, the statements of Theorems~\ref{e:thm28}, \ref{e:thm29} and~\ref{e:thm30} were made more exact and the proof of Theorem~\ref{e:thm29} was completed for zero error, the decoding convention in the proof of Theorem~\ref{e:thm30} was fixed, the claims of the abstract and of the comparison of schedule models in Section~\ref{e:sec38} were brought to the strength of the theorems, the counts of checks quoted in the text were tied to the programs of the repository that print them, and credits to earlier work were added, among them that Proposition~\ref{e:prop13} is a known result and that the one-sweep core of Theorem~\ref{e:thm14} is known). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, \mbox{Claude Fable~5.2}, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+{\setlength{\emergencystretch}{8em}\textbf{Status of the results:} Every numbered statement is proved in the text, and every proof was re-derived in a separate reading; the corrections that these readings led to are listed above, and no statement was only read without being re-derived. Each numbered statement appears in exactly one of the first three items below, which say what a program checks for it; the last two items name, in addition, the statements that rest on theorems of others, which are cited and not proved here, and the parts quoted from earlier work. The programs are named by their paths in the repository.
+{\raggedright
+\begin{itemize}
+\item \emph{Proved and re-derived, with the statement or its printed numbers tested in exact arithmetic by a program:} Proposition~\ref{e:prop1} (300 random threshold networks, \prog{code/known_order/network_and_records.py}); Proposition~\ref{e:prop2} (\prog{code/known_order/opening_game.py}); Lemma~\ref{e:lem3} (the network of Section~\ref{e:sec4} simulated, \prog{code/known_order/network_and_records.py}); Theorem~\ref{e:thm4}, for horizons before the first project update (budgets and the examples of Sections~\ref{e:sec6} and~\ref{e:sec7}, \prog{code/known_order/budgets_and_designs.py}; the criterion with direct readings, \prog{code/known_order/late_readings.py}; the Nash values compared with a numerical equilibrium solver in floating point, \prog{code/known_order/early_nash_values.py}); Proposition~\ref{e:prop5} (the reduction simulated on 60 random formulas, \prog{code/known_order/budgets_and_designs.py}); Theorem~\ref{e:thm6} (the criterion decided exactly on every feasible transcript of every labelled graph with at most four sites, \prog{code/known_order/late_readings.py}; formula~\eqref{e:eq1} compared with the numerical solver on nine cells in floating point, \prog{code/known_order/nash_values.py}); Theorem~\ref{e:thm7} (the numbers of its four-vertex example, \prog{code/known_order/nash_values.py}); Theorems~\ref{e:thm8} and~\ref{e:thm9} (exact search on all 14 graphs with two to four vertices and an edge, up to relabelling and exact parameter checks, \prog{code/known_order/budgets_and_designs.py} and \prog{code/known_order/late_readings.py}; the comparison with fixed designs that read edges in floating point); Theorem~\ref{e:thm10} (exact decisions on eleven graphs, \prog{code/known_order/tolerance.py}); Theorem~\ref{e:thm11} (the value $1/32$ from the closed form evaluated exactly on a grid of step $1/400$, and with the numerical solver, \prog{code/known_order/nash_values.py}); Theorem~\ref{e:thm12} (\prog{code/known_order/continuity_and_noise.py}, with its lower bound tested on random Lipschitz reports in floating point); Proposition~\ref{e:prop13}, a known result repeated in our notation (\prog{code/hidden_order/fair_order_test.py}); Theorem~\ref{e:thm14} (every fair schedule on five small formulas, \prog{code/hidden_order/sat_reduction.py}); Theorem~\ref{e:thm15} (the construction and the digit extraction on 120 random instances and on 232 pairs of a formula and a visible set, \prog{code/hidden_order/counting_digits.py}; its hardness part is proved from the definition of the class $\#\!\cdot\!\mathrm{NP}$ (Hemaspaandra and Vollmer, 1995) by encoding the verifier circuit, uses no cited completeness result, and holds under metric reductions in the sense of Krentel, 1988); Theorem~\ref{e:thm16} (exact shortest distances in the core gadget in five cases, \prog{code/hidden_order/long_path.py}); Lemma~\ref{e:lem17} (the limits on simulated paths, \prog{code/deadline/covering_words.py}); Theorem~\ref{e:thm18} (formula~\eqref{e:eq2} against the exact purchase recursion for all $m\le10$, \prog{code/deadline/deadline_formula.py}, and on actual time-stamped records for small cases, \prog{code/deadline/time_stamped_records.py} and \prog{code/deadline/covering_words.py}); Theorem~\ref{e:thm19} (\prog{code/deadline/nash_threshold.py}, \prog{code/deadline/coverage_records.py} and \prog{code/deadline/covering_words.py}); Proposition~\ref{e:prop20} (its table and the example of the introduction, \prog{code/deadline/nash_threshold.py}; the adaptive budget formula is compared with the exact recursion only for the five pairs $(s,d)$ with $d\ge2$ and $s+d\le5$); Theorem~\ref{e:thm22} (77{,}220 cases, \prog{code/symmetry/weighted_unanimity.py}); Theorem~\ref{e:thm23} (\prog{code/revision_rates/races.py}, with a floating-point linear program as a cross-check); Theorem~\ref{e:thm24}, which gives two-sided bounds that coincide when $C(e)\le c_*$, and Proposition~\ref{e:prop26} (\prog{code/revision_rates/vertex_cover_probability.py}, where the maximum over the project probabilities is taken on a grid, a lower estimate); Proposition~\ref{e:prop25}, which gives the Nash risk up to an error of at most $2\sum_{i<j}s_is_j$ (\prog{code/revision_rates/time_dependent_risk.py}, with a floating-point linear program for the unrestricted values); Theorem~\ref{e:thm28} (400 random systems, \prog{code/learning/finite_state_learners.py}); Theorem~\ref{e:thm29} (the procedure implemented and compared with direct enumeration on 250 random instances of one class that satisfies the promise, \prog{code/learning/safety_test.py}); Theorems~\ref{e:thm30} and~\ref{e:thm31} (their constructions and the amplification, \prog{code/learning/bounded_delay.py} and \prog{code/learning/amplification.py}); Proposition~\ref{e:prop32} (all opponent sequences of length twelve, 65{,}536 runs, \prog{code/learning/regret.py}; its undecidability part is a reduction from the halting problem, of which only the two joint plays are simulated).
+\item \emph{Proved and re-derived, with the check made in floating point only:} Theorem~\ref{e:thm27} (double precision on one network with three players, \prog{code/learning/logit_limits.py}).
+\item \emph{Proved and re-derived, with no program:} Theorem~\ref{e:thm21}.
+\item \emph{Proved in the text from a cited theorem of others:} Proposition~\ref{e:prop5} uses the NP-completeness of satisfiability and the $\#\mathrm P$-completeness of counting satisfying assignments, the latter due to Valiant (1979); the hardness claims of Section~\ref{e:sec7} use the NP-completeness of vertex cover on cubic graphs (Garey, Johnson and Stockmeyer, 1976; Alimonti and Kann, 2000); Theorems~\ref{e:thm30} and~\ref{e:thm31} rest on the undecidability theorem of Rote (2024, Theorem~1(b)), with a strict cut point; the computability statements of Sections~\ref{e:sec3} and~\ref{e:sec32} use quantifier elimination over the reals.
+\item \emph{Quoted from earlier work:} the extremal argument of Proposition~\ref{e:prop13} (Arditti et al., 2024, Proposition~2; Neary, 2026); the permutation existence result that is the one-sweep core of Theorem~\ref{e:thm14} (Barrett et al., 2003b); Rote (2024, Theorem~1(b)); the completeness results named in the previous item; quantifier elimination over the reals.
+\end{itemize}
+}
+The programs of the repository check, among others, 101{,}793 feasible transcripts of later readings on all labelled graphs with at most four sites (\prog{code/known_order/late_readings.py}), 63{,}444 scheduled paths of four short deadline instances simulated on every covering word (\prog{code/deadline/covering_words.py}), 232 formula and projection pairs of the counting construction, and a defective variant on one instance (\prog{code/hidden_order/counting_digits.py}), 781 rate rectangles (\prog{code/revision_rates/races.py}) and the cover formula on all 75 labelled graphs with at most four sites (\prog{code/revision_rates/vertex_cover_probability.py}). The check of the cover formula on the 75 graphs is made at one endpoint value, $e_i=1/65536$, where the report of the lower bound attains $C(e)$ exactly on the 71 graphs with an edge, its worst overlap lies between $\min\{C(e),c_*\}$ and $C(e)$ on the four edgeless graphs, and 20 sampled equilibria per graph do not exceed $C(e)$; it is not a maximization over all Nash reports. One of the 781 rectangles, the one with seven pairs of Section~\ref{e:sec31}, is checked through the values of its formula only. Finite examples support the proofs and do not certify asymptotics or undecidability.
+
+The numbers printed in the text were recomputed by these programs, in exact rational arithmetic except the floating-point checks named above. No program recomputes the following, which are proved in the text and were re-derived: in Section~\ref{e:sec20}, the paragraphs ``Elapsed time alone'' and ``Completed blocks''; Theorem~\ref{e:thm21}; the paragraph ``Later observation times'' at the end of Section~\ref{e:sec22}; the procedural paragraphs on $B$-bounded schedules in Section~\ref{e:sec16} and ``Other tolerances and mixed initial uncertainty'' and ``Quantifiers'' in Section~\ref{e:sec24}, and the paragraph ``A distinction for unknown rates'' in Section~\ref{e:sec30}; the conversion to odd degrees by reservoirs in the proof of Theorem~\ref{e:thm16}, where the program checks the core gadget only; the complexity reductions of Section~\ref{e:sec7} and the complexity parts of Proposition~\ref{e:prop5} and Theorems~\ref{e:thm14} and~\ref{e:thm15}, of which the programs check the constructions on small instances; the cited hardness and undecidability inputs; the order of the limits at the end of Section~\ref{e:sec15} and the unattained infimum of Theorem~\ref{e:thm12}, which follow from the checked formulas.\par}
+
+\textbf{Limits:} The exact results of Sections~\ref{e:sec4}--\ref{e:sec13} concern constructed coordination networks only: heavy pairs with the stated bounds on $W$, unanimity projects (with weights in Section~\ref{e:sec26}), the observation chains, a known periodic schedule, all $2^m$ starts admissible, deterministic and possibly adaptive queries, and the worst case over starts. A Nash forecast is one Nash equilibrium of the whole game, including the observation players, scored by total variation; a randomized draw of pure reports is a different problem. Theorem~\ref{e:thm4} is for horizons before the first project update; later readings are treated in Section~\ref{e:sec8}. In Theorem~\ref{e:thm7} the failure on odd cycles holds for large $W$; for each finite $W$ the exact test is membership in the stable-set polytope. Theorem~\ref{e:thm10} concerns well-supported approximate equilibria with $|\delta|\le1/7$; it gives the full risk formula only for $\kappa\ge C$, and for $B\le\kappa<C$ only the threshold for risk below one. Theorems~\ref{e:thm11} and~\ref{e:thm12} are one example and one family, and the value of Theorem~\ref{e:thm12} depends on its definition of regret. The logit result of Section~\ref{e:sec15} is for the two-player game, and its stationary law is not a Nash product. Sections~\ref{e:sec20}--\ref{e:sec24} assume an adversarial exogenous schedule fixed before the purchases and deterministic purchase policies; the deadline formula \eqref{e:eq2} is for unrestricted reports, and for a single Nash report only the budget for beating loss one is given, with a closed formula when at most one pair can still be unequal ($r\le1$) and no budget for $r\ge2$; formula \eqref{e:eq3} is an exact characterization, not an efficient algorithm. The complexity results (Theorems~\ref{e:thm14} and~\ref{e:thm15}, Proposition~\ref{e:prop5}, Section~\ref{e:sec7}) concern exact decision and exact counting on the constructed subclasses, with a known initial profile, and say nothing about approximating a radius. Sections~\ref{e:sec27}--\ref{e:sec30} forecast a terminal law and take independent revision rates in a rectangle; Theorem~\ref{e:thm24} is exact only when $C(e)\le c_*$, and Proposition~\ref{e:prop26} is an exact finite procedure whose size grows exponentially, not a closed form. The contraction factor of Theorem~\ref{e:thm27} is exponentially small in the number of players and in $\beta$, and its reverse limit needs the absence of pure ties. Theorem~\ref{e:thm29} is a decision procedure under a promise, almost-sure stabilization on every legal word, which the procedure does not check; it is stated for schedulers with bounded gaps, not for fairness alone, and the radii $R_l$ of Section~\ref{e:sec34} increase to the sharp radius without a computable rate or stopping rule. Theorems~\ref{e:thm30} and~\ref{e:thm31} and Proposition~\ref{e:prop32} are impossibility results for programmable learning rules: the center of Theorems~\ref{e:thm30} and~\ref{e:thm31} does not best respond while it waits, Theorem~\ref{e:thm30} needs a public clock of period two that the center reads, Theorem~\ref{e:thm31} lets the center see every call, and Proposition~\ref{e:prop32} uses unbounded memory and a program as input; they say nothing about fictitious play, logit dynamics or any fixed classical rule. All computer checks are on small instances; the general statements rest on the proofs.
+
+\textbf{Open questions:} The finite test for stochastic learners assumes almost-sure stabilization; when this promise can itself be verified for restricted economic rules is open. The exact procedures may be expensive; the complexity of additive approximation of the radius on sparse majority networks is open. Randomized monitoring against a state fixed before the draws changes the lower bound and is not treated; a single star is the first case to test. Beyond unanimity projects it is open whether all symmetric majority projects admit invariant optimal reports. The races of Sections~\ref{e:sec27}--\ref{e:sec30} are independent; whether the vertex-cover formula survives common shocks to a group is open.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are in Python~3; most use only the standard library with exact rational arithmetic, and some also use z3-solver (exact decisions in rational arithmetic), sympy (one symbolic expansion), numpy and scipy (a numerical equilibrium solver, floating-point linear programs used as cross-checks, and the logit chain). They and their saved outputs are at \url{https://github.com/tatashbar/predictive-limits-of-nash-equilibrium}. Each runs from the repository root with \mbox{\texttt{python3 -I -B}}~\prog{code/<folder>/<name>.py}, prints what it checks and ends with \texttt{RESULT:~PASS}; the saved outputs are in \prog{code/outputs/}; the twenty-seven programs together run for about twenty-one minutes on a laptop.
+\prog{code/known_order/opening_game.py} recomputes the two-player game of Section~\ref{e:sec1} and tests Proposition~\ref{e:prop2};
+\prog{code/known_order/network_and_records.py} builds the network of Section~\ref{e:sec4}, checks Lemma~\ref{e:lem3} by simulation and the example history of Section~\ref{e:sec5}, and tests Proposition~\ref{e:prop1} on 300 random networks;
+\prog{code/known_order/budgets_and_designs.py} recomputes the applications of Theorem~\ref{e:thm4} and the table of Section~\ref{e:sec7}, simulates the reduction of Proposition~\ref{e:prop5} on random formulas, searches the purchase game of Theorem~\ref{e:thm8} exactly on all 14 graphs with two to four vertices and an edge, up to relabelling, and checks the inequality of Theorem~\ref{e:thm9} and its example;
+\prog{code/known_order/late_readings.py} checks the cells of Section~\ref{e:sec8}, the criterion of Theorem~\ref{e:thm6} and the first step of the proof of Theorem~\ref{e:thm8} on every feasible transcript of every labelled graph with at most four sites;
+\prog{code/known_order/early_nash_values.py} and \prog{code/known_order/nash_values.py} (with the solver module \prog{code/known_order/nash_solver.py}) compare the Nash values of Theorem~\ref{e:thm4}, formula \eqref{e:eq1}, the four-vertex example of Section~\ref{e:sec9} and the value $1/32$ of Theorem~\ref{e:thm11} with a numerical equilibrium solver (floating point, relative tolerance $10^{-6}$; the printed numbers themselves are checked exactly);
+\prog{code/known_order/tolerance.py} decides positive coverage under well-supported reports exactly for Theorem~\ref{e:thm10};
+\prog{code/known_order/continuity_and_noise.py} checks Theorem~\ref{e:thm12} and the noisy and logit calculations of Section~\ref{e:sec15};
+\prog{code/hidden_order/fair_order_test.py} tests the two monotone passes of Proposition~\ref{e:prop13} on 150{,}800 profiles of random networks with ties;
+\prog{code/hidden_order/sat_reduction.py} explores every fair schedule of the reduction of Theorem~\ref{e:thm14} on five small formulas, one of them unsatisfiable, and checks the conversion to odd-degree bipartite majority networks;
+\prog{code/hidden_order/counting_digits.py} checks the bijection and the digit extraction of Theorem~\ref{e:thm15} on 120 random instances and on 232 pairs of a formula and a visible set, with a negative control that uses one negative copy;
+\prog{code/hidden_order/long_path.py} finds the exact shortest distance $r(2m+1)+13m$ of Theorem~\ref{e:thm16} by breadth-first search in five cases;
+\prog{code/deadline/deadline_formula.py} checks the lemmas of Section~\ref{e:sec22} and formula \eqref{e:eq2} against the exact purchase recursion for all $m\le10$; \prog{code/deadline/time_stamped_records.py} and \prog{code/deadline/coverage_records.py} solve the purchase games of Theorems~\ref{e:thm18} and~\ref{e:thm19} on actual time-stamped records for small cases; \prog{code/deadline/covering_words.py} simulates the network on every covering word of the first window (63{,}444 scheduled paths) and checks Lemma~\ref{e:lem17} and Theorems~\ref{e:thm18} and~\ref{e:thm19} on them;
+\prog{code/deadline/nash_threshold.py} checks formula \eqref{e:eq3} of Theorem~\ref{e:thm19} on all labelled graphs with at most five sites, the fixed-design budget, and Proposition~\ref{e:prop20} with its table (including $110$ and $29$ for ten stars with ten leaves);
+\prog{code/symmetry/weighted_unanimity.py} checks the coverage test of Theorem~\ref{e:thm22} on 77{,}220 cases;
+\prog{code/revision_rates/races.py} compares Theorem~\ref{e:thm23} with all Nash reports and all corners on 780 rate rectangles of a grid and on 205 random ones, and recomputes the two examples of Section~\ref{e:sec31};
+\prog{code/revision_rates/vertex_cover_probability.py} checks both bounds of Theorem~\ref{e:thm24} against explicitly constructed equilibria, the cover formula on 75 graphs and the formula of Proposition~\ref{e:prop26};
+\prog{code/revision_rates/time_dependent_risk.py} tests the bound of Proposition~\ref{e:prop25} on 2{,}000 random cases and its unrestricted formula against linear programs;
+\prog{code/learning/logit_limits.py} checks the invariance, the contraction bound and the coupling bound of Theorem~\ref{e:thm27} on all $B$-bounded words of small length (floating point);
+\prog{code/learning/finite_state_learners.py} compares the test of Theorem~\ref{e:thm28} with enumeration of ultimately periodic schedules on 400 random systems and computes the periodic limits of Section~\ref{e:sec32} exactly for 300 random rational kernels;
+\prog{code/learning/safety_test.py} implements the procedure of Theorem~\ref{e:thm29} and compares it with direct enumeration on 250 random instances, rebuilds the example of the remark after its proof and the example of Section~\ref{e:sec38}, and checks the identity used in Section~\ref{e:sec39.4};
+\prog{code/learning/bounded_delay.py} lists the equilibria of the star game, checks the codes and the decoding of Theorem~\ref{e:thm30} and simulates the construction exactly with a small automaton;
+\prog{code/learning/amplification.py} checks the amplification of Section~\ref{e:sec35} and the survival products of Theorem~\ref{e:thm31};
+\prog{code/learning/regret.py} checks Proposition~\ref{e:prop32} on all opponent sequences of length twelve, in both roles, for four programs and both permissions (65{,}536 runs).
+The proofs establish the results; the programs check the computed statements and test the theorems on examples.\par}
+
+{\setlength{\emergencystretch}{8em}\textbf{Earlier work:} The introduction and Section~\ref{e:sec39} describe the earlier work on which the results rest, and the credits stand where the results are stated. Proposition~\ref{e:prop13} is a known result: its extremal argument is due to Arditti, Como, Fagnani and Vanelli (2024, Proposition~2) and Neary (2026), and Proposition~\ref{e:prop13} applies it after filtering a record. Theorem~\ref{e:thm14} is known in part: its one-sweep core is the permutation existence problem of Barrett et al.\ (2003b), and the paragraph after the proof of Theorem~\ref{e:thm14} says what the theorem adds. We did not find an earlier statement of Theorems~\ref{e:thm4} and~\ref{e:thm6}--\ref{e:thm10}, Theorems~\ref{e:thm15} and~\ref{e:thm16}, Lemma~\ref{e:lem17}, Theorems~\ref{e:thm18} and~\ref{e:thm19}, Proposition~\ref{e:prop20}, Theorems~\ref{e:thm23} and~\ref{e:thm24}, or Propositions~\ref{e:prop25} and~\ref{e:prop26}. Read in full or at the cited statement: Adam, Dahleh and Ozdaglar (arXiv version 2), Arditti et al.\ (arXiv version 3), Barrett et al.\ (2003b), Biggar et al.\ (arXiv version 2), Boucher (2017), Chadha, Sistla and Viswanathan (2009), Chatterjee, Saona and Ziliotto (arXiv version 2), Douek-Pinkovich, Ben-Gal and Raviv (manuscript version), Duan, Ma and Deng (arXiv version 2), Hart and Mas-Colell (2003, 2006), Jaggard, Schapira and Wright (2011), Kiefer et al.\ (2011), L\"oding and Pirogov (arXiv version 1), Melliti et al.\ (2016), Milionis et al.\ (2023), Novak and Wo\'zniakowski (2008) and Rote (2024). Known to us only through their abstracts or bibliographic records: Alimonti and Kann (2000), Al\'os-Ferrer and Netzer (2010), Andrade, Frongillo and Piliouras (2022), Aziz et al.\ (2015), Baier, Gr\"o{\ss}er and Bertrand (2012), Barrett et al.\ (2003a), Bergemann and Morris (2016), Blume (1993), Carlsson and van Damme (1993), Cheng et al.\ (2017), Chv\'atal (1975), Condon and Lipton (1989), Freund and Schapire (1997), Garey, Johnson and Stockmeyer (1976), Gimbert and Oualhadj (2010), Goles and Montealegre (2014), Han and Haruvy (2026), Harsanyi and Selten (1988), Heinrich et al.\ (2023), Hemaspaandra and Vollmer (1995), Hirota (2026), Irfan and Ortiz (2011), Jun and Pinkse (2020), Kandori, Mailath and Rob (1993), Krentel (1988), Kumar, Macauley and Mortveit (2009), Littlestone and Warmuth (1994), Macauley and Mortveit (2009), Madani, Hanks and Condon (2003), Milgrom and Roberts (1990), Monderer and Shapley (1996), Nash (1951), Neary (2026), Neyman (2026), Papp and Wattenhofer (2020), Tzeng (1992), Valiant (1979), Vives (1990) and Young (1993).\par}
+
+{\sloppy\textbf{The series:} This text is Paper~V of the series ``The Limits of Economic Policy'', which has seven papers, all work in progress: Paper~I, ``The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation'' (Atashbar, 2026a; \url{https://github.com/tatashbar/limits-of-economic-reform}, \href{https://doi.org/10.5281/zenodo.25374272}{doi:10.5281/zenodo.25374272}); Paper~II, ``The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare'' (Atashbar, 2026b; \url{https://github.com/tatashbar/limits-of-rational-expectations}, \href{https://doi.org/10.5281/zenodo.25374124}{doi:10.5281/zenodo.25374124}); Paper~III, ``The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation'' (Atashbar, 2026c; \url{https://github.com/tatashbar/limits-of-policy-counterfactuals}, \href{https://doi.org/10.5281/zenodo.25372833}{doi:10.5281/zenodo.25372833}); Paper~IV, ``The Limits of Economic Aggregation: Heterogeneous Agents, Policy Switching, and Sharp Approximation Bounds'' (\url{https://github.com/tatashbar/limits-of-economic-aggregation}; DOI added after the release); Paper~V, the present text (\url{https://github.com/tatashbar/predictive-limits-of-nash-equilibrium}; DOI added after the release); Paper~VI, ``The Limits of Market Stability: General Equilibrium and Optimal Price Adjustment under Information Delays'' (\url{https://github.com/tatashbar/limits-of-market-stability}; DOI added after the release); and Paper~VII, ``The Limits of Mechanism Design: Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions'' (\url{https://github.com/tatashbar/limits-of-mechanism-design}; DOI added after the release). Paper~I studies when a reform can be implemented under a monotone voting rule if losses are private information and compensation is bounded by a credible capacity; Paper~II bounds how far errors in agents' conditional probabilities can move equilibria; Paper~III bounds how far unknown costs, returns and spillovers can move the prediction of an outcome at an untried policy; Paper~IV asks how many statistics of a population must be stored so that aggregate reports can be forecast after any later sequence of reforms. The present text takes the game and the rule by which players revise their actions as known and asks how much of the early play an observer needs to predict which equilibrium is selected, by any forecast and by a single Nash equilibrium.\par}
+
+{\sloppy\begin{thebibliography}{99}\small
+\bibitem{AdamEtAl2012} Adam, E. M., Dahleh, M. A. and Ozdaglar, A. (2012). On threshold models over finite networks. \href{https://arxiv.org/abs/1211.0654}{arXiv:1211.0654}.
+\bibitem{AlimontiKann2000} Alimonti, P. and Kann, V. (2000). Some APX-completeness results for cubic graphs. \emph{Theoretical Computer Science} 237(1--2), 123--134. \href{https://doi.org/10.1016/S0304-3975(98)00158-3}{doi:10.1016/S0304-3975(98)00158-3}.
+\bibitem{AlosFerrerNetzer2010} Al\'os-Ferrer, C. and Netzer, N. (2010). The logit-response dynamics. \emph{Games and Economic Behavior} 68(2), 413--427. \href{https://doi.org/10.1016/j.geb.2009.08.004}{doi:10.1016/j.geb.2009.08.004}.
+\bibitem{AndradeEtAl2022} Andrade, G. P., Frongillo, R. and Piliouras, G. (2022). No-regret learning in games is Turing complete. \href{https://arxiv.org/abs/2202.11871}{arXiv:2202.11871}.
+\bibitem{ArdittiEtAl2024} Arditti, L., Como, G., Fagnani, F. and Vanelli, M. (2024). Robust coordination of linear threshold dynamics on directed weighted networks. \emph{IEEE Transactions on Automatic Control} 69(10), 6515--6529. \href{https://doi.org/10.1109/TAC.2024.3371882}{doi:10.1109/TAC.2024.3371882}.
+\bibitem{Atashbar2026a} Atashbar, T. (2026a). The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation. The Limits of Economic Policy, Paper I. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/limits-of-economic-reform}. \href{https://doi.org/10.5281/zenodo.25374272}{doi:10.5281/zenodo.25374272}.
+\bibitem{Atashbar2026b} Atashbar, T. (2026b). The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare. The Limits of Economic Policy, Paper II. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/limits-of-rational-expectations}. \href{https://doi.org/10.5281/zenodo.25374124}{doi:10.5281/zenodo.25374124}.
+\bibitem{Atashbar2026c} Atashbar, T. (2026c). The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation. The Limits of Economic Policy, Paper III. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/limits-of-policy-counterfactuals}. \href{https://doi.org/10.5281/zenodo.25372833}{doi:10.5281/zenodo.25372833}.
+\bibitem{AzizEtAl2015} Aziz, R. A., Chu, G., Muise, C. and Stuckey, P. (2015). \#$\exists$SAT: Projected model counting. In \emph{Theory and Applications of Satisfiability Testing -- SAT 2015}, Lecture Notes in Computer Science 9340, 121--137. \href{https://doi.org/10.1007/978-3-319-24318-4_10}{doi:10.1007/978-3-319-24318-4\_10}.
+\bibitem{BaierEtAl2012} Baier, C., Gr\"o{\ss}er, M. and Bertrand, N. (2012). Probabilistic $\omega$-automata. \emph{Journal of the ACM} 59(1), 1--52. \href{https://doi.org/10.1145/2108242.2108243}{doi:10.1145/2108242.2108243}.
+\bibitem{BarrettEtAl2003a} Barrett, C. L., Hunt, H. B., Marathe, M. V., Ravi, S. S., Rosenkrantz, D. J. and Stearns, R. E. (2003a). Reachability problems for sequential dynamical systems with threshold functions. \emph{Theoretical Computer Science} 295(1--3), 41--64. \href{https://doi.org/10.1016/S0304-3975(02)00395-X}{doi:10.1016/S0304-3975(02)00395-X}.
+\bibitem{BarrettEtAl2003b} Barrett, C. L., Hunt, H. B., Marathe, M. V., Ravi, S. S., Rosenkrantz, D. J. and Stearns, R. E. (2003b). Predecessor and permutation existence problems for sequential dynamical systems. \emph{Discrete Mathematics and Theoretical Computer Science} Proceedings AB (DMCS), 69--80. \href{https://doi.org/10.46298/dmtcs.2314}{doi:10.46298/dmtcs.2314}.
+\bibitem{BergemannMorris2016} Bergemann, D. and Morris, S. (2016). Bayes correlated equilibrium and the comparison of information structures in games. \emph{Theoretical Economics} 11(2), 487--522. \href{https://doi.org/10.3982/TE1808}{doi:10.3982/TE1808}.
+\bibitem{BiggarEtAl2026} Biggar, O., Papadimitriou, C. and Piliouras, G. (2026). On the complexity of learning Nash equilibria. \href{https://arxiv.org/abs/2602.16016}{arXiv:2602.16016} (version 2).
+\bibitem{Blume1993} Blume, L. E. (1993). The statistical mechanics of strategic interaction. \emph{Games and Economic Behavior} 5(3), 387--424. \href{https://doi.org/10.1006/game.1993.1023}{doi:10.1006/game.1993.1023}.
+\bibitem{Boucher2017} Boucher, V. (2017). Selecting equilibria using best-response dynamics. \emph{Economics Bulletin} 37(4), 2728--2734.
+\bibitem{CarlssonVanDamme1993} Carlsson, H. and van Damme, E. (1993). Global games and equilibrium selection. \emph{Econometrica} 61(5), 989--1018. \href{https://doi.org/10.2307/2951491}{doi:10.2307/2951491}.
+\bibitem{ChadhaEtAl2009} Chadha, R., Sistla, A. P. and Viswanathan, M. (2009). On the expressiveness and complexity of randomization in finite state monitors. \emph{Journal of the ACM} 56(5), 1--44. \href{https://doi.org/10.1145/1552285.1552287}{doi:10.1145/1552285.1552287}.
+\bibitem{ChatterjeeEtAl2022} Chatterjee, K., Saona, R. and Ziliotto, B. (2022). Finite-memory strategies in POMDPs with long-run average objectives. \emph{Mathematics of Operations Research} 47(1), 100--119. \href{https://doi.org/10.1287/moor.2020.1116}{doi:10.1287/moor.2020.1116}.
+\bibitem{ChengEtAl2017} Cheng, X., Tamura, T., Ching, W.-K. and Akutsu, T. (2017). Discrimination of singleton and periodic attractors in Boolean networks. \emph{Automatica} 84, 205--213. \href{https://doi.org/10.1016/j.automatica.2017.07.012}{doi:10.1016/j.automatica.2017.07.012}.
+\bibitem{Chvatal1975} Chv\'atal, V. (1975). On certain polytopes associated with graphs. \emph{Journal of Combinatorial Theory, Series B} 18(2), 138--154. \href{https://doi.org/10.1016/0095-8956(75)90041-6}{doi:10.1016/0095-8956(75)90041-6}.
+\bibitem{CondonLipton1989} Condon, A. and Lipton, R. J. (1989). On the complexity of space bounded interactive proofs. In \emph{30th Annual Symposium on Foundations of Computer Science}, 462--467. \href{https://doi.org/10.1109/SFCS.1989.63519}{doi:10.1109/SFCS.1989.63519}.
+\bibitem{DouekPinkovichEtAl2021} Douek-Pinkovich, Y., Ben-Gal, I. and Raviv, T. (2021). The generalized test collection problem. \emph{TOP} 29(2), 372--386. \href{https://doi.org/10.1007/s11750-020-00554-1}{doi:10.1007/s11750-020-00554-1}.
+\bibitem{DuanEtAl2023} Duan, Z., Ma, Y. and Deng, X. (2023). Are equivariant equilibrium approximators beneficial? In \emph{Proceedings of the 40th International Conference on Machine Learning}, Proceedings of Machine Learning Research 202, 8747--8778.
+\bibitem{FreundSchapire1997} Freund, Y. and Schapire, R. E. (1997). A decision-theoretic generalization of on-line learning and an application to boosting. \emph{Journal of Computer and System Sciences} 55(1), 119--139. \href{https://doi.org/10.1006/jcss.1997.1504}{doi:10.1006/jcss.1997.1504}.
+\bibitem{GareyEtAl1976} Garey, M. R., Johnson, D. S. and Stockmeyer, L. (1976). Some simplified NP-complete graph problems. \emph{Theoretical Computer Science} 1(3), 237--267. \href{https://doi.org/10.1016/0304-3975(76)90059-1}{doi:10.1016/0304-3975(76)90059-1}.
+\bibitem{GimbertOualhadj2010} Gimbert, H. and Oualhadj, Y. (2010). Probabilistic automata on finite words: decidable and undecidable problems. In \emph{Automata, Languages and Programming (ICALP 2010)}, Lecture Notes in Computer Science, 527--538. \href{https://doi.org/10.1007/978-3-642-14162-1_44}{doi:10.1007/978-3-642-14162-1\_44}.
+\bibitem{GolesMontealegre2014} Goles, E. and Montealegre, P. (2014). Computational complexity of threshold automata networks under different updating schemes. \emph{Theoretical Computer Science} 559, 3--19. \href{https://doi.org/10.1016/j.tcs.2014.09.010}{doi:10.1016/j.tcs.2014.09.010}.
+\bibitem{HanHaruvy2026} Han, J. J. and Haruvy, E. (2026). Equilibrium selection in arbitrated bargaining. \emph{Journal of the Economic Science Association}, 1--22. \href{https://doi.org/10.1017/esa.2026.10036}{doi:10.1017/esa.2026.10036}.
+\bibitem{HarsanyiSelten1988} Harsanyi, J. C. and Selten, R. (1988). \emph{A General Theory of Equilibrium Selection in Games}. MIT Press, Cambridge, MA.
+\bibitem{HartMasColell2003} Hart, S. and Mas-Colell, A. (2003). Uncoupled dynamics do not lead to Nash equilibrium. \emph{American Economic Review} 93(5), 1830--1836. \href{https://doi.org/10.1257/000282803322655581}{doi:10.1257/000282803322655581}.
+\bibitem{HartMasColell2006} Hart, S. and Mas-Colell, A. (2006). Stochastic uncoupled dynamics and Nash equilibrium. \emph{Games and Economic Behavior} 57(2), 286--303. \href{https://doi.org/10.1016/j.geb.2005.09.007}{doi:10.1016/j.geb.2005.09.007}.
+\bibitem{HeinrichEtAl2023} Heinrich, T., Jang, Y., Mungo, L., Pangallo, M., Scott, A., Tarbush, B. and Wiese, S. (2023). Best-response dynamics, playing sequences, and convergence to equilibrium in random games. \emph{International Journal of Game Theory} 52(3), 703--735. \href{https://doi.org/10.1007/s00182-023-00837-4}{doi:10.1007/s00182-023-00837-4}.
+\bibitem{HemaspaandraVollmer1995} Hemaspaandra, L. A. and Vollmer, H. (1995). The satanic notations: counting classes beyond \#P and other definitional adventures. \emph{ACM SIGACT News} 26(1), 2--13. \href{https://doi.org/10.1145/203610.203611}{doi:10.1145/203610.203611}.
+\bibitem{Hirota2026} Hirota, D. (2026). When basin probabilities become noncomputable in replicator dynamics. \href{https://arxiv.org/abs/2612.02944}{arXiv:2612.02944}.
+\bibitem{IrfanOrtiz2011} Irfan, M. T. and Ortiz, L. E. (2011). A game-theoretic approach to influence in networks. \emph{Proceedings of the AAAI Conference on Artificial Intelligence} 25(1), 688--694. \href{https://doi.org/10.1609/aaai.v25i1.7884}{doi:10.1609/aaai.v25i1.7884}.
+\bibitem{JaggardEtAl2011} Jaggard, A. D., Schapira, M. and Wright, R. N. (2011). Distributed computing with adaptive heuristics. In \emph{Innovations in Computer Science (ICS 2011)}. \href{https://arxiv.org/abs/0910.1585}{arXiv:0910.1585}.
+\bibitem{JunPinkse2020} Jun, S. J. and Pinkse, J. (2020). Counterfactual prediction in complete information games: point prediction under partial identification. \emph{Journal of Econometrics} 216(2), 394--429. \href{https://doi.org/10.1016/j.jeconom.2019.02.009}{doi:10.1016/j.jeconom.2019.02.009}.
+\bibitem{KandoriEtAl1993} Kandori, M., Mailath, G. J. and Rob, R. (1993). Learning, mutation, and long run equilibria in games. \emph{Econometrica} 61(1), 29--56. \href{https://doi.org/10.2307/2951777}{doi:10.2307/2951777}.
+\bibitem{KieferEtAl2011} Kiefer, S., Murawski, A. S., Ouaknine, J., Wachter, B. and Worrell, J. (2011). Language equivalence for probabilistic automata. In \emph{Computer Aided Verification (CAV 2011)}, Lecture Notes in Computer Science, 526--540. \href{https://doi.org/10.1007/978-3-642-22110-1_42}{doi:10.1007/978-3-642-22110-1\_42}.
+\bibitem{Krentel1988} Krentel, M. W. (1988). The complexity of optimization problems. \emph{Journal of Computer and System Sciences} 36(3), 490--509. \href{https://doi.org/10.1016/0022-0000(88)90039-6}{doi:10.1016/0022-0000(88)90039-6}.
+\bibitem{KumarEtAl2009} Kumar, V. S. A., Macauley, M. and Mortveit, H. S. (2009). Limit set reachability in asynchronous graph dynamical systems. In \emph{Reachability Problems (RP 2009)}, Lecture Notes in Computer Science, 217--232. \href{https://doi.org/10.1007/978-3-642-04420-5_20}{doi:10.1007/978-3-642-04420-5\_20}.
+\bibitem{LittlestoneWarmuth1994} Littlestone, N. and Warmuth, M. K. (1994). The weighted majority algorithm. \emph{Information and Computation} 108(2), 212--261. \href{https://doi.org/10.1006/inco.1994.1009}{doi:10.1006/inco.1994.1009}.
+\bibitem{LodingPirogov2020} L\"oding, C. and Pirogov, A. (2020). Ambiguity, weakness, and regularity in probabilistic B\"uchi automata. In \emph{Foundations of Software Science and Computation Structures (FoSSaCS 2020)}, Lecture Notes in Computer Science, 522--541. \href{https://doi.org/10.1007/978-3-030-45231-5_27}{doi:10.1007/978-3-030-45231-5\_27}. \href{https://arxiv.org/abs/2004.13692}{arXiv:2004.13692}.
+\bibitem{MacauleyMortveit2009} Macauley, M. and Mortveit, H. S. (2009). Update sequence stability in graph dynamical systems. \href{https://arxiv.org/abs/0909.1723}{arXiv:0909.1723}. Published in \emph{Discrete and Continuous Dynamical Systems, Series S} 4(6) (2011), 1533--1541. \href{https://doi.org/10.3934/dcdss.2011.4.1533}{doi:10.3934/dcdss.2011.4.1533}.
+\bibitem{MadaniEtAl2003} Madani, O., Hanks, S. and Condon, A. (2003). On the undecidability of probabilistic planning and related stochastic optimization problems. \emph{Artificial Intelligence} 147(1--2), 5--34. \href{https://doi.org/10.1016/S0004-3702(02)00378-8}{doi:10.1016/S0004-3702(02)00378-8}.
+\bibitem{MellitiEtAl2016} Melliti, T., Regnault, D., Richard, A. and Sen\'e, S. (2016). Asynchronous simulation of Boolean networks by monotone Boolean networks. \href{https://arxiv.org/abs/1606.05172}{arXiv:1606.05172}.
+\bibitem{MilgromRoberts1990} Milgrom, P. and Roberts, J. (1990). Rationalizability, learning, and equilibrium in games with strategic complementarities. \emph{Econometrica} 58(6), 1255--1277. \href{https://doi.org/10.2307/2938316}{doi:10.2307/2938316}.
+\bibitem{MilionisEtAl2023} Milionis, J., Papadimitriou, C., Piliouras, G. and Spendlove, K. (2023). An impossibility theorem in game dynamics. \emph{Proceedings of the National Academy of Sciences} 120(41), e2305349120. \href{https://doi.org/10.1073/pnas.2305349120}{doi:10.1073/pnas.2305349120}.
+\bibitem{MondererShapley1996} Monderer, D. and Shapley, L. S. (1996). Potential games. \emph{Games and Economic Behavior} 14(1), 124--143. \href{https://doi.org/10.1006/game.1996.0044}{doi:10.1006/game.1996.0044}.
+\bibitem{Nash1951} Nash, J. (1951). Non-cooperative games. \emph{Annals of Mathematics} 54(2), 286--295. \href{https://doi.org/10.2307/1969529}{doi:10.2307/1969529}.
+\bibitem{Neary2026} Neary, P. R. (2026). On the equilibrium lattice of supermodular games. \href{https://arxiv.org/abs/2611.24614}{arXiv:2611.24614}.
+\bibitem{Neyman2026} Neyman, A. (2026). Continuous selections of Nash $\epsilon$-equilibria: what does continuity cost? Seminar, Toulouse School of Economics, 15 October 2026. \url{https://www.tse-fr.eu/continuous-selections-nash-e-equilibria-what-does-continuity-cost}.
+\bibitem{NovakWozniakowski2008} Novak, E. and Wo\'zniakowski, H. (2008). \emph{Tractability of Multivariate Problems, Volume I: Linear Information}. EMS Tracts in Mathematics 6, European Mathematical Society, Z\"urich.
+\bibitem{PappWattenhofer2020} Papp, P. A. and Wattenhofer, R. (2020). A general stabilization bound for influence propagation in graphs. In \emph{47th International Colloquium on Automata, Languages, and Programming (ICALP 2020)}, LIPIcs 168, 90:1--90:15. \href{https://doi.org/10.4230/LIPIcs.ICALP.2020.90}{doi:10.4230/LIPIcs.ICALP.2020.90}.
+\bibitem{Rote2024} Rote, G. (2024). Probabilistic finite automaton emptiness is undecidable for a fixed automaton. \href{https://arxiv.org/abs/2412.05198}{arXiv:2412.05198}.
+\bibitem{Tzeng1992} Tzeng, W.-G. (1992). A polynomial-time algorithm for the equivalence of probabilistic automata. \emph{SIAM Journal on Computing} 21(2), 216--227. \href{https://doi.org/10.1137/0221017}{doi:10.1137/0221017}.
+\bibitem{Valiant1979} Valiant, L. G. (1979). The complexity of computing the permanent. \emph{Theoretical Computer Science} 8(2), 189--201. \href{https://doi.org/10.1016/0304-3975(79)90044-6}{doi:10.1016/0304-3975(79)90044-6}.
+\bibitem{Vives1990} Vives, X. (1990). Nash equilibrium with strategic complementarities. \emph{Journal of Mathematical Economics} 19(3), 305--321. \href{https://doi.org/10.1016/0304-4068(90)90005-T}{doi:10.1016/0304-4068(90)90005-T}.
+\bibitem{Young1993} Young, H. P. (1993). The evolution of conventions. \emph{Econometrica} 61(1), 57--84. \href{https://doi.org/10.2307/2951778}{doi:10.2307/2951778}.
+\end{thebibliography}\par}
+
+\end{document}

@@ -1,0 +1,11 @@
+(1) p > 1/7 iff p/2 + 3/7 > 1/2 on a grid of 701 rationals: True
+(2) 3000 random trial sequences with all p_i <= 1/2: acceptance <= a: True
+(3) a=1/10 p=51/100: k=188 copies, 18773628945188536426678311389012925039050464705676225945075 repetitions give acceptance > 1-1/100: True
+(3) a=1/100 p=3/5: k=31 copies, 1506518868528 repetitions give acceptance > 1-1/1000: True
+(3) a=1/3 p=4/7: k=19 copies, 12212995 repetitions give acceptance > 1-1/50: True
+(4) survival <= a^t -> 0; with errors eps 2^-j the product stays >= 1 - eps: True
+    value-one case with inf P(111) <= 1/10: R_U >= 9/20, R_N = 9/10
+    value-one case with inf P(111) <= 1/1000: R_U >= 999/2000, R_N = 999/1000
+    value-one case with inf P(111) <= 1/1000000: R_U >= 999999/2000000, R_N = 999999/1000000
+(4) pairs (R_U, R_N): (0,0) when the value is <= a; (1/2, 1) in the limit when the value is one
+RESULT: PASS

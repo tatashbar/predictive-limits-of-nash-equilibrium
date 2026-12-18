@@ -1,0 +1,2 @@
+profiles tested (with two random move orders each): 150800
+RESULT: PASS

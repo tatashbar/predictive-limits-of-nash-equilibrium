@@ -1,0 +1,71 @@
+Thm18 m=1 B=3 t=0 r=1 rows=3 adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula=[2, 2, 2, 2] ok
+Thm18 m=1 B=3 t=1 r=1 rows=6 adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula=[2, 2, 2, 2] ok
+Thm18 m=1 B=3 t=2 r=0 rows=9 adaptive=[2, 1, 1, 1] fixed=[2, 1, 1, 1] formula=[2, 1, 1, 1] ok
+Thm18 m=1 B=3 t=3 r=0 rows=9 adaptive=[2, 1, 1, 1] fixed=[2, 1, 1, 1] formula=[2, 1, 1, 1] ok
+Thm18 m=1 B=4 t=0 r=1 rows=3 adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula=[2, 2, 2, 2] ok
+Thm18 m=1 B=4 t=1 r=1 rows=6 adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula=[2, 2, 2, 2] ok
+Thm18 m=1 B=4 t=2 r=1 rows=11 adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula=[2, 2, 2, 2] ok
+Thm18 m=1 B=4 t=3 r=0 rows=14 adaptive=[2, 1, 1, 1] fixed=[2, 1, 1, 1] formula=[2, 1, 1, 1] ok
+Thm18 m=1 B=4 t=4 r=0 rows=14 adaptive=[2, 1, 1, 1] fixed=[2, 1, 1, 1] formula=[2, 1, 1, 1] ok
+Thm18 m=1 B=5 t=0 r=1 rows=3 adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula=[2, 2, 2, 2] ok
+Thm18 m=1 B=5 t=1 r=1 rows=6 adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula=[2, 2, 2, 2] ok
+Thm18 m=1 B=5 t=2 r=1 rows=11 adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula=[2, 2, 2, 2] ok
+Thm18 m=1 B=5 t=3 r=1 rows=16 adaptive=[2, 2, 2, 2] fixed=[2, 2, 2, 2] formula=[2, 2, 2, 2] ok
+Thm18 m=1 B=5 t=4 r=0 rows=19 adaptive=[2, 1, 1, 1] fixed=[2, 1, 1, 1] formula=[2, 1, 1, 1] ok
+Thm18 m=1 B=5 t=5 r=0 rows=19 adaptive=[2, 1, 1, 1] fixed=[2, 1, 1, 1] formula=[2, 1, 1, 1] ok
+Thm18 m=2 B=5 t=0 r=2 rows=9 adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4, 4] ok
+Thm18 m=2 B=5 t=1 r=2 rows=26 adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4, 4] ok
+Thm18 m=2 B=5 t=2 r=1 rows=63 adaptive=[4, 4, 3, 2, 2, 2] fixed=[4, 4, 3, 2, 2, 2] formula=[4, 4, 3, 2, 2, 2] ok
+Thm18 m=2 B=5 t=3 r=1 rows=116 adaptive=[4, 4, 3, 2, 2, 2] fixed=[4, 4, 3, 2, 2, 2] formula=[4, 4, 3, 2, 2, 2] ok
+Thm18 m=2 B=5 t=4 r=0 rows=145 adaptive=[4, 2, 1, 1, 1, 1] fixed=[4, 2, 1, 1, 1, 1] formula=[4, 2, 1, 1, 1, 1] ok
+Thm18 m=2 B=5 t=5 r=0 rows=145 adaptive=[4, 2, 1, 1, 1, 1] fixed=[4, 2, 1, 1, 1, 1] formula=[4, 2, 1, 1, 1, 1] ok
+Thm18 m=2 B=6 t=0 r=2 rows=9 adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4, 4] ok
+Thm18 m=2 B=6 t=1 r=2 rows=26 adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4, 4] ok
+Thm18 m=2 B=6 t=2 r=2 rows=67 adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4, 4] ok
+Thm18 m=2 B=6 t=3 r=1 rows=136 adaptive=[4, 4, 3, 2, 2, 2] fixed=[4, 4, 3, 2, 2, 2] formula=[4, 4, 3, 2, 2, 2] ok
+Thm18 m=2 B=6 t=4 r=1 rows=221 adaptive=[4, 4, 3, 2, 2, 2] fixed=[4, 4, 3, 2, 2, 2] formula=[4, 4, 3, 2, 2, 2] ok
+Thm18 m=2 B=6 t=5 r=0 rows=262 adaptive=[4, 2, 1, 1, 1, 1] fixed=[4, 2, 1, 1, 1, 1] formula=[4, 2, 1, 1, 1, 1] ok
+Thm18 m=2 B=6 t=6 r=0 rows=262 adaptive=[4, 2, 1, 1, 1, 1] fixed=[4, 2, 1, 1, 1, 1] formula=[4, 2, 1, 1, 1, 1] ok
+Thm18 m=2 B=7 t=0 r=2 rows=9 adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4, 4] ok
+Thm18 m=2 B=7 t=1 r=2 rows=26 adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4, 4] ok
+Thm18 m=2 B=7 t=2 r=2 rows=67 adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4, 4] ok
+Thm18 m=2 B=7 t=3 r=2 rows=140 adaptive=[4, 4, 4, 4, 4, 4] fixed=[4, 4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4, 4] ok
+Thm18 m=2 B=7 t=4 r=1 rows=241 adaptive=[4, 4, 3, 2, 2, 2] fixed=[4, 4, 3, 2, 2, 2] formula=[4, 4, 3, 2, 2, 2] ok
+Thm18 m=2 B=7 t=5 r=1 rows=358 adaptive=[4, 4, 3, 2, 2, 2] fixed=[4, 4, 3, 2, 2, 2] formula=[4, 4, 3, 2, 2, 2] ok
+Thm18 m=2 B=7 t=6 r=0 rows=411 adaptive=[4, 2, 1, 1, 1, 1] fixed=[4, 2, 1, 1, 1, 1] formula=[4, 2, 1, 1, 1, 1] ok
+Thm18 m=2 B=7 t=7 r=0 rows=411 adaptive=[4, 2, 1, 1, 1, 1] fixed=[4, 2, 1, 1, 1, 1] formula=[4, 2, 1, 1, 1, 1] ok
+Thm18 m=3 B=7 t=0 r=3 rows=27 adaptive=[8, 8, 8, 8, 8, 8, 8, 8] fixed=[8, 8, 8, 8, 8, 8, 8, 8] formula=[8, 8, 8, 8, 8, 8, 8, 8] ok
+Thm18 m=3 B=7 t=1 r=3 rows=100 adaptive=[8, 8, 8, 8, 8, 8, 8, 8] fixed=[8, 8, 8, 8, 8, 8, 8, 8] formula=[8, 8, 8, 8, 8, 8, 8, 8] ok
+Thm18 m=3 B=7 t=2 r=2 rows=321 adaptive=[8, 8, 8, 7, 6, 4, 4, 4] fixed=[8, 8, 8, 7, 6, 4, 4, 4] formula=[8, 8, 8, 7, 6, 4, 4, 4] ok
+Thm18 m=3 B=7 t=3 r=2 rows=838 adaptive=[8, 8, 8, 7, 6, 4, 4, 4] fixed=[8, 8, 8, 7, 6, 4, 4, 4] formula=[8, 8, 8, 7, 6, 4, 4, 4] ok
+Thm18 m=3 B=7 t=4 r=1 rows=1739 adaptive=[8, 8, 6, 4, 3, 2, 2, 2] fixed=[8, 8, 6, 4, 3, 2, 2, 2] formula=[8, 8, 6, 4, 3, 2, 2, 2] ok
+Thm18 m=3 B=7 t=5 r=1 rows=2922 adaptive=[8, 8, 6, 4, 3, 2, 2, 2] fixed=[8, 8, 6, 4, 3, 2, 2, 2] formula=[8, 8, 6, 4, 3, 2, 2, 2] ok
+Thm18 m=3 B=7 t=6 r=0 rows=3409 adaptive=[8, 4, 2, 1, 1, 1, 1, 1] fixed=[8, 4, 2, 1, 1, 1, 1, 1] formula=[8, 4, 2, 1, 1, 1, 1, 1] ok
+Thm18 m=3 B=7 t=7 r=0 rows=3409 adaptive=[8, 4, 2, 1, 1, 1, 1, 1] fixed=[8, 4, 2, 1, 1, 1, 1, 1] formula=[8, 4, 2, 1, 1, 1, 1, 1] ok
+Thm18 m=3 B=8 t=0 r=3 rows=27 adaptive=[8, 8, 8, 8, 8, 8, 8, 8] fixed=[8, 8, 8, 8, 8, 8, 8, 8] formula=[8, 8, 8, 8, 8, 8, 8, 8] ok
+Thm18 m=3 B=8 t=1 r=3 rows=100 adaptive=[8, 8, 8, 8, 8, 8, 8, 8] fixed=[8, 8, 8, 8, 8, 8, 8, 8] formula=[8, 8, 8, 8, 8, 8, 8, 8] ok
+Thm18 m=3 B=8 t=2 r=3 rows=329 adaptive=[8, 8, 8, 8, 8, 8, 8, 8] fixed=[8, 8, 8, 8, 8, 8, 8, 8] formula=[8, 8, 8, 8, 8, 8, 8, 8] ok
+Thm18 m=3 B=8 t=3 r=2 rows=898 adaptive=[8, 8, 8, 7, 6, 4, 4, 4] fixed=[8, 8, 8, 7, 6, 4, 4, 4] formula=[8, 8, 8, 7, 6, 4, 4, 4] ok
+Thm18 m=3 B=8 t=4 r=2 rows=2027 adaptive=[8, 8, 8, 7, 6, 4, 4, 4] fixed=[8, 8, 8, 7, 6, 4, 4, 4] formula=[8, 8, 8, 7, 6, 4, 4, 4] ok
+Thm18 m=3 B=8 t=5 r=1 rows=3744 adaptive=[8, 8, 6, 4, 3, 2, 2, 2] fixed=[8, 8, 6, 4, 3, 2, 2, 2] formula=[8, 8, 6, 4, 3, 2, 2, 2] ok
+Thm18 m=3 B=8 t=6 r=1 rows=5875 adaptive=[8, 8, 6, 4, 3, 2, 2, 2] fixed=[8, 8, 6, 4, 3, 2, 2, 2] formula=[8, 8, 6, 4, 3, 2, 2, 2] ok
+Thm18 m=3 B=8 t=7 r=0 rows=6680 adaptive=[8, 4, 2, 1, 1, 1, 1, 1] fixed=[8, 4, 2, 1, 1, 1, 1, 1] formula=[8, 4, 2, 1, 1, 1, 1, 1] ok
+Thm18 m=3 B=8 t=8 r=0 rows=6680 adaptive=[8, 4, 2, 1, 1, 1, 1, 1] fixed=[8, 4, 2, 1, 1, 1, 1, 1] formula=[8, 4, 2, 1, 1, 1, 1, 1] ok
+Thm18+projects m=2 E=[(0, 1)] B=6 t=0 r=2 adaptive=[4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4] ok
+Thm18+projects m=2 E=[(0, 1)] B=6 t=1 r=2 adaptive=[4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4] ok
+Thm18+projects m=2 E=[(0, 1)] B=6 t=2 r=2 adaptive=[4, 4, 4, 4, 4] formula=[4, 4, 4, 4, 4] ok
+Thm18+projects m=2 E=[(0, 1)] B=6 t=3 r=1 adaptive=[4, 4, 3, 2, 2] formula=[4, 4, 3, 2, 2] ok
+Thm18+projects m=2 E=[(0, 1)] B=6 t=4 r=1 adaptive=[4, 4, 3, 2, 2] formula=[4, 4, 3, 2, 2] ok
+Thm18+projects m=2 E=[(0, 1)] B=6 t=5 r=0 adaptive=[4, 2, 1, 1, 1] formula=[4, 2, 1, 1, 1] ok
+Thm18+projects m=2 E=[(0, 1)] B=6 t=6 r=0 adaptive=[4, 2, 1, 1, 1] formula=[4, 2, 1, 1, 1] ok
+Thm18+projects m=3 E=[(0, 1), (1, 2)] B=9 t=0 r=3 adaptive=[8, 8, 8, 8, 8, 8, 8] formula=[8, 8, 8, 8, 8, 8, 8] ok
+Thm18+projects m=3 E=[(0, 1), (1, 2)] B=9 t=1 r=3 adaptive=[8, 8, 8, 8, 8, 8, 8] formula=[8, 8, 8, 8, 8, 8, 8] ok
+Thm18+projects m=3 E=[(0, 1), (1, 2)] B=9 t=2 r=3 adaptive=[8, 8, 8, 8, 8, 8, 8] formula=[8, 8, 8, 8, 8, 8, 8] ok
+Thm18+projects m=3 E=[(0, 1), (1, 2)] B=9 t=3 r=3 adaptive=[8, 8, 8, 8, 8, 8, 8] formula=[8, 8, 8, 8, 8, 8, 8] ok
+Thm18+projects m=3 E=[(0, 1), (1, 2)] B=9 t=4 r=2 adaptive=[8, 8, 8, 7, 6, 4, 4] formula=[8, 8, 8, 7, 6, 4, 4] ok
+Thm18+projects m=3 E=[(0, 1), (1, 2)] B=9 t=5 r=2 adaptive=[8, 8, 8, 7, 6, 4, 4] formula=[8, 8, 8, 7, 6, 4, 4] ok
+Thm18+projects m=3 E=[(0, 1), (1, 2)] B=9 t=6 r=1 adaptive=[8, 8, 6, 4, 3, 2, 2] formula=[8, 8, 6, 4, 3, 2, 2] ok
+Thm18+projects m=3 E=[(0, 1), (1, 2)] B=9 t=7 r=1 adaptive=[8, 8, 6, 4, 3, 2, 2] formula=[8, 8, 6, 4, 3, 2, 2] ok
+Thm18+projects m=3 E=[(0, 1), (1, 2)] B=9 t=8 r=0 adaptive=[8, 4, 2, 1, 1, 1, 1] formula=[8, 4, 2, 1, 1, 1, 1] ok
+Thm18+projects m=3 E=[(0, 1), (1, 2)] B=9 t=9 r=0 adaptive=[8, 4, 2, 1, 1, 1, 1] formula=[8, 4, 2, 1, 1, 1, 1] ok
+RESULT: PASS

@@ -1,0 +1,11 @@
+PASS Section 14 dynamics: limit all zeros for s<=0 and all ones for s>0 (n=3,5,7; s on a 1/20 grid)
+PASS Theorem 12 proof: equilibria are the two consensuses (where allowed) and the symmetric mix 1/2-s on (-1/2,1/2)
+PASS mixed branch on [-a,a]: worst target mass (1/2-a)^n (exact on grids)
+PASS clip rule: regret = c(1+1/K) min(p,1-p)|p-1/2| and sup = c(1+1/K)/16 attained at s=1/(4K)
+PASS clip rule worst product mass 2^-n (at s=0) for K=2, n=3
+PASS lower bound c(1+1/K)/16 holds for 200 random K-Lipschitz product reports (grid estimate of the sup)
+PASS noisy readings: MAP report has loss 1-prod(1-eps) at every state and equals the Bayes bound (uniform prior)
+PASS logit: TV between the two starts = rho^(k-1), midpoint loss = half; Gibbs law (e^b,1,1,e^(b/2)) invariant
+PASS rho_beta formula
+PASS joint limit: risk -> e^-lambda/2 with 1-rho ~ e^-beta/2 (numeric, beta=60)
+RESULT: PASS

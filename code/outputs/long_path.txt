@@ -1,0 +1,6 @@
+r=1 m=1: 13 core vertices, BFS distance 16, claimed r(2m+1)+13m = 16, target sink=True bipartite=True ok
+r=2 m=1: 14 core vertices, BFS distance 19, claimed r(2m+1)+13m = 19, target sink=True bipartite=True ok
+r=3 m=1: 15 core vertices, BFS distance 22, claimed r(2m+1)+13m = 22, target sink=True bipartite=True ok
+r=1 m=2: 25 core vertices, BFS distance 31, claimed r(2m+1)+13m = 31, target sink=True bipartite=True ok
+r=2 m=2: 26 core vertices, BFS distance 36, claimed r(2m+1)+13m = 36, target sink=True bipartite=True ok
+RESULT: PASS
