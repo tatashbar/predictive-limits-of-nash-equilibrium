@@ -5,16 +5,15 @@ authors:
   - family-names: "Atashbar"
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
-version: "1.0"
-doi: "10.5281/zenodo.25400050"
-date-released: "2026-12-18"
+version: "1.1"
+date-released: "2026-12-19"
 license: CC-BY-4.0
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25400049"
     description: "All versions"
 repository-code: "https://github.com/tatashbar/predictive-limits-of-nash-equilibrium"
-abstract: "The Limits of Economic Policy \u2014 Research Series, Paper V. An observer knows a game and how players revise their actions, and sees part of the play. How well can the selected equilibrium be predicted, by any forecast or by one Nash equilibrium? Loss is worst-case total variation. For coordination networks of matched pairs and unanimous projects, we give both forecasts' exact loss at every observation budget, a stable-set criterion for factorization of the Nash loss, and exact or two-sided results for tolerance, relabelings and revision rates. When every player must move within a known window, we give the exact unrestricted loss at every time in the first window, which adaptive purchases cannot lower; for a single Nash forecast, adaptivity can lower the budget for beating loss one by an unbounded factor. With only the order hidden, reachability of a strict equilibrium on odd-degree bipartite majority networks is NP-complete, and counting the reachable equilibria is #\u00b7NP-complete under metric reductions. For finite-state stochastic learners that stabilize almost surely, bounded delays allow a finite identification test; in a fixed three-player game with a public clock of period two, fixed-accuracy approximation fails when the window grows from three to four calls, and under fairness alone zero loss is undecidable. This is Paper V of the series \"The Limits of Economic Policy\", which has seven papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed."
+abstract: "The Limits of Economic Policy \u2014 Research Series, Paper V. An observer knows a game and how players revise their actions, and sees part of the play. How well can the selected equilibrium be predicted, by any forecast or by one Nash equilibrium? Loss is worst-case total variation. For coordination networks of matched pairs and unanimous projects, we give both forecasts' exact loss at every observation budget, a stable-set criterion for factorization of the Nash loss, and exact or two-sided results for tolerance, relabelings and revision rates. When every player must move within a known window, we give the exact unrestricted loss at every time in the first window, which adaptive purchases cannot lower; for a single Nash forecast, adaptivity can lower the budget for beating loss one by an unbounded factor. With only the order hidden, reachability of a strict equilibrium on odd-degree bipartite majority networks is NP-complete, and counting the reachable equilibria is #\u00b7NP-complete under metric reductions. For finite-state stochastic learners that stabilize almost surely, bounded delays allow a finite identification test; in a fixed three-player game with a public clock of period two, fixed-accuracy approximation fails when the window grows from three to four calls, and under fairness alone zero loss is undecidable. This is Paper V of the series \"The Limits of Economic Policy\", which has eight papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed."
 keywords:
   - "equilibrium selection"
   - "best-response dynamics"

@@ -2,7 +2,7 @@
 
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here for updates.
 
-The Limits of Economic Policy — Research Series, Paper V. The series has seven papers, all work in progress; for the most recent version of each, check its GitHub repository:
+The Limits of Economic Policy — Research Series, Paper V. The series has eight papers, all work in progress; for the most recent version of each, check its GitHub repository:
 
 - Paper I: [The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation](https://github.com/tatashbar/limits-of-economic-reform), DOI 10.5281/zenodo.25374272
 - Paper II: [The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare](https://github.com/tatashbar/limits-of-rational-expectations), DOI 10.5281/zenodo.25374124
@@ -11,13 +11,20 @@ The Limits of Economic Policy — Research Series, Paper V. The series has seven
 - Paper V (this repository): [The Predictive Limits of Nash Equilibrium: Learning, Information, and Equilibrium Selection](https://github.com/tatashbar/predictive-limits-of-nash-equilibrium), DOI 10.5281/zenodo.25400049
 - Paper VI: [The Limits of Market Stability: General Equilibrium and Optimal Price Adjustment under Information Delays](https://github.com/tatashbar/limits-of-market-stability), DOI 10.5281/zenodo.25400051
 - Paper VII: [The Limits of Mechanism Design: Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions](https://github.com/tatashbar/limits-of-mechanism-design), DOI 10.5281/zenodo.25400054
+- Paper VIII: [The Limits of AI and the Value of Human Judgment in Economic Policy](https://github.com/tatashbar/limits-of-ai-and-the-value-of-human-judgment), DOI 10.5281/zenodo.25435012
 
-Tohid Atashbar. Version 1.0, 18 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25400049 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25400050
+Tohid Atashbar. Version 1.1, 19 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25400049 (all versions). Version 1.1: (added after the release)
 
 ## What this is
 
 A paper (`paper/predictive_limits_of_nash_equilibrium.pdf`, with its LaTeX source `paper/predictive_limits_of_nash_equilibrium.tex`, one file with the reference list inside; the paper has no figures), twenty-seven programs that recompute the numbers of the paper and test its theorems on small instances (in `code/`, with one helper module), and their saved outputs (`code/outputs/`).
+
+## Changes in version 1.1
+
+Paper VIII of the series is named in the first-page footnote and in the paragraph on the series, and the abstract now counts eight papers; the paragraph on the series also gives the DOIs of Papers IV to VIII. No result changed.
+
+Version 1.0 remains available under the DOI https://doi.org/10.5281/zenodo.25400050.
 
 ## The question
 
